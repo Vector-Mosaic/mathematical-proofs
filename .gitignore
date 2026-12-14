@@ -1,0 +1,27 @@
+# Lean and Lake
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+roots.ndjson
+nanoda.json
+
+# TeX output
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.pdf
+*.synctex.gz
+*.toc
+
+# Local environments and downloads
+.venv/
+__pycache__/
+*.py[cod]
+*.zip
+.DS_Store

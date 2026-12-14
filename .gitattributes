@@ -1,0 +1,6 @@
+# Preserve the exact bytes recorded in each Lean distribution.
+**/lean/** -text
+**/manuscript/** -text
+**/computations/** -text
+*.lean linguist-language=Lean
+**/lean/Representation/** linguist-vendored

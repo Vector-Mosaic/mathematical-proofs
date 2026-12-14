@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the version you examined and credit Justin Sublette with ChatGPT Astra 6.3 (Apeiros framework)."
+title: "Prime quadratic twists of minimal rank in prescribed local square classes — Lean formalization"
+type: software
+authors:
+  - family-names: Sublette
+    given-names: Justin
+version: "3"
+date-released: "2026-12-14"
+repository-code: "https://github.com/Vector-Mosaic/mathematical-proofs"
+repository-artifact: "https://github.com/Vector-Mosaic/mathematical-proofs/releases/tag/prime-quadratic-twists-v3"
+url: "https://vmosaic.com/research/prime-twists"
+license: Apache-2.0
+abstract: "A proposed proof for independent review. The Lean deduction for arbitrary rational elliptic curves assumes elliptic modularity and a genus-character Gross–Zagier theorem. The arithmetic examples for two curves do not require these hypotheses."
+keywords:
+  - elliptic curves
+  - quadratic twists
+  - number theory
+  - Lean
+preferred-citation:
+  type: unpublished
+  status: preprint
+  authors:
+    - family-names: Sublette
+      given-names: Justin
+  title: "Prime quadratic twists of minimal rank in prescribed local square classes"
+  notes: "With ChatGPT Astra 6.3 (Apeiros framework). Proposed proof for independent review, version 3."
+  year: 2026
+  month: 12
+  version: "3"
+  date-released: "2026-12-14"
+  url: "https://github.com/Vector-Mosaic/mathematical-proofs/releases/tag/prime-quadratic-twists-v3"
+  license: CC-BY-4.0

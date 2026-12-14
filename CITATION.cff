@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the individual paper and version you used. Each project includes its own CITATION.cff."
+title: "Mathematical proofs from Vector Mosaic"
+type: software
+authors:
+  - family-names: Sublette
+    given-names: Justin
+repository-code: "https://github.com/Vector-Mosaic/mathematical-proofs"
+url: "https://vmosaic.com"
+license: Apache-2.0
+abstract: "Lean formalizations and reproducible mathematical computations. Project guides credit the AI contributions and distinguish unconditional results from those with external mathematical hypotheses."
+references:
+  - type: unpublished
+    status: preprint
+    title: "Prime quadratic twists of minimal rank in prescribed local square classes"
+    authors:
+      - family-names: Sublette
+        given-names: Justin
+    notes: "With ChatGPT Astra 6.3 (Apeiros framework). Proposed proof for independent review, version 3."
+    year: 2026
+    month: 12
+    url: "https://github.com/Vector-Mosaic/mathematical-proofs/releases/tag/prime-quadratic-twists-v3"
+    license: CC-BY-4.0

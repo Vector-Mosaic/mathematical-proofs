@@ -1,0 +1,1694 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.04in,bottom=1.08in,left=1.14in,right=1.14in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153752}
+\definecolor{teal}{HTML}{006765}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Prime quadratic twists of minimal rank in prescribed local square classes},
+pdfauthor={Justin Sublette with ChatGPT Astra 6.3 (Apeiros framework)},
+pdfsubject={A proposed proof of the signed prime-twist conjecture for elliptic curves over Q}}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Prime quadratic twists of minimal rank}}
+\fancyhead[R]{\small\color{teal}Preprint for review}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\OK}{\mathcal O_K}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathfrak a}
+\newcommand{\nfr}{\mathfrak n}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\GQ}{G_{\Q}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\inv}{^{-1}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Nrd}{\operatorname{nrd}}
+\newcommand{\Trd}{\operatorname{trd}}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\rvec}{\mathbf r}
+\newcommand{\gitlink}[2]{\href{https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/#1/paper.pdf}{#2}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{teal} RESEARCH PREPRINT \quad $\cdot$ \quad VERSION 3 \quad $\cdot$ \quad 14 DECEMBER 2026\par}
+\vspace{12pt}
+{\LARGE\bfseries\color{ink} Prime quadratic twists of minimal rank\\[3pt] in prescribed local square classes\par}
+\vspace{11pt}
+{\large Justin Sublette\par}
+\vspace{3pt}
+{with ChatGPT Astra 6.3 (Apeiros framework)\par}
+\end{center}
+
+\begin{abstract}
+We give a proposed proof of the signed prime-twist conjecture attributed to Silverman.
+For every elliptic curve over $\Q$ and every prescription of local unit square classes at finitely many primes including $2$ and the bad primes, we obtain a positive-density Chebotarev class of primes in that prescription. Their twists have analytic and algebraic rank zero or one as dictated by the root number, and finite Tate--Shafarevich group. We pair twists of opposite root numbers and encode the reduction of a genus-character Heegner point by ternary theta series. A minimum over all allowed indices and a two-dimensional trace identity transfer detection to prime indices. The argument permits rational two-torsion and arbitrary conductor. A Lean formalization of the general deduction takes elliptic modularity and a genus-character Gross--Zagier statement as hypotheses. A second, algebraic route in Lean proves the two ranks and finiteness from one suitable genus sum. We work out this route for curves of conductors $32$ and $11$.
+\end{abstract}
+
+\section{The assertion and its scope}\label{sec:intro}
+Write \(E^{(t)}\) for the quadratic twist of an elliptic curve \(E/\Q\) by the square class of \(t\in\Q^\times\). Use the primitive Hasse--Weil \(L\)-function with center \(s=1\), and write \(w\) for its root number. The \emph{minimal rank} in the title is the least analytic rank compatible with \(w\).
+
+Let \(S_0\) be a finite set of primes containing every prime dividing \(2N_E\), where \(N_E\) is the conductor of \(E\). Choose a class in \(\Z_v^\times/\Z_v^{\times 2}\) for each \(v\in S_0\). For positive integers prime to \(S_0\) this specifies one odd residue modulo \(8\) and one Legendre symbol at each odd \(v\in S_0\). We call these data a \emph{prescription}. More generally write \(\M(S)\) for all positive integers satisfying a given prescription on \(S\), including integers with square factors. A Chebotarev class means the unramified rational primes with Frobenius in one fixed conjugacy class of a finite Galois extension of \(\Q\), with finitely many primes optionally discarded.
+
+\begin{theorem}\label{th:main}
+For every \(E/\Q\) and prescription on \(S_0\), the sign \(w(E^{(m)})=w_0\) is constant for squarefree \(m\in\M(S_0)\). There is a Chebotarev class of positive density contained in \(\M(S_0)\) such that every prime \(p\) in this class satisfies
+\[
+ \ord_{s=1} L(E^{(p)},s)=\rk E^{(p)}(\Q)=\frac{1-w_0}{2}.
+\]
+The Tate--Shafarevich group of each of these twists is finite.
+\end{theorem}
+
+\begin{corollary}[Signed prime twists]\label{cor:silver}
+For each \(E/\Q\) and each \(j\in\{0,1\}\) put \(\sigma_j=(-1)^j w(E)\). There is a positive-density Chebotarev class of primes \(p\) such that \(E^{(\sigma_j p)}\) has analytic and algebraic rank \(j\) and finite Tate--Shafarevich group. In particular this gives both conclusions of Kriz--Li \cite[Conjecture 1.1]{KL}.
+\end{corollary}
+\begin{proof}
+The coprime twist formula for a fundamental discriminant \(d\) prime to \(N_E\) is
+\begin{equation}\label{eq:sign}
+ w(E^{(d)})=w(E)\chi_d(-N_E),\qquad \chi_d=\leg{d}{\cdot}
+\end{equation}
+with the Kronecker convention \cite[p.~543]{BFH}. The trivial character corresponds to \(d=1\). For the sign \(w(E)\), take \(p\) locally square on \(S_0\). Then \(p\equiv1\bmod 8\) is fundamental. For the opposite sign, apply Theorem~\ref{th:main} to \(E^{(-1)}\) with \(p\) in the local classes of \(-1\). No new bad prime outside \(S_0\) arises. Then \(-p\equiv1\bmod 8\) is fundamental and locally square on \(S_0\), so \(\chi_{-p}(-N_E)=-1\). The two applications give the two ranks with opposite fixed signs.
+\end{proof}
+
+The two sets of primes may differ. We emphasize the signed formulation because the literature uses several variants \cite[p.~350]{Ono}, \cite[p.~653]{OS}. For example, when the conductor is an odd square, all positive prime twists away from \(2N_E\) have the same root number by \eqref{eq:sign}, applied to the fundamental discriminant of \(\Q(\sqrt p)\). The theorem gives a subset of positive density. It gives neither a density-one statement within a sign nor a lower bound uniform in \(E\).
+
+\subsection{Strategy and related work}\label{sec:literature}
+A squarefree twist of minimal rank exists by the classical nonvanishing theorem of Bump, Friedberg and Hoffstein \cite{BFH}. We call one such twist the seed. The problem is to pass from a squarefree parameter to a prime while keeping the local prescription.
+
+We multiply the variable twist \(L\)-function by the \(L\)-function of a fixed twist of opposite root number and minimal analytic rank. In the rank-zero problem the fixed factor supplies the derivative. In the rank-one problem the variable factor supplies it. Gross--Zagier then gives a single geometric criterion for both cases. We detect the seed by a reduction whose order has sufficiently large \(2\)-part to survive the loss from summing over orientations.
+
+There are substantial precedents for the method. Ono and Skinner \cite{OS} use theta multiplication, Hecke operators and Chebotarev in the twist problem. Bella\"iche \cite{Bellaiche} treats prime Fourier coefficients by pseudorepresentations, including the characteristic-two square obstruction, and Bella\"iche, Green and Soundararajan \cite{BGS} use theta multiplication in half-integral weight. The proof below uses the classical two-dimensional trace identity in a fixed nebentypus.
+
+Especially close are the recent OpenAI preprints \cite[\S\S4--5]{OA1} and \cite[\S7]{OA2}. Their ingredients include reduction of genus-character Heegner points, weighted theta series, and trace arguments. Burungale and Tian \cite[\S7.4.3 and Proposition~10.9]{BT} also use a trace identity and Chebotarev to shorten products of primes. We make no claim of priority for these methods. The point here is their use for a single prime with prescribed quadratic signatures. We minimize a coefficient valuation \emph{without} a penalty for the number of prime factors, keep the fixed Fourier index throughout, and expand repeated prime powers. The geometric interpretation is needed only at the seed and the resulting primes. We give the argument in detail without assuming any recent density or converse theorem.
+
+\section{Pairing twists of opposite signs}\label{sec:seeds}
+
+\begin{lemma}[Squarefree seed]\label{lem:seed}
+Let \(C/\Q\) be an elliptic curve, and let \(S\) be a finite set of primes containing all primes dividing \(2N_C\). Fix unit classes on \(S\), a real sign \(\sigma\), and a further finite set of primes to be avoided. There are infinitely many signed squarefree integers \(a\) with that sign, in the specified classes and avoiding those primes, such that
+\[
+ \ord_{s=1}L(C^{(a)},s)=(1-w(C^{(a)}))/2.
+\]
+The root number is constant for all signed squarefree integers in these conditions.
+\end{lemma}
+\begin{proof}
+Choose \(\eta=\pm1\) so that \(\eta a\equiv1\bmod 4\). This is a single choice throughout the prescription. The conductor of \(C^{(\eta)}\) is supported on \(S\), and \(\eta a\) is an odd fundamental discriminant, allowing \(1\). Apply \eqref{eq:sign} to \(C^{(\eta)}\) and \(\eta a\). The sign at infinity and the unit classes at the conductor primes determine the character value.
+
+Choose an arbitrarily large prime \(q\) outside all excluded sets so that \(t=\sigma q\) is in the classes. This follows from the Chinese remainder theorem and Dirichlet's theorem. The curve \(C^{(t)}\) has conductor supported on \(S\cup\{q\}\). By modularity \cite{BCDT} its normalized newform has weight two and trivial character. Apply the theorem on pp.~543--544 of \cite{BFH} with the prescribed splitting set consisting of \(S\), \(q\) and the further excluded primes. For \(w(C^{(t)})=-1\), part (i) gives a \emph{positive} fundamental discriminant \(b\) with a simple zero of the twisted series. For \(w(C^{(t)})=+1\), part (ii) gives a \emph{positive} fundamental discriminant \(b\) with nonzero central value. All primes of the splitting set split in \(\Q(\sqrt b)\). In particular \(b\equiv1\bmod 8\), \(b\) is squarefree and \(b\) is a unit square at each such prime.
+
+Since \(b\) is prime to the conductor, the twisted series is the primitive \(L\)-function of \(C^{(tb)}\). At primes dividing \(b\) we twist a good representation by a ramified character, giving local factor \(1\). Elsewhere the twisting character is unramified and twists the inertia invariants. Now \(a=tb\) has all the required properties, and \(|a|\ge q\).
+\end{proof}
+
+
+\subsection{Two complementary discriminants}
+Apply Lemma~\ref{lem:seed} to obtain \(m_0>1\) squarefree in \(\M(S_0)\) with minimal order of vanishing. Fix the common sign \(\eps\in\{1,-1\}\) for which \(\eps m\equiv1\bmod4\) throughout the prescription, and put
+\[
+ B=E^{(\eps)},\quad N=N_B,\quad d_0=\eps m_0,\quad d=\eps m.
+\]
+Thus \(B^{(d)}\simeq E^{(m)}\), and \(N\) is supported on \(S_0\).
+Apply Lemma~\ref{lem:seed} again, this time to \(B\), with real sign \(-\eps\), the unit classes of \(d_0\) on \(S_0\), and the primes of \(m_0\) excluded. Obtain \(D\) with \(|D|>4\). It is \(1\bmod4\), hence an odd fundamental discriminant. Formula \eqref{eq:sign} gives
+\[
+ w(B^{(D)})=w(B)\chi_D(-N)=-w(B)\chi_{d_0}(-N)=-w_0 .
+\]
+Indeed \(D\) and \(d_0\) agree locally up to squares at every prime of \(N\) and have opposite real signs.
+
+In what follows take \(m>1\) squarefree in \(\M(S_0)\), prime to \(D\), and set
+\[
+ A=|D|,\qquad \Delta=Dd=-Am,\qquad K=\Q(\sqrt{\Delta}),\qquad
+ F_m=\Q(\sqrt D,\sqrt d).
+\]
+Here \(\Delta<-4\) is an odd fundamental discriminant, \(F_m\) is biquadratic, and every prime of \(2N\) splits in \(K\). The conditions hold for \(m_0\). Since the fixed factor has minimal order and the two signs differ,
+\begin{equation}\label{eq:product}
+ \left.\frac{d}{ds}\bigl(L(B^{(D)},s)L(B^{(d)},s)\bigr)\right|_{s=1}\ne0
+ \quad\Longleftrightarrow\quad
+ \ord_{s=1}L(E^{(m)},s)=\frac{1-w_0}{2}.
+\end{equation}
+When \(w_0=+1\) the expression on the left is \(L'(B^{(D)},1)L(B^{(d)},1)\). When \(w_0=-1\) it is \(L(B^{(D)},1)L'(B^{(d)},1)\).
+
+\subsection{A genus-character point}\label{sec:point}
+Fix a modular parametrization \(f:X_0(N)\to B\) over \(\Q\), based at the cusp \(\infty\). Fix a complex embedding of \(K\) and choose an \(\OK\)-ideal \(\nfr\) with \(\OK/\nfr\simeq\Z/N\Z\). Splitting gives two choices at each prime dividing \(N\). For integral ideal representatives \(\A\) prime to any specified finite set containing the divisors of \(2N\Delta\), put
+\begin{equation}\label{eq:point}
+ X_{\A,\nfr}=[\C/\A,\ \A\nfr^{-1}/\A],\qquad
+ Y_{m,\nfr}=\sum_{[\A]\in\Pic(\OK)}
+ \chi_D(\mathrm N\A)\,f(X_{\A,\nfr}).
+\end{equation}
+The weight is the nontrivial genus character corresponding to \(F_m/K\). This extension is unramified at finite places. At primes of \(D\) use \(F_m=K(\sqrt d)\), and elsewhere use \(K(\sqrt D)\). On ideals prime to \(D\), functoriality of the Artin map gives the stated character of the norm. The main theorem of complex multiplication gives
+\begin{equation}\label{eq:anti}
+ Y_{m,\nfr}\in B(F_m),\qquad \iota Y_{m,\nfr}=-Y_{m,\nfr}
+ \quad(1\ne\iota\in\Gal(F_m/K)).
+\end{equation}
+Indeed the class group permutes the points by multiplication of ideal classes, and inversion in the reciprocity convention leaves this quadratic character unchanged. See \cite[II, \S1]{GZ}.
+
+\begin{proposition}\label{prop:point}
+For every choice of \(\nfr\), the point \(Y_{m,\nfr}\) is nontorsion if and only if the right side of \eqref{eq:product} holds.
+\end{proposition}
+\begin{proof}
+Apply Gross--Zagier in the form of Cai, Shu and Tian \cite[Theorem~1.1, elliptic curve case]{CST}. The ring class conductor is one, \((\Delta,N)=1\), and all primes of \(N\) split, so both Heegner conditions there hold. The genus character is the restriction of \(\chi_D\) to \(G_K\), whose induction to \(\GQ=\Gal(\overline\Q/\Q)\) is
+\(\chi_D\oplus\chi_D\chi_\Delta=\chi_D\oplus\chi_d\). Thus the relevant Rankin \(L\)-function is the product in \eqref{eq:product} by Artin formalism. Equivalently, see the genus factorization in \cite[IV, \S0]{GZ}. To see the local factors, let \(P_r(T)\) be the denominator for \(B\) at \(r\), with \(T=r^{-s}\). The product denominator is \(P_r(\chi_D(r)T)P_r(\chi_d(r)T)\). At split primes the two characters agree, including at the bad primes of \(B\). At an inert prime the opposite signs give the quadratic base-change factor, with the two Frobenius roots squared. At \(r\mid D\) the first factor is \(1\) and the second uses \(\chi_d(r)\), with the roles reversed at \(r\mid d\). Thus this is the primitive product.
+
+Here is a coefficient check that also fixes the normalization in the formal proof. Let \(\kappa\) be the genus character and \(r(n)=\sum_{\mathrm N\A=n}\kappa([\A])\), summed over integral ideals. For \(\Re s\) large the product equals
+\[
+ L^{(N)}(2s-1,\chi_\Delta)
+ \sum_{n\ge1} a_n(B)r(n)n^{-s},
+\]
+where the superscript omits Euler factors at primes dividing \(N\). Indeed, at a prime \(q\) write \(x=\chi_D(q)\), \(y=\chi_d(q)\). The split, inert and ramified cases give
+\(r(q^k)=\sum_{i=0}^k x^iy^{k-i}\).
+Set \(z=q\) for \(q\nmid N\) and \(z=0\) otherwise. The two generating functions for the twists have denominators \(1-a_q(B)xT+zx^2T^2\) and \(1-a_q(B)yT+zy^2T^2\). Multiplying their product by \(1-zxyT^2\) gives coefficient \(a_{q^k}(B)r(q^k)\) at \(T^k\), by the Hecke recurrence. This includes vanishing character values and every exponent of a level prime.
+
+The height formula identifies its derivative at \(1\) with a nonzero constant times the canonical height of \eqref{eq:point}. A point over a number field has height zero exactly when it is torsion. Now use \eqref{eq:product}.
+\end{proof}
+
+\section{Finding one reduction that detects infinite order}\label{sec:kummer}
+The detection step is closely related to \cite[Lemma~7.2]{OA2}. We separate the choice of inert prime from the construction of the genus point. We will encode \eqref{eq:point} in a finite group. A large order at the seed must be achieved subject to inertness in the seed CM field. The prime of reduction will then stay fixed as that field varies.
+
+\begin{lemma}\label{lem:kummer}
+Let \(C/\Q\) be an elliptic curve, \(R\in C(\Q)\) nontorsion, and \(K_0\) an imaginary quadratic field. For each integer \(u\ge0\), there is a positive-density Chebotarev class of odd primes \(\ell\) of good reduction for \(C\), inert in \(K_0\), for which \(2^{u+1}\) divides the order of \(\overline R\in C(\F_\ell)\).
+\end{lemma}
+\begin{proof}
+Write \(T=T_2C\) and choose compatible points \(R_j\) with \(2^jR_j=R\). Let \(z(g)=(gR_j-R_j)_j\in T\) be the Kummer cocycle. Complex conjugation \(c\) acts on \(T\) with determinant \(-1\) and square \(1\). A primitive row \(L:T\to\Z_2\) satisfying \(Lc=L\) exists by diagonalizing over \(\Q_2\) and scaling the row. From \(z(c)+cz(c)=0\) we obtain \(Lz(c)=0\). This does not require an integral splitting of \(T\).
+
+On the subgroup fixing \(C[2^j]\), \(z\bmod 2^j\) is a homomorphism with image of bounded index in \(T/2^jT\), independently of \(j\). Indeed its size is
+\[
+ [\Q(C[2^j],R_j):\Q(C[2^j])].
+\]
+Apply Lombardo--Tronto \cite[Theorem~1.1]{LT} with \(M=N=2^j\) in their notation. The condition is \(\End_{\Q}(C)=\Z\), which also holds for curves with geometric complex multiplication. For instance, the action of rational endomorphisms on the rational tangent line embeds \(\End_{\Q}(C)\otimes\Q\) in \(\Q\). Requiring the subgroup also to fix \(K_0\) costs at most a factor two in the index. Hence some fixed \(b\) works for every \(j\) such that this smaller image contains \(2^b T\bmod 2^j\).
+
+Take \(j>b+u\) and choose \(\sigma\) in the smaller subgroup with \(Lz(\sigma)\equiv2^b\bmod 2^j\). Set \(g=c\sigma\). It is nontrivial on \(K_0\), acts as \(c\) on \(C[2^j]\), and satisfies \(Lz(g)\equiv2^b\bmod 2^j\). Applying \(L\) gives
+\begin{equation}\label{eq:affine}
+ 2^u z(g)\notin(g-1)(T/2^jT).
+\end{equation}
+In the finite Galois extension \(K_0\Q(C[2^j],R_j)\), take the conjugacy class of \(g\). At good odd unramified primes of this class the Frobenius has no fixed point on the fibre of \([2^j]\) above \(2^uR\), by \eqref{eq:affine} and translation by \(2^uR_j\). Finite \'etaleness at these primes identifies the action with that on the reduced fibre. If \(2^u\overline R\) had odd order, it would be divisible by \(2^j\) already in its cyclic subgroup, a contradiction. Chebotarev gives the assertion.
+\end{proof}
+
+\subsection{A uniform torsion bound and a large seed}
+Fix any odd prime \(q\) of good reduction for \(B\), and set
+\[
+ \tau=v_2\bigl(\#B(\F_{q^2})\bigr),\qquad
+ k=1+\#\{v:v\mid N,\ v\text{ prime}\}.
+\]
+At a place above \(q\) in any biquadratic field, the residue degree divides two, since the residue Galois group is cyclic of exponent at most two. Good reduction is injective on torsion of order prime to \(q\), including over ramified extensions. Consequently the two-primary part of the order of every torsion point in every \(B(F_m)\) divides \(2^\tau\).
+
+Fix one level ideal \(\nfr_0\) at \(m_0\). Write \(K_0=\Q(\sqrt{Dd_0})\) and \(Y_0=Y_{m_0,\nfr_0}\), which is nontorsion by Proposition~\ref{prop:point}. Let \(\sigma\) change \(\sqrt D\) alone in \(F_{m_0}\). At least one of \(Y_0+\sigma Y_0\) and \(Y_0-\sigma Y_0\) is nontorsion, since their sum is \(2Y_0\). By \eqref{eq:anti}, each transforms under one of the two characters \(\chi_{d_0},\chi_D\). The plus combination is fixed by \(\sigma\), and the minus combination is negated by it. Under the corresponding twisting isomorphism a nontorsion choice thus gives a rational point \(R\) on \(C=B^{(d_0)}\) or \(B^{(D)}\).
+
+Use Lemma~\ref{lem:kummer} with \(u=\tau+k+1\) to choose \(\ell>3\) inert in \(K_0\) and away from \(S_0\), \(q\), \(D\) and \(m_0\). We may discard finitely many further primes, in particular those dividing the norms of chosen ideal representatives at the seed. Fix one place of \(\overline{\Q}\) over \(\ell\) and identify its residue field with \(\overline{\F}_\ell\). The twisting isomorphism respects good reduction. The Frobenius at \(\ell\) in \(F_{m_0}/\Q\) is \(\sigma\) or \(\iota\sigma\) since \(\ell\) is inert in \(K_0\). Hence the reduction of \(\sigma Y_0\) is the Frobenius of \(\overline Y_0\) up to sign and has the same order. The order of \(\overline R\) thus divides the order of \(\overline Y_0\). We have obtained
+\begin{equation}\label{eq:large}
+ \overline Y_0\in G:=B(\F_{\ell^2}),\qquad
+ b_0:=v_2(\ord(\overline Y_0))>\tau+k+1.
+\end{equation}
+The inertness condition concerns the CM field. It imposes no supersingularity condition on \(B\).
+
+\subsection{The final set of local conditions}\label{sec:set}
+Adjoin to \(S_0\) the prime \(\ell\), all primes dividing \(D\), and a fresh odd prime \(r_0\) at which \(m_0\) is a unit nonsquare. Such a prime exists by Chebotarev for \(\Q(\sqrt{m_0})\), since \(m_0>1\) is squarefree. Denote the enlarged set by \(S\), and prescribe the classes of \(m_0\) at every added prime. Write \(\M=\M(S)\). Three properties will be essential.
+\begin{enumerate}
+\item \(m_0\in\M\), and \(\M\) contains no square.
+\item For \(n\in\M\), the number \(-An\) is a unit square at every prime of \(2N\) and a nonsquare unit at \(\ell\).
+\item Every squarefree \(m\in\M\) satisfies the hypotheses of Proposition~\ref{prop:point}, with \(\ell\) inert in \(K\).
+\end{enumerate}
+
+
+\section{A ternary representation of the reduced point}\label{sec:geom}
+Our construction is closely related to the detectors in \cite[Proposition~4.2]{OA1} and \cite[Lemma~7.3 and Proposition~7.4]{OA2}. We give the orientation and automorphism factors explicitly. Only the maximal imaginary quadratic order is needed in the lifting argument. The weights at the primes of \(D\) recover the genus character, while the data at \(N\ell\) separate the choices of level and reduction.
+
+\subsection{Supersingular pairs}
+Over \(\overline{\F}_\ell\) let \(s=(J_s,C_s)\) run through representatives for the isomorphism classes of supersingular elliptic curves with a cyclic subgroup of order \(N\). Write
+\[
+ R_s=\End(J_s,C_s),\quad w_s=\#R_s^\times,\quad
+ L_s=(\Z+2R_s)\cap\ker\Trd,\quad Q_s(x)=\Nrd(x).
+\]
+Here endomorphisms preserve the subgroup, and the reduced norm is the degree. Put \(P_s=\bar f(s)\in G\). The parametrization extends by smoothness of \(X_0(N)\) at \(\ell\nmid N\) and the N\'eron mapping property. The supersingular pairs are defined over \(\F_{\ell^2}\) \cite[\S4.10, Remark~4]{CJ}. One can equivalently enlarge \(G\) to the group over any common finite field of definition containing \(\F_{\ell^2}\), since orders of points are unchanged.
+
+The \(R_s\) are Eichler orders of level \(N\) in the definite quaternion algebra ramified at \(\ell,\infty\) \cite[\S\S1.3, 4.1]{JK}. Thus the \(L_s\) are positive definite integral ternary lattices. In the convention \(Q_s(x)=x^{\mathsf t}G_s x/2\) the determinants of their Gram matrices \(G_s\) have the same rational square class and are supported on \(S\). In fact the pure norm in a quaternion basis is diagonal with entries \(a,b,ab\) for suitable \(a,b>0\), so the Gram determinant has square class \(2\). At any prime outside \(S\) the order is locally a full matrix ring and \(2\) is a unit. On trace-zero matrices the determinant is \(-x^2-yz\) in integral coordinates, with unit Gram determinant there.
+
+We retain exactly those \(x\in L_s\) with \(Q_s(x)=An\) for \(n\in\M\). Then \(x^2=-An\), and \(x\equiv1\bmod 2R_s\) because its norm is odd.
+
+\subsection{The genus weight}\label{sec:weight}
+For each \(r\mid D\) choose a primitive \(r\)-th root of unity \(\zeta_r\) in \(\overline{\F}_\ell\), the same for all \(s\). On \(J_s[r]\) the endomorphism \(x\) is a nonzero nilpotent of rank one. Indeed \(r\) divides \(An\) exactly once, and an endomorphism killing \(J_s[r]\) would factor through \([r]\) and have degree divisible by \(r^2\). With \(e_r\) the Weil pairing, put
+\begin{equation}\label{eq:weight}
+ \omega_{s,r}(x)=\leg{\log_{\zeta_r} e_r(v,xv)}{r},
+ \qquad v\notin\ker(x|_{J_s[r]}),\qquad
+ \omega_s(x)=\prod_{r\mid D}\omega_{s,r}(x).
+\end{equation}
+The logarithm means the exponent in \(\F_r\). The vectors \(v,xv\) form a basis, so that exponent is nonzero. Replacing \(v\) by \(a v+b xv\) with \(a\ne0\) multiplies it by \(a^2\). Thus the sign is well defined.
+
+For an isogeny \(\lambda:J_s\to J_{s'}\) of degree \(h\) prime to \(D\) with \(x'\lambda=\lambda x\) on the indicated torsion, the pairing exponent changes by the factor \(h\), by duality for the Weil pairing. For an odd fundamental discriminant \(D\), quadratic reciprocity gives \(\chi_D(u)=\prod_{r\mid D}(u/r)\) on integers prime to \(D\). Consequently
+\begin{equation}\label{eq:weightlaws}
+ \omega_{s'}(x')=\chi_D(h)\omega_s(x),\qquad
+ \omega_s(ux)=\chi_D(u)\omega_s(x)\quad ((u,\textstyle\prod_{v\in S} v)=1).
+\end{equation}
+The second formula follows by direct scaling of the exponent. In particular the weight is invariant under unit conjugation.
+
+\subsection{Orientation coordinates}\label{sec:ori}
+At \(p^e\parallel N\), let \(\alpha_p(x)\) be the scalar by which \((1+x)/2\) acts on \(C_s[p^e]\). Define
+\[
+ r_p(x)=2\alpha_p(x)-1\ \in U_p,\qquad
+ U_p=\begin{cases}
+ (\Z/p^e\Z)^\times & p\text{ odd},\\
+ (\Z/2^{e+1}\Z)^\times & p=2 .
+ \end{cases}
+\]
+The scalar solves \(X^2-X+(1+An)/4=0\bmod p^e\). For odd \(p\) the discriminant is a unit square. At \(2\) the polynomial has the two simple roots \(0,1\) modulo \(2\), since \(-An\equiv1\bmod8\). They lift uniquely. At every \(p\mid N\) the two values of \(r_p\) are distinct and opposite. The extra bit in the modulus at \(2\) is essential, already for \(e=1\). More precisely, converting a root \(\alpha_2\bmod 2^e\) to \(2\alpha_2-1\bmod 2^{e+1}\) loses no information.
+
+These coordinates extend additively to the entire lattice, with values now in the residue rings. At an odd level prime use the scalar of \(x\) itself. At \(2^e\parallel N\) write \(x=c+2y\), with \(c\in\Z\) and \(y\in R_s\), and send it to
+\[
+ c+2\lambda(y)\bmod 2^{e+1},\qquad
+ \lambda(y)=\text{the scalar of \(y\) on \(C_s[2^e]\)}.
+\]
+Doubling removes the ambiguity in lifting \(\lambda(y)\). Two decompositions have scalar parts of the same parity, since a rational scalar integral over \(\Z\) is an integer. Changing \(c\) by \(2h\) changes \(y\) by \(-h\), so the value is well defined. Taking \(c=-1\) gives the required coordinate.
+
+At \(\ell\), the scalar \(t(x)\) on \(\operatorname{Lie}(J_s)\) has square \(-An\bmod\ell\). It lies in \(\F_{\ell^2}\), is nonzero and has trace zero to \(\F_\ell\). Fix a nonzero trace-zero element \(\rho\) and set \(r_\ell(x)=t(x)/\rho\in U_\ell=\F_\ell^\times\). Here too the two choices are opposite. For an additive extension to all of \(L_s\), compose the Lie action with an \(\F_\ell\)-linear functional on \(\overline{\F}_\ell\) taking \(\rho\) to \(1\). Its restriction to the trace-zero line is division by \(\rho\). Put
+\[
+ U=\prod_{p\mid N\ell}U_p,\quad
+ \rvec(x)=(r_p(x))_{p\mid N\ell},\quad
+ H=\prod_{p\mid N\ell}\{1,-1\}\ \subset U.
+\]
+Let \(\Omega(n)\) be the set of all tuples of the indicated choices. The group \(H\) acts simply transitively on it and has order \(2^k\). All coordinates are invariant under isomorphism. For integers \(u\) prime to \(S\), we have \(\rvec(ux)=u\rvec(x)\) with diagonal multiplication, since
+\((1+ux)/2=u(1+x)/2+(1-u)/2\).
+
+\subsection{Counting with one fixed orientation}
+For squarefree \(m\in\M\) and \(\beta\in\Omega(m)\) set
+\begin{equation}\label{eq:weightedpoint}
+ Z(m,\beta)=\sum_s
+ \sum_{\substack{x\in L_s/R_s^\times,\ Q_s(x)=Am\\ \rvec(x)=\beta}}
+             \omega_s(x)P_s \quad\text{in }G,
+\end{equation}
+using one representative per conjugation orbit.
+
+\begin{proposition}\label{prop:orbits}
+Keep the place over \(\ell\) fixed. For each such \(m,\beta\) there is a level ideal \(\nfr\) for which
+\[
+ Z(m,\beta)=\pm\red_\ell Y_{m,\nfr}.
+\]
+The sign is common to the entire sum. Conversely each choice of \(\nfr\) gives the corresponding orientation with the original tangent action.
+\end{proposition}
+\begin{proof}
+Write \(\theta=(1+\sqrt\Delta)/2\), so \(\OK=\Z[\theta]\). Elements \(x\in L_s\) of norm \(Am\) correspond to embeddings \(\OK\hookrightarrow R_s\) by \(\sqrt\Delta\mapsto x\). Indeed the image of \(\theta\) lies in \(R_s\) by the congruence at \(2\), and the converse follows from its quadratic equation. These embeddings are optimal since \(\OK\) is maximal.
+
+Let \(t_0\) be the residue at our place of the chosen \(\sqrt\Delta\). First take \(\rho\beta_\ell=t_0\). The CM action on a complex torus is normalized by its action on the tangent line. By the lifting correspondence of Cornut--Jetchev \cite[\S\S4.4--4.7, 4.10, Corollary~4.1 and Remark~6]{CJ}, the CM pairs of conductor one reducing to \(s\) correspond to the orbits of \emph{conjugate pairs} of optimal embeddings. The two members have distinct differentials \(t(x)\) and \(-t(x)\), which cannot be exchanged by a unit of \(R_s\). Thus precisely one member gives the chosen differential. This removes the conjugate-pair ambiguity without a factor two.
+
+For clarity, one can verify this conductor-one correspondence directly, first forgetting the level. Reduce \(\C/\OK\) with its action at the chosen place to \(J_0\). Given any supersingular \(J\) with an embedding of \(\OK\) of this tangent type, there is an \(\OK\)-linear isogeny \(J_0\to J\). Indeed supersingular curves are isogenous over the algebraic closure, and Skolem--Noether conjugates the transported quadratic embedding to the desired one in the rational endomorphism algebra. Clear denominators and divide out factors of \([\ell]\) as long as possible. The remaining inseparable degree is \(\ell^v\) with \(v<2\), since on \(J_0\) the purely inseparable map \([\ell]\) has degree \(\ell^2\) and agrees with the second relative Frobenius up to an isomorphism. The separable part identifies the target differential with the \(\ell^v\)-th power of the source differential on \(\sqrt\Delta\). Equal tangent types force \(v\) even, hence \(v=0\). The isogeny now has degree prime to \(\ell\) since \(J_0\) is supersingular. Its \(\OK\)-stable kernel lifts by prime-to-\(\ell\) torsion to an ideal subgroup of \(\C/\OK\), giving a CM lift. For injectivity take an \(\OK\)-linear isogeny of degree prime to \(\ell\) between two proposed lifts. If their reductions are \(\OK\)-isomorphic, composition with the isomorphism gives an endomorphism of the reduced source centralizing \(\OK\). It lies in \(\OK\), by the centralizer theorem and maximality. It therefore lifts to an endomorphism of the source. The two kernels agree after reduction and so agree in characteristic zero by prime-to-\(\ell\) specialization. The lifts are isomorphic as CM curves.
+
+At each \(p^e\parallel N\), the torsion of a full CM curve is free of rank one over \(\OK/p^e\OK\simeq(\Z/p^e\Z)^2\). The two idempotents show that a stable cyclic subgroup of order \(p^e\) is one entire factor. The specified scalar of \(\theta\) selects that factor uniquely, including at \(2\). These choices define the ideal \(\nfr\) and the subgroup \(\A\nfr^{-1}/\A\) in \eqref{eq:point}. Reduction preserves the action on this torsion. Consequently the orbits in \eqref{eq:weightedpoint} are indexed exactly once by \(\Pic(\OK)\).
+
+If \(\rho\beta_\ell=-t_0\), use the conjugate action on the same reduced CM pairs. This sends \(\theta\) to \(1-\theta\) and reverses every level label. Start therefore with the opposite level labels at \(t_0\) and conjugate the action. The ideal isogenies intertwine the conjugated actions as well. In particular all class images specialize at one place, and the original labels for \(m_0,\nfr_0\) give the very point used in \eqref{eq:large}.
+
+Finally take integral representatives \(\A\) prime to \(2N\ell\Delta\). The inclusion \(\A\subset\OK\) yields an isogeny \(\C/\A\to\C/\OK\) of degree \(\mathrm N\A\), preserving the action and carrying the level subgroup isomorphically to the chosen one. After good reduction this remains true. By \eqref{eq:weightlaws}, the weight at \(\A\) equals the weight at the trivial class times \(\chi_D(\mathrm N\A)\). Applying \(\bar f\) gives the proposition.
+\end{proof}
+
+
+\section{Separating orientations in a theta series}\label{sec:theta}
+
+\subsection{Detection with a finite precision budget}
+Choose a homomorphism \(\Phi:G\to\Z/2^a\Z\) such that
+\(\Phi(\overline Y_0)\) has order \(2^{b_0}\). Indeed, in a decomposition of the Sylow \(2\)-subgroup into cyclic factors, at least one coordinate has exactly that order. Take the projection to this factor, of order \(2^a\), killing the odd part of \(G\). In particular \(a\ge b_0\). Fix integer lifts \(b_s\) of \(\Phi(P_s)\), and put
+\[
+ c_*=\operatorname{lcm}_s(w_s/2).
+\]
+For a vector contributing to \eqref{eq:weightedpoint} the stabilizer in \(R_s^\times\) is precisely \(\{\pm1\}\). Its centralizer in the quaternion algebra is the embedded quadratic field, which has only these two units since \(\Delta<-4\) is fundamental. The orbit has size \(w_s/2\). In characteristic \(\ell>3\) the automorphism group of an elliptic curve has order \(2,4\) or \(6\), so \(c_*\mid6\) and \(v_2(c_*)\le1\).
+
+Each character \(\lambda\) of \(H\) extends to a character \(\psi_\lambda\) of \(U\) of \(2\)-power order. In each factor where we need a minus sign, project the Sylow \(2\)-subgroup onto a cyclic summand in which \(-1\) has nontrivial image, then take a faithful character of that summand. Kill the odd part. Fix such extensions, a number field containing their values, and a place above \(2\), with valuation \(v(2)=1,\ v(0)=+\infty\). Write \(\calO\) for the valuation ring in the completion.
+
+For any one of these \(\psi\), put \(q_z=e^{2\pi iz}\) and form
+\begin{equation}\label{eq:ternary}
+ F_\psi(z)=
+ \sum_s\frac{2c_* b_s}{w_s}
+ \sum_{\substack{x\in L_s\\ Q_s(x)\in A\M}}
+       \omega_s(x)\psi(\rvec(x))q_z^{Q_s(x)}.
+\end{equation}
+Write \(C_\psi(n)\) for its coefficient at \(An\). By counting orbits, for \emph{squarefree} \(m\in\M\),
+\begin{equation}\label{eq:cong}
+ C_\psi(m)\equiv c_*\sum_{\beta\in\Omega(m)}
+       \psi(\beta)\Phi(Z(m,\beta))\pmod{2^a\calO}.
+\end{equation}
+The right side uses the natural inclusion of \(\Z/2^a\Z\) in \(\calO/2^a\calO\).
+
+Choose \(\beta_0\) corresponding to the seed level ideal and reduction embedding of \eqref{eq:large}. The orbit construction gives \(Z(m_0,\beta_0)=\pm\overline Y_0\). By simple transitivity and character orthogonality on \(H\),
+\[
+ \sum_{\lambda\in\widehat H}\psi_\lambda(\beta_0)^{-1} C_{\psi_\lambda}(m_0)
+ \equiv c_*2^k\Phi(Z(m_0,\beta_0))\pmod{2^a\calO}.
+\]
+The right side has valuation \(a-b_0+k+v_2(c_*)<a-\tau\) by \eqref{eq:large}, so at least one \(\psi=\psi_\lambda\) satisfies
+\begin{equation}\label{eq:detect}
+             v(C_\psi(m_0))<a-\tau .
+\end{equation}
+Fix this character and write \(F=F_\psi\).
+
+Conversely, if \(m\in\M\) is squarefree and its twist fails to have minimal analytic rank, \eqref{eq:product} and Proposition~\ref{prop:point} imply that every \(Y_{m,\nfr}\) is torsion. The uniform bound of Section~\ref{sec:kummer} and Proposition~\ref{prop:orbits} imply that every \(\Phi(Z(m,\beta))\) is killed by \(2^\tau\). Equation \eqref{eq:cong} gives
+\begin{equation}\label{eq:fail}
+             v(C_\psi(m))\ge a-\tau .
+\end{equation}
+This uses the complete sum for each orientation. Individual summands need satisfy no torsion bound. For nonsquarefree indices we use only the integrality of the literal coefficients in \eqref{eq:ternary}.
+
+
+\subsection{A single weight-two character}
+Extend the weight \(\omega_s(x)\psi(\rvec(x))\) by zero off the restriction in \eqref{eq:ternary}, and call the result \(\lambda_s(x)\). This is periodic modulo \(L L_s\) for a common positive integer \(L\) supported on \(S\). At \(r\mid D\), one retains \(Q_s(x)\) divisible by \(r\) exactly once, with the desired unit class of \(Q_s(x)/A\), using \(Q_s(x)\bmod r^2\). At other odd primes of \(S\) the unit test needs only reduction modulo the prime. At \(2\) use the class of \(Q_s(x)/A\bmod 8\). The torsion and Lie actions use reduction modulo the corresponding primes or powers, with \(2^{e+1}\) sufficient for the level scalar when \(2^e\parallel N\). These conditions exclude the zero vector. For \(u\) prime to \(S\),
+\begin{equation}\label{eq:scalar}
+ \lambda_s(ux)=\eta(u)\lambda_s(x),\qquad
+ \eta(u)=\chi_D(u)\psi(u),
+\end{equation}
+using the diagonal map to \(U\). Enlarge \(L\) to contain a modulus for \(\eta\). Since \(x\) and \(-x\) have the same norm, \eqref{eq:detect} implies \(\eta(-1)=1\).
+
+Choose \(M\) divisible by \(8\) and every prime in \(S\), with no other prime factors. With \(\vartheta(z)=\sum_{j\in\Z}q_z^{j^2}\), we claim that
+\begin{equation}\label{eq:weighttwo}
+ W(z)=F(z)\vartheta(AMz)\in M_2(\Gamma_0(P),\xi),\qquad
+ \xi(d)=\eta(d)\leg{(2AM)\det G_s}{d}\quad ((d,P)=1),
+\end{equation}
+for a level \(P\) having precisely the prime divisors \(S\). Here the symbol is the Kronecker character. The square class calculation of Section~\ref{sec:geom} makes it independent of \(s\).
+
+For each \(s\) work with the rank-four lattice \(L'=L_s\oplus\Z\) of Gram matrix \(\operatorname{diag}(G_s,2AM)\), quadratic form \(Q\) and polar form \(\mathcal B\). Extend \(\lambda_s\) to \(L'\) by ignoring the last coordinate. Put \(\Lambda=L L'\), let \(J\) be its Gram matrix, and write \(\Lambda^\#\) for its dual under \(\mathcal B\). Its level, the least positive integer \(b'\) for which \(b'J^{-1}\) is even integral, divides \(2\det J\). Choose \(P\) divisible by \(L\), all these levels and every prime of \(S\), with no other prime factors. For \(h\in L'/\Lambda\) write
+\[
+ \Theta_h(z)=\sum_{x\in h+\Lambda}q_z^{Q(x)} .
+\]
+
+We give the coset calculation to fix the direction of the character. Write \(e(t)=\exp(2\pi i t)\). For \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\mathrm{SL}_2(\Z)\) with \(c>0\), Poisson summation on cosets of \(c\Lambda\) gives
+\begin{equation}\label{eq:gauss}
+ (\Theta_h|_2\gamma)(z)=
+ \frac{-1}{c^2\sqrt{\det J}}
+ \sum_{y\in\Lambda^\#} e\big((z+d/c)Q(y)\big)
+ \sum_{x\in(h+\Lambda)/c\Lambda}
+ e\left(\frac{aQ(x)+\mathcal B(y,x)}{c}\right).
+\end{equation}
+Indeed \(\gamma z=a/c-1/(c(cz+d))\). In the metric given by \(\mathcal B\), the Fourier transform of the four-dimensional Gaussian at \(y/c\) contributes \(-c^2(cz+d)^2 e((z+d/c)Q(y))\). The covolume is \(c^4\sqrt{\det J}\). This also gives holomorphy at all cusps, as the frequencies have bounded denominators and are nonnegative.
+
+Suppose \(P\mid c\). Translating \(x\) by \(cu\) for \(u\in\Lambda^\#\) is permissible, with \(cu\in\Lambda\) and \(cQ(u)\in\Z\). The inner sum vanishes unless \(ah+y\in\Lambda\). For surviving \(y\) we thus have \(y\in L'\) and \(h+dy\in\Lambda\). Hence \(Q(y),\mathcal B(y,x)\) are integers and
+\[
+ aQ(x)+\mathcal B(y,x)+dQ(y)\equiv aQ(x+dy)\pmod c .
+\]
+The inner sum with the \(d\)-phase is the same Gauss sum on \(\Lambda/c\Lambda\) as for \(h=0\). By the classical transformation of the unweighted even lattice theta series \(\Theta_0\) in rank four \cite[\S3.1]{Zagier}, we obtain
+\[
+ \Theta_h|_2\gamma=\leg{\det J}{d}\Theta_{-ah}
+                    =\leg{\det J}{d}\Theta_{ah}.
+\]
+Translation invariance and \(\Theta_h=\Theta_{-h}\) cover \(c=0\) and \(c<0\). In the weighted sum, reindexing by \(h\mapsto ah\) changes the weight to \(\lambda_s(dh)=\eta(d)\lambda_s(h)\). Since \(\det J=L^8(2AM)\det G_s\), summing over \(s\) proves \eqref{eq:weighttwo}.
+
+
+\section{From a minimum to a prime}\label{sec:transfer}
+
+The fixed factor \(A\) may be divisible by primes of the level. We keep the coefficient at \(A\) as a linear functional and apply Hecke operators only at primes outside \(S\). This allows the minimizing index to have arbitrary prime powers.
+
+\begin{proposition}\label{prop:transfer}
+Let \(S\) be a finite set of primes containing \(2\), and let \(\M=\M(S)\) be the set of positive integers satisfying a prescription on \(S\). Suppose \(\M\) contains no square. Let \(A=|D|\) be supported on \(S\), and let \(M\) be a positive integer divisible by \(8\) and by every prime of \(S\). Write \(q=e^{2\pi iz}\), \(\vartheta(z)=\sum_{j\in\Z}q^{j^2}\), and use \(F[b]\) for the coefficient of \(q^b\) in a power series \(F\) convergent for \(|q|<1\). Suppose
+\[
+ W(z)=F(z)\vartheta(AMz)\in M_2(\Gamma_0(P),\xi)
+\]
+for a single Dirichlet character \(\xi\), where the prime divisors of \(P\) are exactly the members of \(S\). Suppose the \(F[An]\) for \(n\in\M\) lie in a number field and are integral at a fixed place above \(2\), with \(v(2)=1\) and \(v(0)=+\infty\). If at least one of them is nonzero, there is a positive-density Chebotarev class of primes \(p\in\M\) on which
+\[
+ v(F[Ap])=w_*:=\min_{n\in\M}v(F[An])<+\infty .
+\]
+\end{proposition}
+
+\begin{proof}
+The minimum exists by integrality and discreteness. For \(n\in\M\), every positive \(n-Mj^2\) belongs to \(\M\), and \(n=Mj^2\) is impossible since \(n\) is odd. Pairing \(j\) with \(-j\) gives
+\begin{equation}\label{eq:transfer-shift}
+ W[An]-F[An]=2\sum_{\substack{j\ge1\\ Mj^2<n}} F[A(n-Mj^2)],
+ \qquad v(W[An]-F[An])\ge w_*+1 .
+\end{equation}
+In particular the two series attain the same minimum at the same indices in this set.
+
+\medskip
+\noindent\emph{The coefficient at \(A\).}
+Use the cuspidal newform decomposition with fixed character and the Eisenstein basis in weight two \cite[Theorems~5.8--5.10 and~9.4, with the fixed-character variant]{Stein}. Expand \(W=\sum_i c_i W_i\) in this basis, including the level translates. Write \(t_i(n)\) for the eigenvalue of \(T_n\) on \(W_i\) when \((n,P)=1\). The \(t_i\) are multiplicative with \(t_i(1)=1\), and for \(p\notin S\) they satisfy
+\begin{equation}\label{eq:transfer-power}
+ t_i(p^j)=t_i(p)t_i(p^{j-1})-p\xi(p)t_i(p^{j-2})\qquad(j\ge2).
+\end{equation}
+Indeed a translate \(g(dz)\) of a normalized cuspidal newform retains the eigenvalues of \(g\) away from \(P\). For a primitive Eisenstein pair \(\alpha,\beta\) with \(\alpha\beta=\xi\) on units, the divisor coefficients
+\[
+ \sum_{b\mid n}\alpha(n/b)\beta(b)b
+\]
+give \(t_i(p)=\alpha(p)+p\beta(p)\) and \eqref{eq:transfer-power}, also for every translate. For the trivial pair one uses \(E_2(z)-dE_2(dz)\) with \(d>1\) dividing \(P\). Its positive coefficients, up to normalization, are \(\sigma_1(n)-d\sigma_1(n/d)\), taking the second term to be zero when \(n/d\) is nonintegral. These give the same recurrence away from \(P\) with \(t_i(p)=1+p\), even for composite \(d\). We need no assertion about the operators at primes dividing \(P\).
+
+For \((n,P)=1\) we have \((n,A)=1\), so the Fourier coefficient formula gives
+\[
+ t_i(n)W_i[A]=(T_nW_i)[A]
+   =\sum_{d\mid(A,n)}d\xi(d)W_i[An/d^2]=W_i[An].
+\]
+Consequently there are scalars \(b_i\) in a common number field containing the eigenvalues, the character values and the given coefficients such that
+\begin{equation}\label{eq:transfer-linear}
+ W[An]=\sum_i b_i t_i(n)\qquad(n\in\M).
+\end{equation}
+In fact \(b_i=c_iW_i[A]\) is a complex solution. By \eqref{eq:transfer-shift}, all \(W[An]\) in the system lie in the field. Choose a basis of the row space from the rows \((t_i(n))_i\) and solve the corresponding equations over the field. Consistency over \(\C\) ensures that every remaining equation holds. This argument allows denominators in the \(b_i\).
+
+\medskip
+\noindent\emph{Reduction to single traces.}
+Extend \(v\) to this field and work in its completion. For a cuspidal constituent take the two-dimensional \(2\)-adic representation of its newform \cite[Th\'eor\`eme~6.1, (6.1.1)]{Galois}. For an Eisenstein pair take \(\alpha\oplus(\chi_{\mathrm{cyc}}\beta)\), where \(\chi_{\mathrm{cyc}}\) is the \(2\)-adic cyclotomic character and Dirichlet characters act through the Galois action on roots of unity. The trivial pair gives \(1\oplus\chi_{\mathrm{cyc}}\). These representations \(\rho_i\) are unramified outside \(S\) at finite primes. For a representative \(g_p\in\GQ\) of arithmetic Frobenius at \(p\notin S\) we have
+\[
+ \tr\rho_i(g_p)=t_i(p),\qquad \det\rho_i(g_p)=p\xi(p).
+\]
+By continuity and Chebotarev all determinants agree on \(\GQ\) with the unit-valued character \(\delta=\chi_{\mathrm{cyc}}\xi\). By compactness each image preserves a lattice, so we may take all matrices integral.
+
+Write \(T(g)=(\tr\rho_i(g))_i\), with multiplication of tuples componentwise. Multiplying \(Y+\det(Y)Y^{-1}=\tr(Y)I\) by \(X\) and taking traces, with \(X=\rho_i(g)\) and \(Y=\rho_i(h)\), gives
+\begin{equation}\label{eq:transfer-trace}
+ T(g)T(h)=T(gh)+\delta(h)T(gh^{-1}).
+\end{equation}
+The common determinant makes the second multiplier a scalar. The Frobenius representatives need not commute. For this identity and related uses of it see Bella\"iche \cite[(2.1.4) and \S10.3]{Bellaiche}, OpenAI \cite[Lemma~7.7]{OA2} and Burungale--Tian \cite[Proposition~10.9]{BT}.
+
+Choose \(n_1\in\M\) attaining \(w_*\). For each \(p^e\parallel n_1\), induction in \eqref{eq:transfer-power} gives
+\[
+ (t_i(p^e))_i=\sum_{j=0}^{\lfloor e/2\rfloor}
+     \binom{e-j}{j}(-p\xi(p))^j T(g_p)^{e-2j}.
+\]
+Multiply these expansions over \(p\mid n_1\). Each monomial has integral scalar coefficient, and the exponent at each \(p\) retains its parity. Since \(n_1\) is nonsquare, at least one exponent is odd in every monomial. Thus every monomial contains at least one trace factor. Applying \eqref{eq:transfer-trace} repeatedly reduces each product to a sum of single traces with coefficients in the valuation ring. We obtain
+\[
+ (t_i(n_1))_i=\sum_\nu u_\nu T(g_\nu),\qquad v(u_\nu)\ge0.
+\]
+
+For every quadratic Dirichlet character \(\chi\) of conductor supported on \(S\), every \(g_\nu\) satisfies
+\[
+ \chi(g_\nu)=\prod_{p^e\parallel n_1}\chi(p)^e=\chi(n_1).
+\]
+Indeed, removing pairs of factors in the prime-power expansion and inverting factors in \eqref{eq:transfer-trace} preserve this product. In particular the two characters \(\leg{-1}{\cdot}\), \(\leg{2}{\cdot}\) determine the odd residue modulo \(8\), and the characters \(\leg{\cdot}{r}\) for odd \(r\in S\) determine the other prescribed classes.
+
+\medskip
+\noindent\emph{A finite quotient.}
+Set \(\Phi(g)=\sum_i b_i\tr\rho_i(g)\). By \eqref{eq:transfer-linear}, \(W[An_1]=\sum_\nu u_\nu\Phi(g_\nu)\). Since the left side has valuation \(w_*\) by \eqref{eq:transfer-shift}, some \(g=g_\nu\) satisfies \(v(\Phi(g))\le w_*\).
+
+Let \(\varpi\) be a uniformizer of the completion and choose \(j\ge1\) with
+\[
+ jv(\varpi)+\min_i v(b_i)>w_*.
+\]
+Take the finite quotient of \(\GQ\) given by all the \(\rho_i\bmod\varpi^j\) together with the quadratic characters specifying \(\M\). Conjugacy to the image of \(g\) in this quotient preserves the prescribed signs and each trace modulo \(\varpi^j\). For every prime \(p\notin S\) in this conjugacy class we therefore have \(p\in\M\) and \(v(\Phi(g_p)-\Phi(g))>w_*\). It follows that
+\[
+ v(W[Ap])=v(\Phi(g_p))=v(\Phi(g))\le w_* .
+\]
+By \eqref{eq:transfer-shift} and minimality, \(v(F[Ap])=w_*\). Chebotarev gives this class positive density.
+\end{proof}
+
+\begin{remark}[A compactness proof of exact attainment]\label{rem:compact}
+Work with any field embedding \(\iota:\C\hookrightarrow\C_2=\widehat{\overline{\Q}_2}\). The formalization gives exact attainment in Proposition~\ref{prop:transfer} without assuming algebraicity or integrality of the original coefficients. Take \(b_i=\iota(c_iW_i[A])\) directly. The trace identity puts \(\iota(W[An])\) for every allowed \(n\) in the integral span of the values of \(\Phi\) on the prescribed signature fibre. Let \(R\) be the maximum of their absolute values there, adjoining zero. This maximum exists by compactness and continuity. Thus \(|\iota(W[An])|_2\le R\). By induction on \(n\), the paired sum in \eqref{eq:transfer-shift} has absolute value at most \(R/2\) after multiplication by two. Hence \(|\iota(F[An])|_2\le R\) for all allowed \(n\), so \(R>0\). The maximum of \(|\Phi|_2\) persists on an open conjugacy-invariant neighbourhood in the fibre, which contains the inverse image of a conjugacy class in a finite quotient. For its good primes, \(|\iota(W[Ap])|_2=R\), and the strict error bound gives \(|\iota(F[Ap])|_2=R\). The Lean theorem \textsf{exact\_prime\_transfer} proves this assertion for arbitrary \(\iota\). Its specialization \textsf{prime\_transfer\_at\_place} realizes the order at the prescribed place on the coefficient field.
+\end{remark}
+
+\section{Conclusion}\label{sec:conclusion}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The sign was fixed in Section~\ref{sec:seeds}. Use the enlarged prescription of Section~\ref{sec:set} and the series \(F\) of \eqref{eq:ternary} chosen in \eqref{eq:detect}. The set \(\M\) contains no square, \(A\) is supported on \(S\), the coefficients are integral at \(v\), and \eqref{eq:weighttwo} supplies the common weight-two character. Proposition~\ref{prop:transfer} therefore gives a positive-density Chebotarev class of primes \(p\in\M\) with
+\[
+ v(C_\psi(p))=\min_{n\in\M}v(C_\psi(n))
+             \le v(C_\psi(m_0))<a-\tau .
+\]
+Primes are squarefree, so \eqref{eq:fail} rules out failure of minimal analytic rank. Since \(\M\subseteq\M(S_0)\), the original local conditions hold. The Gross--Zagier--Kolyvagin theorem \cite[Theorem~3.7]{Zhang} identifies the algebraic rank and gives finiteness of the Tate--Shafarevich group.
+\end{proof}
+
+\section{Prime twists from a single calculation}\label{sec:map}
+
+We give a second use of the detector. Suppose we have a map on cyclic
+pairs and know one of its genus sums exactly. We can test the point itself
+in place of using any assertion about nonvanishing of an $L$-function.
+The choice of which quadratic eigenspace to test matters here.
+
+Let $B$ be a rational elliptic curve and $N$ its conductor. By a
+\emph{map on cyclic pairs} we mean a rule $P(W,T)\in B(\C)$ on
+complex elliptic equations with a point of exact order $N$, invariant
+under pointed isomorphisms and replacement of $T$ by another generator
+of $\langle T\rangle$. We impose the following rationality and regularity
+condition. On this locus in the five Weierstrass coefficients and the two
+coordinates of $T$, finitely many triples of integer polynomials represent
+$P$ in projective coordinates. Every pair admits a nonzero triple, and each
+nonzero triple represents the same point there. For $N=1$ use the identity
+section. A morphism $Y_0(N)\to B$ over $\Q$ gives such data by taking
+principal open sets in the inverse images of affine charts, clearing
+denominators and multiplying each triple by an equation cutting out the
+complement of its basic open. The companion explains this construction
+and the specialization argument.
+
+Take coprime squarefree $D,d$ congruent to $1\bmod4$, both of absolute
+value greater than one, with $\Delta=Dd<-4$ a unit square at every
+prime of $2N$. Fix one level ideal $\nfr$ in $\Q(\sqrt{\Delta})$ as in
+Section~\ref{sec:point}. Let $Y$ be the sum in \eqref{eq:point}, using
+$P$ in place of the modular parametrization. Write $c$ for complex
+conjugation. Put
+\[
+ Z_d=Y-\operatorname{sgn}(D)cY,\qquad
+ Z_D=Y-\operatorname{sgn}(d)cY .
+\]
+We do not divide by $2$. The formula for the action on $Y$ gives
+$gZ_d=\chi_d(g) Z_d$ and $gZ_D=\chi_D(g) Z_D$. Indeed this holds on
+$G_K$ by \eqref{eq:anti}, and follows on the other coset by applying $c$.
+
+\begin{theorem}\label{th:map}
+Write $d=\eps m_0$ with $m_0>0$ and $\eps=\pm1$. If $Z_d$ is
+nontorsion, there is a positive-density Chebotarev class of primes $p$
+such that $B^{(\eps p)}(\Q)$ has positive rank. We can require $p$ to
+have the unit square classes of $m_0$ on any given finite set $S_0$
+containing the primes of $2N$ and disjoint from the prime divisors of
+$m_0$. If only $Y$ is known to be nontorsion, a fixed choice of sign
+still gives positive rank on such a class, with local conditions
+corresponding to one of the two possible orderings of $D,d$.
+\end{theorem}
+
+\begin{proof}
+Only the reductions in the desired eigenspace should contribute to
+detection. The point $Z_d$ comes from a rational point of infinite order
+on the twist by $d$. Apply Lemma~\ref{lem:kummer} to that point and
+$K=\Q(\sqrt{\Delta})$, obtaining an inert prime $\ell$ at which the
+order of $\overline{Z_d}$ has $2$-part greater than $2^{\tau+k+1}$.
+Here $\tau$ is the uniform torsion exponent in Section~\ref{sec:kummer}
+and $k$ counts the orientation choices as in Section~\ref{sec:theta}.
+Exclude the same finite exceptions as before, including the bad primes
+for the charts of $P$. Impose the local conditions of
+Section~\ref{sec:set}, preserving inertness at $\ell$. For a squarefree
+allowed $m$ use $d_m=\eps m$, and write $Y_m$ for any of the
+corresponding level sums.
+
+Let $F$ be the $\ell$-power Frobenius on $G=B(\F_{\ell^2})$.
+For a Frobenius lift $g$ at the chosen place, $gc^{-1}$ fixes
+$\Q(\sqrt{Dd_m})$. Therefore
+\[
+ F\overline{Y_m}
+   =\chi_D(g)\chi_D(c)\overline{cY_m},\qquad
+ \overline{Z_{d_m}}=(1-\chi_D(\ell)F)\overline{Y_m}.
+\]
+In particular the endomorphism on the right is independent of $m$.
+Choose a homomorphism to a cyclic $2$-group preserving the $2$-part
+of the order of $\overline{Z_d}$ and precompose it with
+$1-\chi_D(\ell)F$. Use this composite for $\Phi$ in
+Section~\ref{sec:theta}. The reduction of a cyclic pair and the
+genus weight only use the rational map and the class group. The
+orientation calculation, including the cost of the stabilizers, is
+unchanged. In that calculation $|D|>2$ suffices, since $m>1$ on every
+squarefree shell and $|D|m>4$. Thus it also applies to $D=-3$.
+
+If $B^{(d_m)}(\Q)$ has rank zero, each $Z_{d_m}$ is torsion and the
+bound \eqref{eq:fail} follows for the composite. The strict inequality
+at the seed and Proposition~\ref{prop:transfer} rule this out for a
+Chebotarev class of primes. Finally, $Z_d+Z_D=2Y$. Interchanging the
+factors preserves the genus character, because $\chi_D$ and $\chi_d$
+coincide on norms of ideals prime to $\Delta$. This proves the last
+assertion.
+\end{proof}
+
+\subsection{Two exact ranks and a finite certificate}
+
+\begin{theorem}\label{th:both}
+Suppose $Y$ has infinite order. Then the ranks over $\Q$ of $B^{(D)}$
+and $B^{(d)}$ add to one and both Tate--Shafarevich groups are finite.
+For each $t\in\{D,d\}$ choose a finite set $S_t$ of primes containing
+the divisors of $2N$ and disjoint from the prime divisors of $t$.
+There is a positive-density Chebotarev class $\mathcal P_t$ with the
+following properties for every $p\in\mathcal P_t$:
+\begin{enumerate}
+\item $p$ belongs to the unit square classes of $|t|$ at $S_t$.
+\item $B^{(\operatorname{sgn}(t)p)}$ has the same rank over $\Q$ as
+$B^{(t)}$, and its Tate--Shafarevich group is finite.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First we give an argument using classical theorems. The polynomial charts
+give a morphism on the locus of marked equations. Isomorphism invariance
+gives descent to the moduli problem of elliptic curves with a point of
+order $N$, since equations exist locally and their changes of coordinates
+are among the specified isomorphisms. The equalities on complex points
+are equalities of morphisms on these reduced characteristic-zero charts.
+Generator invariance gives descent to cyclic subgroups, and the universal
+property of the coarse moduli space gives a map $Y_0(N)\to B$ over $\Q$.
+The map extends over the cusps by properness and smoothness of the source
+curve. It is nonconstant, since a constant map gives zero genus sum.
+Subtracting its value at $\infty$ leaves every sum unchanged. We thus have
+a modular parametrization of conductor level.
+
+The two factors have opposite signs by \eqref{eq:sign}, since
+$\chi_{Dd}(-N)=-1$. As in Proposition~\ref{prop:point}, infinite order
+of $Y$ implies that the derivative of the product at $1$ is nonzero.
+Hence the analytic ranks add to one, and \cite[Theorem~3.7]{Zhang}
+gives the first assertion. For the factor $d$, apply
+Theorem~\ref{th:main} to the base curve $B^{(\operatorname{sgn}(d))}$
+and the classes of $|d|$ at $S_d$. This curve is good outside the
+primes of $2N$. Its twist by $|d|$ has the same sign as the prime
+twists in the prescription, so minimal rank is exactly the rank of
+$B^{(d)}$. Apply the same argument to $D$.
+\end{proof}
+
+The formal companion gives a second proof of Theorem~\ref{th:both}
+using Kolyvagin's Euler system method \cite{Kolyvagin}. For
+the ring class character argument see Bertolini and Darmon
+\cite[Theorem~2.2]{BD}, and especially Nekov\'a\v r
+\cite[Theorems~3.2 and 7.3, \S7.5]{Nekovar}. The initial rank sum
+and finiteness are also consequences of the latter work. The formal
+proof works with the two rational twists, constructs integral
+derivative cocycles and compares their local orders by a pairing
+argument. The ternary detector transfers
+infinite order of the whole genus sum while one twist is kept fixed.
+An algebraic descent proves the rank sum and finiteness for each pair.
+Subtracting the fixed rank gives the desired equality for the other
+factor. This is the route taken in the two examples below.
+
+\begin{proposition}[One reduction]\label{prop:one}
+The point $Y$ has infinite order if and only if, at some place of good
+reduction of odd residue characteristic, its reduction has order divisible
+by four. If $B(\Q)[2]=0$, it suffices and is necessary that the order
+be even at some such place.
+\end{proposition}
+\begin{proof}
+Suppose first that $Y$ is torsion and let $T$ be its $2$-primary
+component. At an odd prime of $D$ the curve has good reduction, so
+inertia fixes $T$. Some inertia element there changes the sign of
+$\sqrt D$ alone. Similarly at a prime of $d$ we can change the sign
+of $\sqrt d$ alone while fixing $T$. Their product acts by $-1$ on
+$T$ by \eqref{eq:anti}, so $2T=0$. The subgroup $G_K$ therefore
+fixes $T$, and so does the other coset since the first inertia element
+represents it. Hence $T\in B(\Q)[2]$. Reduction cannot increase the
+order of a torsion point.
+
+Conversely, if $Y$ has infinite order, one of $Z_d,Z_D$ has infinite
+order. Apply Lemma~\ref{lem:kummer} on its rational twist at primes
+inert in $K$, omitting the finitely many primes where the curve or
+twisting isomorphism has bad reduction. At such a place the reduction
+of that projection is obtained from $\overline Y$ by an endomorphism
+$1\pm F$, as in Theorem~\ref{th:map}. Thus the $2$-part of the order
+of $\overline Y$ is unbounded.
+\end{proof}
+
+\section{The congruent number curve at level 32}\label{sec:level32}
+
+We apply Theorem~\ref{th:map} to the curve \(E\) given by \(y^2=x^3-x\).
+For a prime \(p\) the two twists \(E^{(p)}\) and \(E^{(-p)}\) have the same model
+\[
+ E_p\colon\quad y^2=x^3-p^2x.
+\]
+
+\begin{theorem}\label{th:level32}
+There are two Chebotarev classes of positive density. For primes
+\(p\) in the first, \(p\equiv 5\bmod 8\) and \(\rk E_p(\Q)=1\).
+For primes in the second, \(p\equiv 3\bmod 8\) and
+\(\rk E_p(\Q)=0\). The Tate--Shafarevich group of \(E_p\) is
+finite in both classes. For every prime
+\(p\equiv3\bmod8\) one has
+\[
+ E_p(\Q)=\{O,(0,0),(p,0),(-p,0)\}.
+\]
+In particular, for some \(c>0\) and all sufficiently large \(X\), at least
+\(c\pi(X)\) primes up to \(X\) in the first progression give rank one,
+and at least \(c\pi(X)\) in the second give rank zero.
+\end{theorem}
+
+These rank conclusions are classical. In fact Tian's rank theorem
+\cite{Tian} gives rank one for every prime \(p\equiv5\bmod8\).
+In his notation take \(k=0,\ n=m=p\). The class group of
+\(\Q(\sqrt{-2p})\) has \(2\)-rank one by genus theory, and the
+ramified prime over \(2\) has nonsquare class since
+\(\chi_p(2)=-1\). Hence the class group has no element of order
+four, as required. Our purpose is to give all the data for the
+algebraic transfer explicitly. The key calculation is that the
+difference of two CM images has abscissa \(5/4\). It uses
+only a cycle of two isogenies and the addition law. The description of all rational points in the second progression
+will follow by descent.
+
+The discriminant of \(E\) is \(2^6\). At \(2\) the substitution
+\(x=X+1,\ y=Y+X\) gives coefficients \([2,2,0,2,0]\).
+Here \(b_2=12,\ a_6=0,\ b_8=-4\), so Tate's algorithm stops at type
+\(\mathrm{III}\). The equation is minimal and the conductor exponent
+is \(6+1-2=5\) by the Ogg--Saito formula \cite{Saito}. Thus \(N_E=32\).
+
+\subsection{A coordinate for a cyclic subgroup of order eight}
+
+Let \(W/\C\) be an elliptic curve in Weierstrass form with a point
+\(R\) of order four.
+Write \(H=2R\) and \(e=x(H)\). Completing the square and centering at
+\(H\) gives coordinates
+\[
+ X=x-e,\qquad Y=y+(a_1x+a_3)/2,\qquad
+ Y^2=X^3+aX^2+bX,
+\]
+where \(a=3e+b_2/4\) and \(b=3e^2+b_2e/2+b_4/2\) in the usual
+Weierstrass notation. Nonsingularity gives \(b(a^2-4b)\ne0\).
+Translation by \(H=(0,0)\) sends \(X\) to \(b/X\). Since \(R+H=-R\),
+we have \(r=X(R)\ne0\) and \(r^2=b\). Put
+\[
+ A(W,R)=a/r.
+\]
+This ratio determines the isomorphism class of the underlying curve.
+Indeed the substitution \(X=rX_0,\ Y=r^{3/2}Y_0\) gives
+\(Y_0^2=X_0^3+A(W,R)X_0^2+X_0\).
+
+The quotient \(\phi\colon W\to W'\) by \(H\) is given by
+\[
+ X'=X+a+b/X,\qquad Y'=Y(1-b/X^2),\qquad
+ Y'^2=X'^3-2aX'^2+(a^2-4b)X'.
+\]
+Substitution verifies the equation, and the morphism of smooth projective
+curves so obtained sends precisely \(O,H\) to the origin. It is therefore
+the desired isogeny. As \(X'(\phi R)=a+2r\), recentering at \(\phi R\)
+gives coefficients and abscissa
+\begin{equation}\label{eq:two-gap}
+ a'=a+6r,\qquad b'=4r(a+2r),\qquad
+ X'-X'(\phi R)=G_r(X),\quad G_r(z)=\frac{(z-r)^2}{z}.
+\end{equation}
+An isomorphism of Weierstrass models multiplies the centered abscissas
+and \(a\) by a common nonzero scalar \(\lambda\), and \(b\) by
+\(\lambda^2\). Also \(G_{\lambda r}(\lambda z)=\lambda G_r(z)\).
+
+Now let \(S\) have order eight and take \(R=2S\). Define
+\[
+ t(W,S)=\frac{G_r(X(S))}{r}.
+\]
+The numerator is the centered abscissa of the point \(\phi S\) of order
+four, hence is nonzero. The scaling rule proves invariance under
+isomorphisms. Replacing \(S\) by any odd multiple fixes \(H\) and
+changes each of \(R,\phi S\) at most by sign. Their abscissas are
+unchanged, which proves generator invariance. Applying the order-four
+calculation to \(\phi S\), we get
+\begin{equation}\label{eq:two-rec}
+ t(W,S)^2=4(A(W,R)+2),\qquad
+ A(W',\phi S)=\frac{A(W,R)+6}{t(W,S)}.
+\end{equation}
+Indeed \(r^2t(W,S)^2=b'\) and \(A(W',\phi S)=a'/(rt(W,S))\).
+Both identities hold for any choice of the quotient by \(H\), by
+uniqueness up to isomorphism.
+
+\subsection{A rational map on pairs of level 32}
+
+Take a point \(T\) of order \(32\) on \(W\) and put \(W_0=W,\ T_0=T\).
+For \(j=0,1\), let \(\phi_j\colon W_j\to W_{j+1}\) be the quotient
+by the subgroup of order two in \(\langle T_j\rangle\), and set
+\(T_{j+1}=\phi_j T_j\).
+For \(0\le j\le2\) put \(S_j=2^{2-j}T_j\), of order eight, and set
+\[
+ (u,v,w)=\bigl(t(W_0,S_0),t(W_1,S_1),t(W_2,S_2)\bigr).
+\]
+The triple depends only on the isomorphism class of
+\((W,\langle T\rangle)\), since an odd multiple of \(T\) induces the
+same odd multiple at every step. As \(\phi_j S_j=2S_{j+1}\),
+eliminating \(A\) from \eqref{eq:two-rec} gives
+\begin{equation}\label{eq:two-tower}
+ uv^2=(u+4)^2,\qquad vw^2=(v+4)^2,\qquad uvw\ne0 .
+\end{equation}
+For example \(uv^2=4(A(W_0,2S_0)+6+2u)=(u+4)^2\).
+With \(x=u/4\) and \(y=v/4\), the first equation becomes
+\(4xy^2=(x+1)^2\), the AGM form of Kohel's \(X_0(8)\)
+correspondence \cite[\S4]{Kohel}.
+
+Define
+\begin{equation}\label{eq:map32}
+ f(W,\langle T\rangle)=
+ \left(\frac v4,\ \frac{(v+4)v(u-4)}{8w(u+4)}\right).
+\end{equation}
+The denominators are nonzero by \eqref{eq:two-tower}. The square of the
+ordinate is \(v^3(u-4)^2/(64(u+4)^2)=v(v^2-16)/64\), as required
+for a point of \(E\).
+
+For comparison, \(X_0(32)\) with origin \(\infty\) has model
+\(y^2=x^3+4x\) \cite[\S2]{Tian}, equivalently \(2\beta^2=\alpha^3+\alpha\)
+by \(x=2\alpha,\ y=4\beta\). Put
+\[
+ \alpha=\frac{u+4}{2v},\qquad
+ \beta=\frac{\alpha(v+4)}{2w}.
+\]
+Then \(\alpha^2=u/4,\ (\alpha+\alpha^{-1})/2=v/4\) and
+\(2\beta^2=\alpha^3+\alpha\). Formula \eqref{eq:map32} is the image
+of this point under the degree-two isogeny
+\[
+ (\alpha,\beta)\longmapsto
+ \left(\frac{\alpha+\alpha^{-1}}2,\
+       \frac{\beta(\alpha-\alpha^{-1})}{2\alpha}\right)
+\]
+of Tian, Yuan and Zhang \cite[p.~723]{TYZ} at twist parameter one.
+We will evaluate \eqref{eq:map32} directly on the ideal lattices, so
+the calculation is independent of any identification of cusps.
+
+To check the chart condition of Theorem~\ref{th:map}, compute successively
+\[
+ \begin{aligned}
+ d_k&=x(kT)-x(16T) &&(k=8,4,2,1),\\
+ d'_k&=G_{d_8}(d_k) &&(k=4,2,1),\\
+ d''_k&=G_{d'_4}(d'_k) &&(k=2,1).
+ \end{aligned}
+\]
+By \eqref{eq:two-gap} these are centered abscissas in the successive
+models specified there. They are all nonzero since in each case the
+multiple has order at least four and the center has order two. Thus
+\[
+ u=d'_4/d_8,\qquad v=d''_2/d'_4,\qquad
+ w=G_{d''_2}(d''_1)/d''_2 .
+\]
+The division-polynomial formula \(x(kT)=\Phi_k(T)/\psi_k(T)^2\)
+has nonzero denominator for \(k=1,2,4,8,16\).
+Consequently the two coordinates in \eqref{eq:map32} are quotients
+\(L_1/M_1,L_2/M_2\) of integral polynomials in the five Weierstrass
+coefficients and \(x(T),y(T)\), with \(M_1M_2\ne0\) on the entire
+locus of exact order \(32\). The single projective chart
+\([L_1M_2:L_2M_1:M_1M_2]\) suffices.
+
+\subsection{The two ideal classes and their isogenies}
+
+Take \(D=-3,\ d=5,\ \Delta=-15\). These are odd fundamental
+discriminants, with \(D\) and \(d\) coprime and both \(5\bmod8\).
+Write \(K=\Q(\sqrt{-15})\) and \(\OK=\Z[\theta]\), where
+\(\theta=(1+\sqrt{-15})/2\) satisfies \(\theta^2-\theta+4=0\).
+The roots \(0,1\) modulo \(2\) lift uniquely to \(20,13\) modulo \(32\),
+respectively. Thus a quotient \(q\colon\OK\to\Z/32\Z\) picks one
+prime \(\mathfrak p=\ker(q\bmod2)\) above \(2\), and
+\(\nfr=\ker q=\mathfrak p^5\). Indeed, the kernel has norm \(32\)
+and is supported at this one prime.
+
+The reduced primitive positive forms of discriminant \(-15\) are
+\([1,1,4]\) and \([2,1,2]\). The leading coefficient is at most
+\(\sqrt{15/3}\), and the usual boundary convention takes the middle
+coefficient positive in both cases. Thus \(h_K=2\). Neither prime
+above two is principal, since
+\[
+ 4\mathrm N(x+y\theta)=(2x+y)^2+15y^2
+\]
+cannot equal \(8\) for integers \(x,y\). The genus character takes
+the value \(\chi_{-3}(2)=-1\) on the nonprincipal class. We may use
+\(\mathfrak p\) to compute this value since its norm is prime to \(D\),
+and homotheties of lattices preserve the pairs in \eqref{eq:point}.
+
+Fix either choice of \(\mathfrak p\) throughout. On \(\C/\A\) the
+points killed by \(\ker q\) form \(C_{\A}=\A\mathfrak p^{-5}/\A\).
+This module is free of rank one over \(\OK/\mathfrak p^5\simeq\Z/32\Z\)
+by local principality of \(\A\). Thus its generators are exactly the
+points \(T\) of order \(32\) on which every \(z\in\OK\) acts as
+\(q(z)\). The natural isogeny
+\[
+ \C/(\mathfrak p\A)\longrightarrow\C/\A
+\]
+has degree two and kernel \(\A/\mathfrak p\A\), the subgroup of
+order two in \(C_{\mathfrak p\A}\). Its image on \(C_{\mathfrak p\A}\)
+is \(\A\mathfrak p^{-4}/\A=2C_\A\), since \(2\) generates the
+maximal ideal locally at \(\mathfrak p\). In particular a generator
+maps to an odd multiple of twice a generator on the target.
+
+Multiplication by \([\mathfrak p]\) interchanges the two classes.
+Hence each quotient step advances to the other class and carries the
+remaining cyclic subgroup to the corresponding subgroup there. More
+explicitly, starting at either class, the images of a level-\(32\)
+generator after one and two steps are odd multiples of twice and four
+times a generator in the respective target classes. It follows from
+generator invariance at level eight that the triples for the principal
+and nonprincipal classes have the form
+\[
+ (u,v,u),\qquad (v,u,v).
+\]
+This uses the same prime above two on both steps.
+
+Here \(u\ne v\). Otherwise \eqref{eq:two-rec} gives equal values of
+\(A\) for the two source curves, so they are isomorphic. Composing
+the degree-two isogeny with an isomorphism back would give an
+endomorphism of degree two on \(\C/\OK\), contrary to the norm
+calculation. Morton also finds period two for discriminant \(-15\)
+in his study of Frobenius at two \cite[Theorems~1--2 and
+Table~1]{Morton}. Indeed his relation \(a^2b^2+2a+b^2=0\) yields
+the first equation of \eqref{eq:two-tower} under
+\(u=4/a^2,\ v=4/b^2\), with \(a=-2(u+4)/(uv)\) on a nonzero cycle.
+
+\subsection{The genus-character difference}
+
+Write \(P,Q\) for the respective images of the two classes. The sum
+in \eqref{eq:point} is \(Y_{5,\nfr}=P-Q\). For \(n=15\) and
+\((d_0,d_1)=(5,3)\), Tian, Yuan and Zhang use the same quadratic
+extension \(K(\sqrt{-3})=K(\sqrt5)\) of \(K\). Their quadratic point
+\(P_\chi\) is then a two-term difference on the isogenous curve, and
+they pass to its image \(R_\chi\) on \(E\)
+\cite[\S3, pp.~737--739 and 750--751]{TYZ}. We compute the difference
+for our map and both choices of level ideal.
+
+Put \(s=u+v,\ z=uv\). The two equations
+\(uv^2=(u+4)^2,\ vu^2=(v+4)^2\) give, by subtraction and addition,
+\[
+ z+s+8=0,\qquad zs=s^2-2z+8s+32,\qquad s^2+9s+24=0,
+\]
+where the first equality uses \(u\ne v\).
+By \eqref{eq:map32} the abscissas are \(v/4,u/4\), and
+\[
+ \begin{aligned}
+ y(P)+y(Q)
+ &=\frac{(v+4)v(u-4)}{8u(u+4)}
+   +\frac{(u+4)u(v-4)}{8v(v+4)}\\
+ &=\frac{z(z-2s)}{4(z+4s+16)}=-\frac z4 .
+ \end{aligned}
+\]
+The middle expression follows by replacing \((v+4)^2,(u+4)^2\)
+in the common numerator by \(vu^2,uv^2\), respectively.
+The chord through \(P,-Q\) now gives
+\[
+ x(P-Q)=\frac{z^2}{s^2-4z}-\frac{s}{4}=\frac54 ,
+\]
+since substituting \(z=-s-8\) gives
+\(4z^2-(s+5)(s^2-4z)=(4-s)(s^2+9s+24)=0\).
+
+Thus \(Y_{5,\nfr}=(5/4,\pm3\sqrt5/8)\) is real. Under
+\((x,y)\mapsto(5x,5\sqrt5\,y)\) it goes to the familiar point
+\((25/4,\pm75/8)\) on \(E_5\) \cite[Example~4.4]{Conrad}.
+The nonintegral abscissa excludes torsion by Nagell--Lutz.
+Since \(D<0\), the projection of Theorem~\ref{th:map} is
+\(Y_{5,\nfr}+\overline{Y_{5,\nfr}}=2Y_{5,\nfr}\), again of infinite
+order. We apply that theorem with \(B=E,\ \eps=1,\ m_0=5,\ S_0=\{2\}\).
+The only prime dividing \(2N_E\) is \(2\), and \(5\) is a \(2\)-adic
+unit. Its unit square class is exactly \(5\bmod8\). In fact
+Theorem~\ref{th:both} gives more. The twist by $5$ already has
+positive rank, so the rank sum gives rank one at $5$ and rank zero
+at $-3$. The two applications with $S_5=S_{-3}=\{2\}$ now give
+the two classes and the finiteness assertion, since the signs of the
+twist parameters do not affect these models.
+
+\subsection{Descent for primes congruent to three modulo eight}
+
+We give a descent for Genocchi's theorem. For the attribution and
+the rank calculation see Lagrange \cite[\S\S1 and~7]{Lagrange}.
+For earlier Lean work see \cite{GenocchiLean} on noncongruence and
+\cite{MoistGavin} on rank zero for this progression.
+
+Suppose \(p\equiv3\bmod8\) is prime and \((x,y)\in E_p(\Q)\) has
+\(y\ne0\). Either \(x>p\) or \(-p<x<0\). In the first case put
+\((t,z)=(x/p,y/p)\), and in the second put
+\((t,z)=(-p/x,py/x^2)\). In both cases
+\[
+ t>1,\qquad pt(t+1)(t-1)=z^2.
+\]
+Writing \(t=m/n\) with \(m>n>0\) integers gives
+\[
+ pF(m,n)=(n^2z)^2,\qquad F(m,n)=mn(m+n)(m-n).
+\]
+An integer which is a square in \(\Q\) is a square in \(\Z\). Among pairs of
+positive integers \(m>n\) for which \(pF(m,n)\) is a square, choose
+one with \(m\) minimal. Then \((m,n)=1\) by homogeneity of degree
+four. If both were odd, the pair \(((m+n)/2,(m-n)/2)\) would divide
+the value of \(F\) by four and decrease \(m\). Hence \(m,n\) have
+opposite parity.
+
+The four factors \(m,n,m+n,m-n\) are now pairwise coprime. Exactly
+one is \(p\) times a square and the others are squares. Both
+\(m+n\) and \(m-n\) are odd, hence \(1\) or \(3\bmod8\), and at most one
+is \(3\bmod8\). If they had different residues, then \(2m\equiv4\bmod8\),
+impossible since the exponent of \(2\) in \(m\) is even. Thus both
+are \(1\bmod8\), giving \(m\equiv1\bmod4\). This also excludes
+\(m\) being \(p\) times a square. Consequently
+\[
+ m-n=a^2,\qquad m=b^2,\qquad m+n=c^2,\qquad pn\ \text{is a square},
+\]
+with \(0<a<b<c\) odd. Put \(h=(c+a)/2,\ k=(c-a)/2\). Then
+\(h^2+k^2=b^2\) and \(2hk=n\). With \(m'=b+h,\ n'=k\) we obtain
+\[
+ (m')^2-(n')^2=2hm',\qquad F(m',n')=n(m')^2.
+\]
+Thus \(pF(m',n')\) is a square and \(0<n'<m'<2b\le b^2=m\),
+contradicting minimality. This proves the asserted description of
+\(E_p(\Q)\).
+
+Finally the progression \(3\bmod8\) has prime density \(1/4\) by
+Chebotarev in \(\Q(\zeta_8)\). Taking \(c\) strictly below both this
+density and that of the class obtained from the CM point gives the
+two bounds in Theorem~\ref{th:level32}.
+
+\section{A curve of conductor eleven without rational two-torsion}\label{sec:marked11}
+
+Consider the elliptic curve \(E\) and its twists by \(t\in\Q^\times\)
+\[
+ E\colon y^2=x^3-432x+8208,\qquad
+ E^{(t)}\colon y^2=x^3-432t^2x+8208t^3.
+\]
+Write \(r(t)=\rk E^{(t)}(\Q)\).
+
+\begin{theorem}\label{th:marked11}
+There are two Chebotarev classes \(\mathcal P_1,\mathcal P_0\), each of
+positive density, with the following properties.
+\[
+ \begin{array}{c|ccc}
+  &p\bmod 8 & \leg{p}{11} & \operatorname{rank}\\ \hline
+  p\in\mathcal P_1 &5&-1&r(p)=1\\
+  p\in\mathcal P_0 &3& 1&r(-p)=0
+ \end{array}
+\]
+In either row the displayed twist has finite Tate--Shafarevich group.
+\end{theorem}
+
+We use Theorem~\ref{th:both}. For a map
+on cyclic pairs of level \(N_E\), one genus sum of infinite order
+for an admissible pair \(D,d\) gives \(r(D)+r(d)=1\). For either
+factor \(t\) the criterion then gives
+\(r(\operatorname{sgn}(t)p)=r(t)\) on a positive-density Chebotarev
+class, with \(p\) in the prescribed local square classes of \(|t|\).
+
+We take \(D=-3\) and \(d=13\). The sum has four terms. After
+reduction at \(103\) they come from a closed walk of four marked
+\(2\)-isogenies. Every possible walk gives the same sum up to sign.
+
+The substitution \(x=36X-12,\ y=108(2U+1)\) gives the model
+\[
+ U^2+U=X^3-X^2.
+\]
+It has discriminant \(-11\) and \(c_4=16\), so is minimal with
+multiplicative reduction at \(11\) and good reduction elsewhere.
+Thus \(N_E=11\). The value \(j(E)=-4096/11\) excludes complex
+multiplication by integrality of singular moduli
+\cite[\S13]{MarkedCox}. Also \(E(\Q)[2]=0\). Indeed the monic
+two-division cubic would have an integral root if it had a rational
+one, and its reduction \(x^3+3x+3\) has no root modulo \(5\).
+
+\subsection{A map on cyclic pairs of level eleven}
+
+Work over an algebraically closed field of characteristic zero or
+\(103\). Given an elliptic curve \(W\) in Weierstrass form and a
+point \(T\) of order eleven, put
+\[
+ \delta=x(2T)-x(T),\qquad
+ u(R)=\frac{x(R)-x(T)}{\delta},\qquad u_j=u(jT).
+\]
+Since equality of abscissas means equality up to sign,
+\[
+ (u_1,u_2,u_3,u_4,u_5)=(0,1,a,b,c)
+\]
+has distinct entries. The marking \((a,b)\) is unchanged under
+negation of \(T\) and under isomorphisms, since a Weierstrass
+change of variables acts affinely on abscissas.
+
+Completing the square and scaling the ordinate by \(\delta^{-3/2}\)
+gives an equation
+\[
+ v^2=G(u)=u^3+Au^2+Bu+L/4 .
+\]
+For \(R=(u,v)\) with \(u\ne0\), write \(T=(0,t)\) in these coordinates.
+The chord slopes \((v\mp t)/u\) give
+\[
+ u(R\pm T)=\frac{Bu+L/2\mp2vt}{u^2}.
+\]
+Using \(4t^2=L\) yields
+\[
+ \begin{aligned}
+ u^2\bigl(u(R+T)+u(R-T)\bigr)&=2Bu+L,\\
+ u^2u(R+T)u(R-T)&=B^2-L(u+A).
+ \end{aligned}
+\]
+At \(R=2T\) we get \(a=2B+L\) and \(B^2=L(1+A)\).
+The product formula at \(3T,4T,5T\), with \(u_6=u_5\), gives
+\[
+ ba^2=L(1-a),\qquad cab^2=L(1-b),\qquad c^3b=L(1-c).
+\]
+In particular the marking recovers the cubic through
+\begin{equation}\label{eq:marked11-cubic}
+ L=\frac{ba^2}{1-a},\qquad B=\frac{a-L}{2},\qquad A=\frac{B^2}{L}-1 .
+\end{equation}
+Further, \(c=a(1-b)/(b(1-a))\). Substitution into the last product
+identity gives
+\begin{equation}\label{eq:marked11-curve}
+ Q(a,b):=b^2a^2-(1-3b+4b^2)a+b^3=0,
+\end{equation}
+since \(c^3b-L(1-c)=-a^2Q(a,b)/(b^2(1-a)^3)\).
+
+Put
+\[
+ X=1-b,\qquad V=\frac{2b^2a-1+3b-4b^2}{1-b},\qquad
+ M(a,b)=(36X-12,108V).
+\]
+The identity
+\[
+ (1-b)^2(V^2-1-4X^3+4X^2)=4b^2Q(a,b)
+\]
+shows that \(M(a,b)\) lies on \(E\). We claim that the formula
+\begin{equation}\label{eq:marked11-map}
+ P(W,\langle T\rangle)=[5]M(a,b)
+\end{equation}
+is independent of the generator. Replacing \(T\) by \(2T\) replaces
+the marking by
+\[
+ a'=\frac{c-1}{b-1},\qquad b'=\frac{a-1}{b-1},
+\]
+because \(6T=-5T\) and \(8T=-3T\). The resulting point on \(E\) is \(M(a,b)\) translated by
+\(R_0=(24,-108)\). Indeed the slope from \(R_0\) to \(M=(x,y)\) is
+\[
+ m=-6\frac{ab+1-2b}{1-b}.
+\]
+Writing \((x',y')=M(a',b')\), substitution gives
+\[
+ \begin{aligned}
+ (1-b)^2(m^2-24-x-x')&=36Q(a,b),\\
+ b(1-b)^2(a-b)\bigl(m(24-x')+108-y'\bigr)&=216(a-b-1)Q(a,b).
+ \end{aligned}
+\]
+These are the two chord identities. The tangent slopes \(-6,0\)
+give \(2R_0=(-12,-108)\) and \(4R_0=-R_0\), respectively.
+Thus \([5]\) kills the translation, and \(2\) generates
+\((\Z/11\Z)^\times\).
+
+For the chart condition in Section~\ref{sec:map}, doubling \(T\),
+adding \(T\) to \(2T\), and doubling \(2T\) compute \(a,b\) by
+rational functions with denominators nonzero on the exact-order
+locus. Neither point being doubled has order two, and \(\delta\)
+and \(1-b\) are nonzero. It remains to represent \([5]\) even at
+points sent to \(O\). On the affine part of \(E\) put
+\[
+ H(x)=\prod_{\{R,-R\}\subset E[5]\setminus\{O\}}(x-x(R)),
+\]
+taking each sign pair once. The coefficients are rational by Galois
+invariance. Each zero on the curve is simple since \(y(R)\ne0\).
+The functions \(x\circ[5]\) and \(y\circ[5]\) have poles of orders
+two and three there, since \([5]\) is \'etale in characteristic zero.
+Thus
+\[
+ [\,H^3\cdot(x\circ[5]):H^3\cdot(y\circ[5]):H^3\,]
+\]
+is a triple of regular functions on the affine curve with no common
+zero. Writing these functions as polynomials in \(x,y\), substituting
+\(M(a,b)\) and clearing denominators gives the required integral chart.
+
+\subsection{The four marked isogenies}
+
+Let \(K=\Q(\sqrt{-39})\), with \(\OK=\Z[\theta]\) and
+\(\theta=(1+\sqrt{-39})/2\). The odd fundamental discriminants
+\(-3,13\) are coprime. Since \(-39\equiv1\bmod8\) and
+\(-39\equiv4^2\bmod11\), both \(2\) and \(11\) split in \(K\).
+The reduced primitive positive forms of discriminant \(-39\) are
+\[
+ [1,1,10],\qquad [2,1,5],\qquad [2,-1,5],\qquad [3,3,4].
+\]
+Indeed the leading coefficient is at most \(\sqrt{39/3}\), and the
+middle coefficient is odd, of absolute value at most the leading one
+and positive on the boundary. Thus \(h_K=4\)
+\cite[\S\S2, 7]{MarkedCox}.
+
+Fix the complex embedding and a place of \(\overline{\Q}\) over
+\(103\). Choose one of the two conjugate elements
+\[
+ \alpha=\frac{5\pm\sqrt{-39}}{2},\qquad
+ \pi=3+2\alpha=8\pm\sqrt{-39}
+\]
+so that \(\pi\) vanishes in the residue field. This is possible since
+\(\pi\bar\pi=103\). We have \(\OK=\Z[\alpha]\) and
+\(\alpha^2-5\alpha+16=0\). The roots of \(Z^2-5Z+16\) modulo
+\(2\) are \(0,1\), so \(J=(2,\alpha)\) is the unique prime over
+\(2\) dividing \((\alpha)\). Since \(\mathrm N J=2\) and
+\(\mathrm N\alpha=16\), this gives \(J^4=(\alpha)\).
+Moreover \(J^2\) is nonprincipal. Any generator would have norm four,
+and
+\[
+ 4\mathrm N(x+y\theta)=(2x+y)^2+39y^2
+\]
+forces such an element to be \(\pm2\). But \((2)=J\bar J\) with
+\(J\ne\bar J\). Hence \(g=[J]\) generates \(\Pic(\OK)\).
+
+Take \(q\colon\OK\to\F_{11}\) with \(q(\alpha)=-1\), which is
+possible since \(1+5+16=22\). Set \(\nfr=\ker q\). In particular
+\(q(\pi)=1\). The subgroup \(\A\nfr^{-1}/\A\) in \eqref{eq:point}
+has order eleven and is acted on by \(\OK\) through \(q\).
+Consider the maps induced by inclusions of lattices
+\begin{equation}\label{eq:marked11-walk}
+ \C/J^4\longrightarrow\C/J^3\longrightarrow\C/J^2
+       \longrightarrow\C/J\longrightarrow\C/\OK .
+\end{equation}
+They have degree two and commute with \(\OK\). Starting with a
+generator of the level subgroup, transport it along the four arrows.
+At every step it remains a generator, since the kernel has order two.
+Precompose \eqref{eq:marked11-walk} with the isomorphism
+\(\C/\OK\to\C/J^4\) given by \(z\mapsto\alpha z\). The composite is
+multiplication by \(\alpha\) on \(\C/\OK\), acting on the level
+subgroup by \(-1\). Thus the marking returns to its initial value,
+even before we apply \([5]\).
+
+The four sources have classes \(1,g^3,g^2,g\). The genus character
+takes the value \(\chi_{-3}(2)=-1\) at \(g\), since \(J\) has norm
+prime to \(3\). Thus, writing \(P_i\) for the values of
+\eqref{eq:marked11-map} at these sources in order, the sum in
+\eqref{eq:point} is
+\begin{equation}\label{eq:marked11-genus}
+ Y=Y_{13,\nfr}=P_0-P_1+P_2-P_3.
+\end{equation}
+
+\subsection{Reduction of the marked cycle modulo 103}
+
+Use algebraic models of the CM curves and choose good equations at the
+fixed place after a common finite extension. This is possible by
+integrality of the CM \(j\)-invariants and the criterion for potential
+good reduction \cite[\S13]{MarkedCox},
+\cite[Chap.~VII, Proposition~5.5]{MarkedSilverman}.
+We use the CM action given by multiplication on the displayed complex
+lattices. The isogenies and endomorphisms extend over the valuation
+ring by the N\'eron mapping property. Their degrees are preserved,
+as one sees by taking the degree on each fibre of the pullback of the
+line bundle of the origin. The action on the tangent space is the
+reduction of the chosen embedding of \(\OK\), since this is its
+action in characteristic zero.
+
+Since \(103\nmid11\), reduction is injective on the \(11\)-torsion.
+The first five multiples of the marked point therefore remain affine
+and distinct up to sign. In good equations they have integral affine
+coordinates with distinct reduced abscissas. In particular
+\(\delta\) and \(1-b\) are units. The short model of \(E\) has
+discriminant \(-6^{12}\cdot11\), a unit here. Hence we may evaluate
+\(M(a,b)\) directly after reduction and then multiply by five,
+since reduction on \(E\) is a group homomorphism. This checks
+specialization at the particular prime used in the calculation.
+
+On each reduced CM curve \(W\) over \(\overline{\F}_{103}\), the
+endomorphism induced by \(\pi\) has degree \(103\) and zero tangent
+map. It therefore factors as relative Frobenius
+\(W\to W^{(103)}\) followed by an isomorphism. Indeed vanishing
+differential gives the Frobenius factor and the remaining degree is one
+\cite[Chap.~II, \S2]{MarkedSilverman}. Thus on affine points the
+abscissa transforms by
+\[
+ x(\pi R)=\lambda x(R)^{103}+\mu,\qquad \lambda\ne0 .
+\]
+The endomorphism fixes the marked \(T\) since \(q(\pi)=1\), and fixes
+all points of order two since \(\pi=3+2\alpha\). For every fixed
+affine \(R\), cancellation of \(\lambda,\mu\) in the ratio defining
+\(u(R)\) gives \(u(R)^{103}=u(R)\). This applies to \(3T,4T\)
+and to the nonzero kernel point \(H\) of the outgoing isogeny.
+Consequently the two entries \(a,b\) and the parameter \(e=u(H)\)
+all lie in \(\F_{103}\).
+
+In the normalized equation \(v^2=G(u)\) the kernel point is
+\((e,0)\), so \(G(e)=0\). Define
+\begin{equation}\label{eq:marked11-step}
+ f_e(z)=z+\frac{G'(e)}{z-e},\qquad
+ g_e(z)=\frac{f_e(z)-f_e(0)}{f_e(1)-f_e(0)} .
+\end{equation}
+The next marking is \((g_e(a),g_e(b))\). In fact the chord through
+\(H\) gives \(u(R+H)=e+G'(e)/(u(R)-e)\). Thus
+\(f_e(u(R))=u(R)+u(R+H)-e\), the abscissa in V\'elu's formula
+\cite{MarkedVelu}. Directly, this function is invariant under
+translation by \(H\) and has precisely two double poles, at \(O,H\).
+It descends to a function on the quotient with a single double pole
+at the origin, hence is an affine change of its abscissa. The second
+formula in \eqref{eq:marked11-step} removes that change.
+For an actual isogeny the arguments \(0,1,a,b\) are abscissas of
+points of order eleven, so none equals the abscissa \(e\) of a
+point of order two. We also have \(f_e(1)\ne f_e(0)\), since the
+image of \(T\) still has order eleven.
+
+\subsection{The finite calculation}
+
+Start with every pair \((a,b)\) satisfying \eqref{eq:marked11-curve}
+over \(\F_{103}\) with \(0,1,a,b\) distinct. At each step compute
+\(A,B,L\) from \eqref{eq:marked11-cubic}, run through all roots
+\(e\in\F_{103}\) of \(G\), and use \eqref{eq:marked11-step}.
+For the search alone define division by \(y\) as multiplication by
+\(y^{101}\), even when \(y=0\). This convention includes every
+geometric step by the denominator checks above. We allow repeated
+vertices and impose the marking equation only at the initial vertex.
+
+There are \(115\) starting pairs. Up to cyclic rotation, the closed
+walks of length four are the five rows below. The entries \(v_i\)
+are the markings. Put \(M_i=M(v_i)\) and let \(S\) be the sum of
+the two differences in the table.
+\begingroup
+\small
+\setlength{\arraycolsep}{4pt}
+\[
+ \begin{array}{cccc|cc|c}
+ v_0&v_1&v_2&v_3&M_0-M_1&M_2-M_3&S\\ \hline
+ (11,20)&(71,25)&(92,13)&(65,57)&(61,57)&(25,63)&(100,1)\\
+ (13,60)&(46,71)&(62,63)&(33,102)&(9,65)&(11,7)&(100,-1)\\
+ (18,47)&(98,56)&(84,91)&(41,3)&(11,7)&(9,65)&(100,-1)\\
+ (21,68)&(77,95)&(63,33)&(100,23)&(9,65)&(11,7)&(100,-1)\\
+ (22,87)&(83,84)&(48,8)&(42,99)&(25,63)&(61,57)&(100,1)
+ \end{array}
+\]
+\endgroup
+The following Python code reproduces the count and the first four
+columns. Each loop extends a walk by one of the possible steps. The
+membership test checks the closing edge, and the minimum retains the
+lexicographically first rotation.
+
+\begingroup
+\small
+\begin{verbatim}
+from functools import lru_cache
+p = 103
+R = range(p)
+def div(x, y):
+    return x * pow(y, p-2, p) % p
+
+@lru_cache(None)
+def step(v):
+    a, b = v
+    L = div(b*a*a, 1-a)
+    B = div(a-L, 2)
+    A = div(B*B, L) - 1
+    out = []
+    for e in R:
+        if (e**3 + A*e*e + B*e + div(L, 4)) % p:
+            continue
+        t = 3*e*e + 2*A*e + B
+        def f(x):
+            return (x + div(t, x-e)) % p
+        def g(x):
+            return div(f(x)-f(0), f(1)-f(0))
+        out.append((g(a), g(b)))
+    return out
+
+V = [(a, b) for a in R for b in R if len({0,1,a,b}) == 4
+     and (b*b*a*a - (1-3*b+4*b*b)*a + b**3) % p == 0]
+cycles = set()
+for u in V:
+    for v in step(u):
+        for w in step(v):
+            for z in step(w):
+                if u in step(z):
+                    t = (u, v, w, z)
+                    cycles.add(min(t[i:]+t[:i] for i in range(4)))
+print(len(V))
+for t in sorted(cycles):
+    print(t)
+\end{verbatim}
+\endgroup
+
+For the last three columns, the slope \(m\) from \((x,y)\) to
+\((u,-v)\) is \((y+v)/(x-u)\). The difference has coordinates
+\((z,m(x-z)-y)\) with \(z=m^2-x-u\). The slopes for the first
+difference, second difference and their sum, in row order, are
+\[
+ (31,5,17),\quad (64,14,74),\quad (70,81,74),\quad
+ (67,0,74),\quad (71,58,17).
+\]
+For instance the first two markings give \((25,63)\) and
+\((51,58)\) on \(E\), with difference \((61,57)\).
+A one-step rotation reverses the sign of \(S\). For \(R=(100,1)\)
+the usual tangent and chord formulas give
+\[
+ \begin{aligned}
+  2R&=(44,92),&3R&=(92,89),&5R&=(35,4),\\
+ 10R&=(27,46),&15R&=(75,0).
+ \end{aligned}
+\]
+The slopes for \(R+R,\ R+2R,\ 2R+3R,\ 5R+5R,\ 5R+10R\)
+are respectively \(55,37,45,32,72\). Thus \eqref{eq:marked11-genus}
+has reduction \(\overline Y=\pm5R\) of order six. In particular
+\([3]\overline Y=(75,0)\ne O\) and \([6]\overline Y=O\).
+
+\subsection{Infinite order and the two ranks}
+
+Suppose \(Y\) had finite order \(n\). Its reduction forces \(n\)
+to be even. Then \(U=[n/2]Y\) is a nonzero point of order two.
+By \eqref{eq:anti} every element of \(G_K\) acts on \(Y\) by a sign,
+so \(U\in E(K)\). For the nontrivial \(\sigma\in\Gal(K/\Q)\),
+the trace \(U+\sigma U\) is rational and killed by two. It therefore
+vanishes. Now \(\sigma U=-U=U\), so \(U\) itself is a nonzero
+rational point of order two, a contradiction.
+Thus \(Y\) has infinite order.
+
+The criterion of Section~\ref{sec:map} gives \(r(-3)+r(13)=1\).
+The following rational point determines which rank is one.
+\[
+ \left(\frac{537}{4},-\frac{26109}{8}\right)
+ \quad\text{lies on}\quad E^{(13)}\colon y^2=x^3-73008x+18032976 .
+\]
+The nonintegral abscissa gives infinite order by Nagell--Lutz
+\cite[Chap.~VIII, \S7]{MarkedSilverman}. Therefore \(r(13)=1\)
+and \(r(-3)=0\).
+
+Take \(S_0=\{2,11\}\) in both applications of the criterion.
+Keeping \(-3\) fixed and replacing \(13\) gives \(r(p)=1\) on a
+Chebotarev class with \(p\equiv13\equiv5\bmod8\) and
+\(\leg{p}{11}=\leg{13}{11}=-1\). Keeping \(13\) fixed and replacing
+\(-3\) gives \(r(-p)=0\) on a Chebotarev class with
+\(p\equiv3\bmod8\) and \(\leg{p}{11}=\leg{3}{11}=1\).
+Both classes have positive density and the same theorem gives
+finiteness for the indicated twists. This proves Theorem~\ref{th:marked11}.
+
+\subsection{Relation to other proofs}
+The arithmetic of this example has substantial precedents. Our integral
+model is the curve $11.\mathrm{a}3$. Its two-division field has group
+$S_3$, since $4X^3-4X^2+1$ is irreducible with discriminant $-176$.
+Its quadratic subfield is $\Q(\sqrt{-11})$. Thus for $p\nmid22$ the
+sign of Frobenius on the three nonzero two-torsion points is
+$\leg{p}{11}$. In particular every prime in the first row has Frobenius
+a transposition, so the reduced curve has nontrivial rational two-torsion.
+Adachi's preprint \cite[Corollary~4.9 and Table~2]{Adachi} gives
+$2$-power Selmer corank one under these congruence and symbol conditions.
+Combined with the pointwise $2$-converse in the preprint \cite{OA1},
+this would give rank one and finiteness on the full positive progression
+with the specified symbol.
+
+In the second row, restrict to three-cycles. This still gives a positive
+density, since the two-division field and $\Q(\zeta_8)$ are disjoint
+over $\Q$. For $M=-p$, Zhai \cite[Theorem~1.1 and the following
+example]{Zhai} proves nonvanishing and the arithmetic conclusion on the
+optimal curve $X_0(11)$, which is rationally isogenous to our curve.
+The twists are still isogenous, preserving rank and finiteness. The
+calculations above give an explicit genus sum and a proof of both
+rows within the same formal argument.
+
+\section{What the formal proof establishes}\label{sec:formal}
+The paper and the Lean project reach the same prime-twist conclusions by somewhat different arguments. The short proof in Sections~\ref{sec:intro}--\ref{sec:conclusion} invokes published nonvanishing, height and rank theorems. The formalization proves the geometric reduction, a nonvanishing theorem for split real twists, and the rank and finiteness consequences it needs. The companion gives the longer arguments and a guide to the sources.
+
+\paragraph{The general deduction.}
+The strongest general route in \textsf{Proof/Verified.lean} has two external mathematical inputs. Both occur as explicit hypotheses in the relevant theorem types.
+\begin{enumerate}
+\item \textsf{PrimeModularity} supplies for each rational short equation a normalized primitive weight-two form of trivial character at the computed conductor, with prescribed prime coefficients including the bad primes. Use modularity \cite[Theorem~A]{BCDT} and the primitive constituent of the resulting Hecke system. Equality of the Galois representations follows by comparing traces away from finitely many primes. Comparing determinants gives trivial character. Comparing conductors and local factors at each prime using an auxiliary prime different from it gives the precise level and all prime coefficients \cite[\S\S1, 3, especially Proposition~3.20]{DDT}, \cite[\S0.8]{Carayol}. The computed exponent is the minimal discriminant valuation plus one minus the number of geometric components. Its identification with the conductor includes the case of residue characteristic two \cite[\S\S7--8]{Tate}, \cite[Theorem~1, Corollary~2]{Saito}.
+\item \textsf{GrossZagier} supplies one map at that conductor over $\Q$, regular in the charts of Section~\ref{sec:map}, with a simultaneous property for the allowed period data. The derivative at the center of the normalized class series is nonzero exactly when the corresponding genus sum has infinite order. This includes existence of the map, and the same map must work for all choices. A based modular parametrization and \cite[Theorem~1.1]{CST} give this statement, with the local normalization of Proposition~\ref{prop:point}. The project proves the identification with the product of the two twist functions.
+\end{enumerate}
+Theorems \textsf{prescribed\_equation} and \textsf{silverman\_simultaneous} give Theorem~\ref{th:main} and Corollary~\ref{cor:silver} on arbitrary rational Weierstrass equations. The change to short form preserves the conductor, all Dirichlet coefficients, the point group and finiteness of the Tate--Shafarevich group. The theorem \textsf{silverman\_counted} gives one positive lower bound for both proportions at all sufficiently large cutoffs. The code uses \textsf{quadraticTwistOf} with arguments $0,-t$ for the twist by $t$.
+
+\paragraph{The algebraic route.}
+The transfer argument of Proposition~\ref{prop:transfer} uses a port of the weight-two representation theorem in \cite{FormalRep}. The theorem \textsf{two\_classes\_finite\_from\_map} proves Theorem~\ref{th:both} from the stated map and point data without either external hypothesis. The two examples, \textsf{congruent\_finite} and \textsf{eleven\_finite}, construct their own data and prove the indicated arithmetic conclusions. Checking these examples does not establish the existence of such data for every elliptic curve.
+
+\paragraph{Contributions and status.}
+Justin Sublette directed this research and provided the computational environment. \mbox{ChatGPT Astra 6.3}, working within the Apeiros framework, developed the mathematical arguments, conducted internal adversarial checks and prepared the manuscript and formalization. This is a proposed proof awaiting independent review.
+
+\clearpage
+\begin{thebibliography}{BCDT}
+\fontsize{9.5pt}{11.1pt}\selectfont
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\setlength{\parsep}{0pt}
+
+\bibitem[Ada]{Adachi}
+Taiga Adachi,
+\href{https://arxiv.org/abs/2611.32770v1}{\emph{A 2-adic Kida-type formula for chromatic Selmer groups of elliptic curves and applications to quadratic twists}}.
+Preprint, November 2026. See Corollary~4.9 and \S5.2, Table~2.
+
+\bibitem[AF]{FormalRep}
+Anthropic, \href{https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/Theorems/Thm_CuspForm_IsEigenformWith_exists_galoisRepAdic_charpoly_frobenius_eq_and_isUnramifiedAt.lean}{\emph{Fermat's Last Theorem in Lean 4}, weight-two Galois representation theorem}. Commit \textsf{6e837e753555}, 2026.
+
+\bibitem[BCDT]{BCDT}
+Christophe Breuil, Brian Conrad, Fred Diamond and Richard Taylor,
+\href{https://math.stanford.edu/~conrad/papers/tswfinal.pdf}{\emph{On the modularity of elliptic curves over \(\Q\): Wild \(3\)-adic exercises}}.
+J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
+See Theorem~A.
+
+\bibitem[BD]{BD}
+Massimo Bertolini and Henri Darmon,
+\href{https://math.mcgill.ca/darmon/pub/Articles/Research/04.Kolyvagin-descent/paper.pdf}{\emph{Kolyvagin's descent and Mordell--Weil groups over ring class fields}}.
+J. reine angew. Math. \textbf{412} (1990), 63--74.
+
+\bibitem[Bel]{Bellaiche}
+Jo\"el Bella\"iche,
+\href{https://arxiv.org/pdf/1505.01216v2}{\emph{Image of pseudo-representations and coefficients of modular forms modulo \(p\)}}.
+Adv. Math. \textbf{353} (2019), 647--721.
+See Theorem~I, (2.1.4) and \S10.3 of the linked preprint.
+
+\bibitem[BFH]{BFH}
+Daniel Bump, Solomon Friedberg and Jeffrey Hoffstein,
+\href{https://wstein.org/papers/bib/bump-friedberg-hoffstein-nonvanishing.pdf}{\emph{Nonvanishing theorems for \(L\)-functions of modular forms and their derivatives}}.
+Invent. Math. \textbf{102} (1990), 543--618.
+See the twist equation and the theorem, parts (i) and (ii), pp.~543--544.
+
+\bibitem[BGS]{BGS}
+Jo\"el Bella\"iche, Ben Green and Kannan Soundararajan,
+\href{https://arxiv.org/pdf/1704.07440v1}{\emph{Nonzero coefficients of half-integral weight modular forms mod \(\ell\)}}.
+Res. Math. Sci. \textbf{5} (2018), article~6.
+See \S2.3, Lemmas~3 and~5 of the preprint.
+
+\bibitem[BT]{BT}
+Ashay Burungale and Ye Tian,
+\href{https://arxiv.org/pdf/2611.11566v2}{\emph{A rank-zero \(2\)-converse to the Gross--Zagier and Kolyvagin theorem for elliptic curves}}.
+Preprint, arXiv:2611.11566v2, 5 December 2026.
+See \S7.4.3, (7.7)--(7.8) and Proposition~10.9.
+
+\bibitem[Car]{Carayol}
+Henri Carayol,
+\href{https://www.numdam.org/item/ASENS_1986_4_19_3_409_0/}{\emph{Sur les repr\'esentations $\ell$-adiques associ\'ees aux formes modulaires de Hilbert}}.
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{19} (1986), 409--468.
+
+\bibitem[CJ]{CJ}
+Christophe Cornut and Dimitar Jetchev,
+\href{https://webusers.imj-prg.fr/~christophe.cornut/papers/liftings.pdf}{\emph{Liftings of reduction maps for quaternion algebras}}.
+Bull. Lond. Math. Soc. \textbf{45} (2013), 370--386.
+See \S\S4.4--4.7 and 4.10, in particular Corollary~4.1 and Remarks~4 and~6 of the linked version.
+
+\bibitem[Con]{Conrad}
+Keith Conrad,
+\href{https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf}{\emph{The congruent number problem}}.
+See Example~4.4, pp.~6--7.
+
+\bibitem[Cox]{MarkedCox}
+David A. Cox,
+\emph{Primes of the Form \(x^2+ny^2\)}.
+Second edition, John Wiley \& Sons, 2013.
+See \S\S2, 7 and 13.
+
+\bibitem[CST]{CST}
+Li Cai, Jie Shu and Ye Tian,
+\href{https://msp.org/ant/2014/8-10/ant-v8-n10-p05-p.pdf}{\emph{Explicit Gross--Zagier and Waldspurger formulae}}.
+Algebra Number Theory \textbf{8} (2014), 2523--2572.
+See the Heegner conditions and Theorem~1.1, pp.~2524--2525.
+
+\bibitem[DDT]{DDT}
+Henri Darmon, Fred Diamond and Richard Taylor,
+\href{https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf}{\emph{Fermat's Last Theorem}}.
+In \emph{Current Developments in Mathematics 1995}, International Press, 1995, 1--154.
+
+\bibitem[DS]{Galois}
+Pierre Deligne and Jean-Pierre Serre,
+\href{https://www.numdam.org/item/10.24033/asens.1277.pdf}{\emph{Formes modulaires de poids \(1\)}}.
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{7} (1974), 507--530.
+See the Frobenius convention on p.~513 and Th\'eor\`eme~6.1, (6.1.1), p.~520, for weights at least two.
+
+\bibitem[GZ]{GZ}
+Benedict H. Gross and Don B. Zagier,
+\href{https://wstein.org/papers/bib/Gross-Zagier_Heegner_points_and_derivatives_of_Lseries.pdf}{\emph{Heegner points and derivatives of \(L\)-series}}.
+Invent. Math. \textbf{84} (1986), 225--320.
+See II, \S1 and IV, \S0, especially (0.1)--(0.4).
+
+\bibitem[JK]{JK}
+Dimitar Jetchev and Ben Kane,
+\href{https://wstein.org/misc/sagedays18_papers/jetchev-kane-equidistribution_of_heegner_points_and_ternary_quadratic_forms.pdf}{\emph{Equidistribution of Heegner points and ternary quadratic forms}}.
+Math. Ann. \textbf{350} (2011), 501--532.
+See \S\S1.3 and 4.1 of the linked preprint.
+
+\bibitem[KL]{KL}
+Daniel Kriz and Chao Li,
+\href{https://arxiv.org/pdf/1710.00294v2}{\emph{Prime twists of elliptic curves}}.
+Math. Res. Lett. \textbf{26} (2019), 1187--1195.
+See Conjecture~1.1 for the signed formulation attributed to Silverman.
+
+\bibitem[Koh]{Kohel}
+David R. Kohel,
+\href{https://www.i2m.univ-amu.fr/perso/david.kohel/pub/agm.pdf}{\emph{The AGM-\(X_0(N)\) Heegner point lifting algorithm and elliptic curve point counting}}.
+In \emph{Advances in Cryptology---ASIACRYPT 2003},
+Lecture Notes in Comput. Sci. \textbf{2894}, Springer, 2003, 124--136.
+See \S4, pp.~9--10 of the linked version.
+
+\bibitem[Kol]{Kolyvagin}
+V.~A. Kolyvagin,
+\href{https://doi.org/10.1007/978-0-8176-4575-5_11}{\emph{Euler systems}}.
+In \emph{The Grothendieck Festschrift}, vol.~II, Progress in Mathematics
+\textbf{87}, Birkh\"auser, 1990, 435--483.
+
+\bibitem[Lag]{Lagrange}
+Jean Lagrange,
+\href{https://www.numdam.org/article/SDPP_1974-1975__16_1_A11_0.pdf}{\emph{Nombres congruents et courbes elliptiques}}.
+S\'eminaire Delange--Pisot--Poitou, Th\'eorie des nombres
+\textbf{16} (1974--1975), no.~1, expos\'e~16, 1--17.
+
+\bibitem[LT]{LT}
+Davide Lombardo and Sebastiano Tronto,
+\href{https://arxiv.org/pdf/1909.05376v1}{\emph{Explicit Kummer theory for elliptic curves}}.
+Preprint, arXiv:1909.05376v1 (2019), Theorem~1.1.
+Published as \href{https://doi.org/10.1093/imrn/rnab216}{\emph{Effective Kummer theory for elliptic curves}},
+Int. Math. Res. Not. IMRN \textbf{2022}, no.~22, 17662--17712.
+
+\bibitem[MG]{MoistGavin}
+MoistGavin,
+\href{https://gist.github.com/MoistGavin/018ac91ac28b3dcfe262d8cd750b9d73}{\emph{Lean proofs of weak BSD for the four curves in conductor 288 class 288d}}.
+Source patch, 1 December 2026.
+See \textsf{WeakBSDPrimeThreeModEightRank.lean}, theorems
+\textsf{rank\_zero} and \textsf{finite\_points}.
+
+\bibitem[Mor]{Morton}
+Patrick Morton,
+\href{https://arxiv.org/pdf/1712.03875v3}{\emph{Periodic points of algebraic functions and Deuring's class number formula}}.
+Ramanujan J. \textbf{50} (2019), 323--354.
+See Theorems~1--2 and Table~1 of the linked preprint.
+
+\bibitem[OA1]{OA1}
+OpenAI,
+\gitlink{Goldfelds-analytic-density-conjecture-and-the-2-converse-for-elliptic-curves-October-7-2026}{\emph{Goldfeld's analytic density conjecture and the \(2\)-converse for elliptic curves}}.
+Preprint, 7 October 2026.
+See Propositions~4.1--4.2 and Lemma~5.3, especially (4.10)--(4.11) and (5.6).
+
+\bibitem[OA2]{OA2}
+OpenAI,
+\gitlink{A-pointwise-2-converse-for-elliptic-curves-with-rational-two-torsion-October-7-2026}{\emph{A pointwise \(2\)-converse for elliptic curves with rational two-torsion}}.
+Preprint, 7 October 2026.
+See Lemmas~7.2--7.3, Proposition~7.4 and Lemma~7.7.
+
+\bibitem[Nek]{Nekovar}
+Jan Nekov\'a\v r,
+\href{https://webusers.imj-prg.fr/~jan.nekovar/pu/euler.pdf}{\emph{The Euler system method for CM points on Shimura curves}}.
+In \emph{$L$-functions and Galois Representations}, London Math. Soc.
+Lecture Note Ser. \textbf{320}, Cambridge University Press, 2007, 471--547.
+
+\bibitem[Ono]{Ono}
+Ken Ono,
+\href{https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DD0C8330A44D86EE41EC0A75D87282F8/S0010437X97000316a.pdf/twists_of_elliptic_curves.pdf}{\emph{Twists of elliptic curves}}.
+Compos. Math. \textbf{106} (1997), 349--360.
+See Conjecture~1, p.~350.
+
+\bibitem[OS]{OS}
+Ken Ono and Christopher Skinner,
+\href{https://wstein.org/people/ono/ono-skinner.pdf}{\emph{Non-vanishing of quadratic twists of modular \(L\)-functions}}.
+Invent. Math. \textbf{134} (1998), 651--660.
+See the conjecture on p.~653 and the argument on pp.~656--657.
+
+\bibitem[Sai]{Saito}
+Takeshi Saito,
+\href{https://doi.org/10.1215/S0012-7094-88-05706-7}{\emph{Conductor, discriminant, and the Noether formula of arithmetic surfaces}}.
+Duke Math. J. \textbf{57} (1988), 151--173.
+
+\bibitem[Sil]{MarkedSilverman}
+Joseph H. Silverman,
+\emph{The Arithmetic of Elliptic Curves}.
+Second edition, Graduate Texts in Mathematics, vol.~106, Springer, 2009.
+See Chap.~II, \S2, Chap.~VII, Proposition~5.5 and Chap.~VIII, \S7.
+
+\bibitem[Ste]{Stein}
+William A. Stein, with an appendix by Paul E. Gunnells,
+\href{https://wstein.org/books/modform/stein-modform.pdf}{\emph{Modular Forms: A Computational Approach}}.
+Graduate Studies in Mathematics, vol.~79, American Mathematical Society, 2007.
+See Theorems~5.8--5.10 and Theorem~9.4 with its fixed-character variant.
+
+\bibitem[Tat]{Tate}
+John Tate,
+\href{https://wstein.org/Tables/antwerp/tate/tate.pdf}{\emph{Algorithm for determining the type of a singular fiber in an elliptic pencil}}.
+In \emph{Modular Functions of One Variable IV}, Lecture Notes in Math. \textbf{476}, Springer, 1975, 33--52.
+
+\bibitem[Tia]{Tian}
+Ye Tian,
+\href{https://arxiv.org/pdf/1210.8231v1}{\emph{Congruent numbers and Heegner points}}.
+Camb. J. Math. \textbf{2} (2014), 117--161.
+See Theorem~1.3 and Proposition~2.1 of the linked preprint.
+
+\bibitem[TYZ]{TYZ}
+Ye Tian, Xinyi Yuan and Shou-Wu Zhang,
+\href{https://web.math.princeton.edu/~shouwu/publications/cn.pdf}{\emph{Genus periods, genus points and congruent number problem}}.
+Asian J. Math. \textbf{21} (2017), 721--774.
+See p.~723 and \S3, especially pp.~737--739 and 750--751.
+
+\bibitem[V\'el]{MarkedVelu}
+Jacques V\'elu,
+\emph{Isog\'enies entre courbes elliptiques}.
+C. R. Acad. Sci. Paris S\'er. A \textbf{273} (1971), 238--241.
+
+\bibitem[Yac]{GenocchiLean}
+yachi,
+\href{https://github.com/yachi/lean-playground/blob/10dae217db5ff3a4a68ba666aa3a1aa1278b1c8b/LeanPlayground/PerfectCuboid/Genocchi.lean}{\emph{Genocchi's theorems on congruent numbers}}.
+Lean source, commit \textsf{10dae217db5f}, 29 October 2026.
+
+\bibitem[Zag]{Zagier}
+Don Zagier,
+\href{https://people.mpim-bonn.mpg.de/zagier/files/tex/UtrechtLectures/UtBook.pdf}{\emph{Modular Forms of One Variable}}.
+Utrecht lecture notes, spring 1991.
+See the theorem on theta series of even rank, \S3.1, pp.~29--30.
+
+\bibitem[Zha]{Zhang}
+Shou-Wu Zhang,
+\href{https://web.math.princeton.edu/~shouwu/publications/elc.pdf}{\emph{Elliptic curves, \(L\)-functions, and CM-points}}.
+Survey, 11 July 2002.
+See Theorem~3.7 (Gross--Zagier--Kolyvagin), p.~18.
+
+\bibitem[ZhS]{Zhai}
+Shuai Zhai,
+\href{https://arxiv.org/pdf/1409.0231v2}{\emph{Non-vanishing theorems for quadratic twists of elliptic curves}}.
+Asian J. Math. \textbf{20} (2016), 475--502. See Theorem~1.1 and the following example.
+
+\end{thebibliography}
+\end{document}
