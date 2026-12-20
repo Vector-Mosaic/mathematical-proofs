@@ -18,4 +18,6 @@ Use the version's verification guide and pinned dependencies. Include the operat
 
 For a small correction, open a pull request against the relevant project. Explain any change in hypotheses, conclusions or attribution. For proof changes, provide the declaration names and checks you ran. A clean axiom report alone cannot establish the intended mathematical statement.
 
-Keep generated proof objects, caches, downloaded dependencies and build products out of the source tree. Preserve upstream notices and mark changes to adapted sources. Contributions should follow the [code](LICENSE) and [writing](LICENSE-CC-BY-4.0) licenses of the material they modify.
+Keep generated proof objects, caches, downloaded dependencies and build products out of the source tree. Preserve upstream notices and mark changes to adapted sources.
+
+For new original contributions, use [MITNC-1.0](LICENSE) where you have the rights to do so. Identify any material subject to other terms. The [version 3 grants](README.md#licensing) and [third-party terms](THIRD_PARTY_NOTICES.md) remain in effect.

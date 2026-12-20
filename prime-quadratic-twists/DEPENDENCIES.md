@@ -35,4 +35,4 @@ The [toolchain](lean/lean-toolchain) is Lean 4.36.0. The [Lake manifest](lean/la
 
 The examples and export inventory use Python 3.10 or later with its standard library. The papers use Tectonic for typesetting. The [checking guide](lean/Checks.md) describes the independent Nanoda check.
 
-Original code is available under [Apache 2.0](../LICENSE). Original writing is available under [CC BY 4.0](../LICENSE-CC-BY-4.0). Third-party material retains the applicable licenses and notices above.
+[Version 3](https://github.com/Vector-Mosaic/mathematical-proofs/blob/9972157a2a021050adacbc800baaa83048adafe6/LICENSE) retains [Apache 2.0](../LICENSE-APACHE-2.0) for original code and [CC BY 4.0](../LICENSE-CC-BY-4.0) for original writing. See [MITNC-1.0](../LICENSE) for subsequent original work and the [licensing guide](../README.md#licensing) for its scope. Third-party material retains the licenses and notices above.

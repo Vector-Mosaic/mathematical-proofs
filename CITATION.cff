@@ -7,7 +7,7 @@ authors:
     given-names: Justin
 repository-code: "https://github.com/Vector-Mosaic/mathematical-proofs"
 url: "https://vmosaic.com"
-license: Apache-2.0
+license-url: "https://github.com/Vector-Mosaic/mathematical-proofs/blob/main/LICENSE"
 abstract: "Lean formalizations and reproducible mathematical computations. Project guides credit the AI contributions and distinguish unconditional results from those with external mathematical hypotheses."
 references:
   - type: unpublished

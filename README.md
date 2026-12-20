@@ -2,6 +2,8 @@
 
 Research papers, Lean formalizations and reproducible calculations from [Vector Mosaic](https://vmosaic.com). Each project documents the mathematical statement, what its formal proof establishes, and the assumptions that remain outside the formalization.
 
+[MITNC-1.0 for new work and licensing for version 3](#licensing)
+
 ## Prime quadratic twists of minimal rank in prescribed local square classes
 
 **Version 3 · Proposed proof for independent review · 14 December 2026**
@@ -29,4 +31,20 @@ Each release has its own tag. Please cite the version you examined. [Citation fo
 
 ## Licensing
 
-Original proof code and verification programs are available under [Apache 2.0](LICENSE). Original manuscripts, accompanying prose and documentation are available under [CC BY 4.0](LICENSE-CC-BY-4.0). Incorporated work retains its original notices and terms. See [third-party credits](THIRD_PARTY_NOTICES.md) for the upstream projects, source changes and licenses.
+For revisions after [9972157a](https://github.com/Vector-Mosaic/mathematical-proofs/commit/9972157a2a021050adacbc800baaa83048adafe6),
+Justin Sublette offers original proof code,
+manuscripts, documentation and research data under the source-available
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) to the extent he holds
+the relevant rights. The license covers the protected expression of the
+work. It places no restriction on mathematical facts or ideas.
+
+The license excludes Anthropic and the other parties defined in Section 2.
+Redistributions and derivatives, including derived datasets and model weights,
+must preserve that exclusion. Section 2(c) explains how independent users can
+choose their own tools.
+
+The [version 3 release](https://github.com/Vector-Mosaic/mathematical-proofs/releases/tag/prime-quadratic-twists-v3)
+retains [Apache 2.0](LICENSE-APACHE-2.0) for its original code and
+[CC BY 4.0](LICENSE-CC-BY-4.0) for its original writing. Those grants
+continue to apply to that material. The incorporated Lean sources keep
+their [upstream licenses and credits](THIRD_PARTY_NOTICES.md).

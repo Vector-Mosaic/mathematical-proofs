@@ -1,5 +1,7 @@
 # Third-party credits
 
+The [repository license](LICENSE) applies only to original material that Justin Sublette can license on those terms. Incorporated upstream work keeps its own terms. References in upstream file headers to the Apache license refer to [Apache 2.0](LICENSE-APACHE-2.0), also included with each source collection below.
+
 ## Prime quadratic twists
 
 The original work is credited to Justin Sublette with ChatGPT Astra 6.3 in the Apeiros framework. The manuscript and companion identify the mathematical sources and the model's role in the work.
