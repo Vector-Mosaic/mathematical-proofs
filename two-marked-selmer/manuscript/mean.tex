@@ -1,0 +1,99 @@
+\thispagestyle{opening}
+\mast{\ifdefined\referee Detailed proof and supplement\else Detailed proof\fi
+ \quad / \quad Version 1 \quad / \quad December 2026}
+{\noindent\LARGE\bfseries\color{ink} The average size of the 2-Selmer group\\[4pt]
+ of elliptic curves with two marked points\par}
+\authors
+\medskip
+\noindent\textbf{Abstract.}
+We prove that the average size of the \(2\)-Selmer group in the
+two-marked family of Bhargava and Ho is twelve, attaining their upper
+bound. The mean persists under fixed congruences and on the subfamily
+of squarefree discriminant. The key is a lower bound. We count inside a
+compact region and control the excess weight caused by prime squares
+that escape a finite sieve. We give two proofs of the required estimate.
+One uses a recent class-group bound of Alpöge, Anonymous and Claude.
+The other counts representatives of Selmer classes geometrically.
+An unconditional Lean proof of the mean takes the geometric route.
+
+\section{The family and the mean}\label{sec:mean}
+Let \(A=(a,b,r,s)\in\Z^4\). Put \(h=-r-s\) and consider
+\begin{equation}\label{curve}
+ E_A:\qquad y^2+(ax+b)y=(x-r)(x-s)(x-h).
+\end{equation}
+Take the point at infinity as origin. The two marked points are
+\((r,0)\) and \((s,0)\). The line through them meets the cubic a third
+time at \((h,0)\), counting multiplicities. Let \(\HH\) consist of the
+ordered labels with discriminant \(\Delta(A)\ne0\) and
+\[
+ |a|\le H,\qquad |b|\le H^3,\qquad
+ \max\{|r|,|s|,|r+s|\}\le H^2 .
+\]
+Count each label once. We include nonminimal equations and keep
+different labels even when their curves are isomorphic.
+
+\begin{theorem}[Exact mean]\label{main}
+Write \(S(A)=\#\Sel_2(E_A/\Q)\). Then
+\[
+ \lim_{H\to\infty}\ \frac{1}{\#\HH}\sum_{A\in\HH}S(A)=12 .
+\]
+The same limit holds if both numerator and denominator are restricted
+to any nonempty union of residue classes modulo a fixed positive integer.
+\end{theorem}
+
+The labels are \((a_1,a_2,a'_2,a''_2,a_3)=(a,r,s,h,b)\) in
+\cite[\S1 and (56)]{BH}. Their naive height is bounded by \(H^{12}\)
+here. Since it is integral, a strict height cutoff at
+\(\lfloor H^{12}\rfloor+1\) gives the same set. Bhargava and Ho prove
+that the upper limit for this family is at most twelve
+\cite[Theorem~1.1(g)]{BH}. We use that bound once.
+
+\clearpage
+\subsection*{Why twelve?}
+The \(2\)-Selmer group records classes in \(H^1(\Q,E_A[2])\) that
+come from points modulo doubling at every completion. The rational
+points modulo doubling inject into it. In particular,
+\(2^{\rank E_A(\Q)}\le S(A)\). Every \(S(A)\) is a power of two, so
+none equals twelve.
+
+For almost every label there is a prime \(q\) at which the two
+marks generate a local group of order four. Adding the marks divides
+the Selmer group into packets of four. Each packet has a unique
+member whose image at \(q\) vanishes. Count these members, omitting
+zero, and call their number \(n(A)\). Then
+\[
+ \underbrace{S(A)}_{\text{all classes}}
+   = \underbrace{4}_{\text{packet of zero}}
+       + 4\,\underbrace{n(A)}_{\text{other packets}} .
+\]
+The local volume calculation for soluble orbits gives eight.
+Vanishing at \(q\) keeps one quarter of that mass. This predicts
+two other packets on average and hence \(4+4\cdot2=12\).
+
+\subsection*{Where the difficulty lies}
+An orbit over \(\Q\) may split into several integral orbits. Dividing
+by the number of representatives at each prime makes the total weight
+one. A finite sieve can do this only at finitely many primes. It may
+also count a tensor that fails a later solubility test. Both errors
+can occur only where a prime square divides the discriminant.
+
+A sparse set of labels can still carry a large share of the Selmer
+sum. We bound that share directly. This is a weaker counting problem
+than the estimate for \emph{all} irreducible integral orbits discussed
+after \cite[Proposition~8.5]{BH}. We make no claim about the latter
+estimate or the general uniformity conjecture in
+\cite[Conjecture~8.19 and Theorem~9.5]{Laga}. For the corresponding
+function field problem see \cite{Thorne}. For squarefree values
+in related parameter spaces see \cite{Oller}.
+
+\key{How to read the proof}
+Sections~\ref{sec:family} and~\ref{sec:logic} reduce the mean to
+a finite count and a bound for the contribution of large prime squares.
+Section~\ref{sec:arithmetic} proves the bound in a few steps by passing
+to cubic fields. To avoid the recent class-group
+bound replace only Section~\ref{sec:fast} by the
+\georef{sec:alternative}{geometric proof in the supplement}.
+Sections~\ref{sec:orbits}--\ref{sec:compare} supply the count and
+its error estimate for both proofs. Section~\ref{sec:infinite}
+treats infinitely many congruences. Section~\ref{sec:lean} identifies
+the result checked in Lean and explains the differences between the proofs.

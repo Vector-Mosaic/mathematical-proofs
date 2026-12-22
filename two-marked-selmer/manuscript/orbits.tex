@@ -1,0 +1,265 @@
+\section[Selmer classes and orbits]{From Selmer classes to weighted orbits}\label{sec:orbits}
+
+To prove Proposition~\ref{assembly:limit} we need to count the \(n(A)\)
+classes in \eqref{four}. The four directions in a hypercube let us
+recognize them. A rational root in the first slot of a hypercube detects zero. In
+each other slot it detects the Kummer class of the corresponding mark.
+We give the dictionary of \cite[Theorem~3.1, Case~7]{BH} in coordinates
+to track these tests and the determinant normalization.
+
+\subsection{The label and the four quartics}
+
+A hypercube is a multilinear form in four pairs of variables. Write
+\(V=(\Z^2)^{\otimes4}\) for the lattice of coefficient arrays, with \(u\in\GL_2^4\) acting on
+coefficient columns, hence by substitution of \(u_i^t\) in slot \(i\).
+Use the full group
+\[
+ \lambda(u)=\prod_i\det u_i,\qquad G'=\ker\lambda,\qquad
+ G=G'/\{(c_i I)_i:\prod_i c_i=1\}.
+\]
+Over fields, \(\Z_p\) and \(\Z\), elements of \(G\) lift to \(G'\)
+since the kernel is a split torus and the Picard group vanishes
+\cite[Theorem~59.24.1]{Stacks}. Over a field \(K\) of characteristic
+zero take \(E=E_A\) with \(A=(a,b,r,s)\), \(\Delta\ne0\) and
+distinct \(r,s,h\). We call these labels, and the tensors above
+them, \emph{regular}. We always use the maximum norm on coefficients.
+
+Flatten \(B\in V(K)\) in lexicographic order, slots \(1,2\) indexing
+rows. The two arrays of \cite[(17), (16)]{BH} become
+\begin{equation}\label{orbits:arrays}
+ B_0(A)=\begin{pmatrix}
+ 1&0&0&-r\\0&-s&-h&b\\0&0&0&1\\0&1&1&a
+ \end{pmatrix},\qquad
+ C_Q=\begin{pmatrix}
+ y&0&0&0\\0&0&0&1\\0&-y&-y&r-x\\-y&s-x&h-x&-a
+ \end{pmatrix},
+\end{equation}
+where \(Q=(x,y)\in E(K)\) and \(y\prod_{i=2}^4(x-r_i)\ne0\).
+Let \(Jv=(v_4,-v_3,-v_2,v_1)^t\), so \(v^tJv\) is twice the
+two-by-two determinant. Define \(\pi(B)=(a,b,r,s)\) by
+\begin{equation}\label{orbits:invariants}
+ \begin{aligned}
+ \det B&=s-h,\qquad r+s+h=0,\\
+ \chi_B(z)&=\det(zI-JB^tJB)\\
+ &= z^4-2az^3+(a^2-6r)z^2+(2ar-4b)z+(s-h)^2.
+ \end{aligned}
+\end{equation}
+Reading off \(a,r,b\) successively, then \(s,h\) from their sum
+and difference, gives polynomials with fixed denominators.
+Each pair acts on \(J\) by the product of its determinants.
+Thus \(JB^tJB\) scales by \(\lambda(u)\) up to conjugacy,
+\(\det B\) by \(\lambda(u)^2\), and
+\[
+ \pi(uB)=D_{\lambda(u)}\pi(B),\qquad D_c A=(ca,c^3b,c^2r,c^2s).
+\]
+Expansion gives \(\pi(B_0)=A\) and \(\pi(C_Q)=D_{-y}A\)
+using \(\prod_{i=2}^4(x-r_i)=y(y+ax+b)\). Thus relative to \(B_0\)
+we normalize \(C_Q\) by determinant product \(-1/y\), distributed
+arbitrarily among slots since any two choices differ by \(G'(K)\).
+
+Fix \(w\) in slot \(i\). View the remaining cube as a pencil of
+two-by-two matrices and take the discriminant of its determinant.
+This quartic \(F_i(B)(w)\) is independent of pencil direction, and
+all four quartics have equal discriminants
+\cite[\S\S2.1--2.2, (2)--(6)]{BHcore}. We use ordinary polynomial
+discriminants. The other three determinants enter squared, so
+for \(u\in G'\), \(d_i=\det u_i\),
+\[
+ F_i(uB)(w)=d_i^{-2}F_i(B)(u_i^t w).
+\]
+Thus \((w,v)\mapsto(u_i^{-t}w,v/d_i)\) carries the double cover
+\(v^2=F_i(B)(w)\) to the transformed one, in weights \(1,1,2\).
+It factors through \(G\) and preserves \(\Omega(w)/v\), where
+\(\Omega(w)=w_1\,dw_2-w_2\,dw_1\).
+
+Insert \(w=(1,X),\ z=(m,1)\) in slots \(1,i\) of \(B_0\).
+For \(\{i,j,k\}=\{2,3,4\}\) the determinant in slots \(j,k\) is
+\[
+ f_{1i}=(X-r_i)m^2+(aX+b)m-(X-r_j)(X-r_k).
+\]
+For \(i=2\) the discriminants in \(m\) and \(X\) give
+\(F_1(B_0)(1,X)=4g(X)\) and \(F_2(B_0)(m,1)=\chi_{B_0}(-m)\).
+Homogenizing the first adds a simple root at infinity, giving
+the common quartic discriminant \(4^6\Disc g=256\Delta\).
+
+\begin{lemma}\label{orbits:geometric}
+The geometric fibre over \(A\) is one orbit with stabilizer of order four.
+\end{lemma}
+\begin{proof}
+Over \(K\), every element of \(\operatorname{SO}(J)\) is \(L\otimes R\)
+with \(\det L\det R=1\). Indeed the rank-one quadric is
+\(\PP^1\times\PP^1\). Preserving both rulings gives a projectivity
+on each factor, hence \(L\otimes R\) up to a scalar absorbed into \(L\),
+since the four matrix units and their sum form a projective frame.
+Preserving \(J\) forces multiplier one. Exchanging rulings would
+introduce transposition, of determinant \(-1\).
+
+Over \(\overline K\) rescale the four slots with product one to
+make each determinant one. Thus \(G\simeq\SL_2^4/\mu_2^3\) acts
+by \(B\mapsto LBR^{-1}\) for special isometries \(L,R\) modulo
+simultaneous signs.
+Since \(\Disc\chi_B=256\Delta\), the self-adjoint \(JB^tJB\)
+has four orthogonal nonisotropic eigenlines. For \(B,B'\) in the
+fibre match these by a special isometry \(U\), respecting eigenvalues
+and adjusting one sign if needed. Then \(U^t B'^t JB'U=B^t JB\).
+Since \(\det B'=\det B\ne0\), also \(B'UB^{-1}\) is a special
+isometry. For \(B'=B\) the eight even sign changes modulo
+simultaneous signs give the stabilizer.
+\end{proof}
+
+By covariance \(\Disc F_i(B)=256\Delta(\pi(B))\) on these fibres.
+This is a polynomial identity since \(\pi B_0=\mathrm{id}\) makes
+their union dense.
+
+\subsection{From the marked pencils to Kummer classes}
+
+\begin{lemma}\label{orbits:translation}
+The stabilizer of \(B_0\) is \(E[2]\) over \(K\). It acts by the
+same translations on the four branch sets, identified with \(E[2]\)
+in slot one and \([2]^{-1}(-P_i)\) in slots \(i=2,3,4\).
+\end{lemma}
+\begin{proof}
+The curve \(f_{1i}=0\) is birational to \(E\) by \(Y=m(X-r_i)\).
+The projections are the abscissa and the slope through \(P_i\),
+with involutions \(T\mapsto -T\) and \(T\mapsto -P_i-T\).
+The simple roots of \(F_1,F_i\) exclude fibre components and mark
+the branch values. The fixed points give the stated sets.
+
+To identify the same translation in all four slots, observe that
+a stabilizer element acts on each pair by
+\((w,z)\mapsto(u_1^{-t}w,u_i^{-t}z)\). The homogenized \(f_{1i}\)
+and \(\Omega(w)\wedge\Omega(z)\) both scale by \((d_1d_i)^{-1}\).
+Thus their ratio is invariant. In our chart it is
+\[
+ \frac{\Omega(w)\wedge\Omega(z)}{f_{1i}}
+ =\frac{df_{1i}}{f_{1i}}\wedge\frac{dX}{\partial_m f_{1i}},
+ \qquad
+ \frac{dX}{\partial_m f_{1i}}=\frac{dX}{2Y+aX+b}.
+\]
+Taking the residue along \(f_{1i}=0\) shows that the action
+preserves the invariant differential on \(E\). Under
+\(v=2Y+aX+b\) this is the differential on the first cover as well.
+All these actions agree since
+they induce the same map on the first line and the deck involution
+negates the differential. They are translations. Indeed, subtracting
+the image of \(O\) gives an endomorphism whose difference from the
+identity has zero differential, hence vanishes in characteristic zero.
+Commuting with negation forces two-torsion. Fixing all projections
+forces four scalars of product one, so the action is faithful.
+Lemma~\ref{orbits:geometric} now gives all of \(E[2]\), compatibly
+with Galois action.
+\end{proof}
+
+Write \(\kappa:E(K)/2E(K)\to H^1(K,E[2])\) for the Kummer map.
+
+\begin{lemma}\label{orbits:kummer}
+The \(G(K)\)-orbits over \(A\) correspond to
+\(\ker(H^1(K,E[2])\to H^1(K,G))\), each with stabilizer \(E[2]\).
+An orbit of class \(\xi\) is \emph{soluble}, meaning that its first
+double cover has a \(K\)-point, exactly when \(\xi\in\operatorname{im}\kappa\).
+The normalized \(C_Q\) represents \(\kappa(Q)\). The projective
+\(K\)-root tests are
+\[
+ F_1:\ \xi=0,\qquad F_i:\ \xi=\kappa(P_i)\quad(i=2,3,4).
+\]
+\end{lemma}
+\begin{proof}
+For \(B=uB_0\) defined over \(K\), \(u\in G(\overline K)\),
+the cocycle \(u^{-1}\sigma(u)\) lies in \(E[2]\). Changing \(u\)
+changes it by a coboundary. Conversely a cocycle trivial in
+\(G\) has this form and yields \(uB_0\) over \(K\), with \(u\) determined
+up to left multiplication by \(G(K)\). Twisting by this cocycle
+leaves the abelian stabilizer unchanged. By Lemma~\ref{orbits:translation}
+the first cover has class the image of \(\xi\) in \(H^1(K,E)\), giving
+the solubility test by Kummer exactness. The branch torsors have
+classes \(\xi\) and
+\(\xi+\kappa(-P_i)=\xi+\kappa(P_i)\), giving the tests.
+
+For the point section normalize in slot two, and put
+\(e=\sum_{2\le i<j\le4}(x-r_i)(x-r_j)\), \(L=t^2-at-3x\).
+The normalized first quartic at \((t,1)\), by expansion, is
+\begin{equation}\label{orbits:residual}
+ L^2-4\big(e+(2y+ax+b)t-ay\big).
+\end{equation}
+This is the discriminant of the residual intersections of \(E\)
+with a line through \(-Q\). Put \(X=x+z\),
+\(Y=(t-a)z-y-ax-b\) and cancel \(z\) to obtain
+\[
+ z^2-Lz+e+(2y+ax+b)t-ay=0,\qquad
+ \frac{dt}{2z-L}=\frac{dX}{2Y+aX+b},
+\]
+the latter by differentiation. Thus \(v=L-2z\) identifies this
+cover with \(E\), respecting the differential, with involution
+\(T\mapsto Q-T\). An element taking \(B_0\) to the normalized \(C_Q\)
+therefore induces a translation by \(U\). Intertwining the two
+involutions gives \(2U=Q\). Its cocycle is
+\(\sigma U-U\), as required.
+\end{proof}
+
+\begin{proposition}\label{orbits:strict}
+Everywhere soluble rational orbits over \(A\) correspond to
+\(\Sel_2(E)\). On a good cylinder precisely \(k-1\) are strict
+and irreducible, with trivial rational stabilizer. Strictness
+means zero localization at \(q\), and irreducibility means no
+rational root in any slot.
+\end{proposition}
+\begin{proof}
+At every completion each Kummer class is represented by a normalized
+\(C_Q\), since doubling has open image and we may avoid finitely many
+\(Q\). Thus a Selmer class maps into the kernel of localization on
+\(H^1(\Q,G)\), trivial for split semisimple \(G\)
+\cite[Proposition~6.8]{Laga}. Lemma~\ref{orbits:kummer} gives the bijection.
+On a good cylinder the three marked classes are nonzero at \(q\)
+and \(E[2](\Q)=0\) by Lemma~\ref{family:strict}. Among the \(k\)
+strict classes only the zero class has a rational root. All rational
+stabilizers are trivial.
+\end{proof}
+
+\subsection{Counting each rational orbit once}
+
+Let \(B\) be rational with trivial rational stabilizer and an integral
+representative at every finite place. Set \(K_p=G(\Z_p)\) and
+\[
+ \mathcal L_p(B)=K_p\backslash\{u\in G(\Q_p):uB\in V(\Z_p)\},
+ \qquad m_p(B)=\#\mathcal L_p(B).
+\]
+\begin{proposition}\label{orbits:weights}
+The rational orbit contains \(\prod_p m_p(B)\) integral
+\(G(\Z)\)-orbits, with almost all factors one. Locally,
+\[
+ m_p(B)=\sum_{B'}\frac{\#\operatorname{Stab}_{G(\Q_p)}(B)}
+                            {\#\operatorname{Stab}_{K_p}(B')},
+\]
+where \(B'\) ranges over representatives of the integral \(K_p\)-orbits
+in \(G(\Q_p)B\).
+\end{proposition}
+\begin{proof}
+The local stabilizer acts on \(\mathcal L_p(B)\) on the right,
+transitively over each \(K_p\)-orbit, with isotropy at \(K_pu\)
+conjugate to \(\operatorname{Stab}_{K_p}(uB)\). This gives the sum
+in \cite[\S8.1, before (42)]{BH}.
+Finiteness and almost all unit factors follow from
+Lemma~\ref{local:distance} below, applied to a local integral
+representative. Almost everywhere \(B\) itself is integral and
+\(\Disc F_i(B)\) a unit.
+
+Choose lifts \((u_{ip})_i\in G'(\Q_p)\) for any tuple of cosets,
+using identities almost everywhere. In each slot glue the row lattices
+\(\Z_p^{1\times2}u_{ip}\) by the Chinese remainder theorem between
+\(n\Z^2\) and \(n^{-1}\Z^2\) for a common denominator \(n\) clearing
+the matrices and inverses. Take the rows of \(u_i\) to be a basis.
+The determinant product is a rational unit at every prime, hence
+\(\pm1\). Reverse one basis sign if necessary. Then
+\((u_i u_{ip}^{-1})_i\in G'(\Z_p)\) everywhere, realizing the tuple
+by one rational transformation and producing an integral tensor.
+
+Two such transformations differ on the left by
+\(G(\Q)\cap\prod_p K_p=G(\Z)\). Indeed a rational lift can be
+made integral invertible at each prime by scalars of product one.
+In each slot take the product of prime powers with those valuations.
+These four scalars still have product one. Conversely equivalent
+tensors give the same tuple by triviality of the rational stabilizer.
+\end{proof}
+
+Thus the weight \(\prod_p m_p^{-1}\) gives total weight one to each
+rational class.

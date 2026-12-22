@@ -1,0 +1,46 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+== Statement.lean ==
+== D4Coordinates.lean ==
+'D4Coordinates.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D4Coordinates.weighted_dilation' depends on axioms: [propext, Quot.sound]
+'D4Coordinates.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D4Coordinates.jacobian_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D4Coordinates.discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D4Coordinates.quartic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D4Coordinates.openEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Tangent.lean ==
+'Tangent.square_of_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tangent.mark_not_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tangent.delta' depends on axioms: [propext, Quot.sound]
+'Tangent.labels_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tangent.labels_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+== OrbitLists.lean ==
+'OneLift.Lift.field_eq_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneLift.Lift.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SegreLift.lean ==
+'SegreLift.Form.all_lifts' depends on axioms: [propext, Quot.sound]
+'SegreLift.Form.shift_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SegreLift.Form.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SegreLift.Form.unique_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SegreLift.projected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SegreLift.loss_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== TranslatedBall.lean ==
+'TranslatedBall.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedBall.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedBall.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedBall.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedBall.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedBall.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TranslatedBall.partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SliceWidths.lean ==
+'SliceWidths.slice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+== PrimeTests.lean ==
+'PrimeTests.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTests.tangent_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTests.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeTests.vectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+== SelmerLists.lean ==
+'SelmerLists.same_curve' depends on axioms: [propext]
+'SelmerLists.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelmerLists.over_fields' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SelmerLists.bound' depends on axioms: [propext, Classical.choice, Quot.sound]

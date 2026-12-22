@@ -1,0 +1,112 @@
+\section[Primes beyond the cutoff]{What can go wrong beyond the cutoff?}\label{sec:compare}
+
+Write \(\Delta_V=\Disc F_i=256\Delta(\pi(B))\) for the common
+quartic discriminant. For a tensor giving label \(A\) this equals
+\(256M^{12}\Delta(A)\). All primes now under consideration are
+larger than the fixed exceptions, including \(2,3\).
+
+\subsection{An exceptional set of codimension two}
+
+The polynomial \(\Delta_V\) is squarefree. Indeed, over an algebraic
+closure in characteristic zero, the connected semisimple group \(G\)
+preserves every irreducible factor up to a character, hence fixes it.
+Any such factor is determined by restriction to \(B_0(A)\), since the
+regular fibres are single orbits by Lemma~\ref{orbits:geometric}.
+In particular a nonconstant factor stays nonconstant. A repeated
+factor would give a repeated factor of \(256\Delta(A)\), impossible
+by the constant leading coefficient and nonzero resultant used in
+Section~\ref{sec:arithmetic}.
+
+Put \(Z=\{\Delta_V=\dd\Delta_V=0\}\). This set has codimension
+at least two. Choose a primitive integral direction of nonzero
+discriminant and complete it to a basis. In the first coordinate
+\(\Delta_V\) has degree \(24\) and constant nonzero leading
+coefficient by homogeneity. Its resultant with its first derivative
+is nonzero by squarefreeness. The fixed change of coordinates enlarges
+our box by at most a constant factor.
+
+\begin{lemma}\label{box:waste}
+In the support box \(\|B\|\le L_w\sqrt H\) the number of integral
+tensors satisfying either of the following conditions is
+\(O_w(H^8/P)+o_w(H^8)\) for fixed large \(P\).
+\begin{enumerate}
+\item \(\bar B\in Z(\F_p)\) for some \(p>P\).
+\item \(p^2\mid\Delta_V(B)\) for some \(P<p\le H^{1/7}\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For \(p>H^{1/7}\) use the first assertion of Lemma~\ref{grid}
+in the new basis, with \(\lambda=1/2\) after a fixed enlargement.
+At smaller primes its last assertion applies. Since \(p^2\le\sqrt H\),
+cover the box by complete blocks of residues to bound the cost by
+\(O_w(H^8\sum_{p>P}p^{-2})\).
+\end{proof}
+
+\subsection{When a late prime changes the weight}
+
+\begin{lemma}\label{late:cost}
+For a regular integral tensor over \(\Z_p\) with
+\(\bar B\notin Z(\F_p)\), let \(\nu=v_p(\Delta_V(B))\).
+The first quartic cover has a local point and
+\[
+ 1\le m_p(B)\le (1+\lfloor\nu/2\rfloor)^4 .
+\]
+In particular \(m_p=1\) for \(\nu<2\).
+\end{lemma}
+\begin{proof}
+Each reduced quartic has either four simple roots or one double
+root and two simple roots over the algebraic closure. Indeed, a worse
+collision would kill the differential of its discriminant. After
+moving a nonroot to infinity, the Sylvester matrix with the derivative
+would have corank at least two, so all its cofactors would vanish.
+The zero quartic is excluded by homogeneity.
+
+The reduced cover is geometrically integral, and its normalization
+has genus one or zero, according as it branches at four or two
+points. Hasse--Weil \cite[Corollary~7.2.1]{Poonen} gives at least
+\(p+1-2\sqrt p\) rational points on the normalization.
+At most two lie over the possible double root. A smooth point on
+the cover therefore lifts by Hensel's lemma.
+
+In each slot the elementary divisor gap \(d\) is at most \(\nu/2\)
+by Lemma~\ref{local:distance}. Gap zero gives the standard lattice
+up to homothety. For \(d>0\) the primitive lattice is the inverse
+image of a line modulo \(p^d\). In an affine chart at that line, its
+coordinate \(x\) satisfies
+\[
+ F_i(x)\equiv0\bmod p^{2d},\qquad F_i'(x)\equiv0\bmod p^d
+\]
+by the same elementary divisor calculation. It reduces to the unique
+double root, where \(F_i''\) is a unit. The derivative condition has
+at most one lift modulo \(p^d\). Thus each gap allows at most one
+lattice in each slot, and the four lattices determine the coset.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{assembly:limit}]
+Lemma~\ref{assembly:finite} gives \eqref{lower:one}.
+For \eqref{lower:two} discard the tensors in Lemma~\ref{box:waste},
+each of weight at most one. Every remaining contributing tensor is
+locally soluble everywhere by Lemma~\ref{late:cost}. It therefore
+belongs to a rational orbit representing a nonzero strict class by
+Proposition~\ref{orbits:strict} and the witness test.
+
+Fix one such class and use one surviving tensor to evaluate the
+\(m_p\), which depend only on the rational orbit. The total weight
+before division by \(\nf\) is at most
+\[
+ \underbrace{\prod_p m_p}_{\text{integral orbits}}
+ \ \underbrace{\prod_{p\le P}m_p^{-1}}_{\text{finite correction}}
+ \ =\ \prod_{p>P}m_p
+\]
+by Proposition~\ref{orbits:weights} and the orbit sum bound on \(w\).
+Every factor on the right is one unless \(p>H^{1/7}\) and
+\(p^2\mid\Delta(A)\). The whole product is bounded absolutely since
+\[
+ \sum_{p>H^{1/7}}v_p(\Delta_V)
+ \le \frac{7\log|\Delta_V|}{\log H}\le84+o(1),
+ \qquad (1+\lfloor\nu/2\rfloor)^4\le 2^{2\nu}.
+\]
+Thus a label outside \(\badt_P\) contributes at most \(n(A)\).
+All other surviving labels lie in \(\badt_{H^{1/7}}\) and each
+contributes \(O(S(A))\). This proves \eqref{lower:two}.
+\end{proof}

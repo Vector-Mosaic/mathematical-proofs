@@ -1,0 +1,196 @@
+Selected roots: TwoMarked.exact_average, TwoMarked.weighted_prime_tail, TwoMarked.article_results, TwoMarked.kummer_average, TwoMarked.manuscript_box, TwoMarked.Selmer.mem_canonicalSelmer, TwoMarked.Selmer.everywhere_iff_all_embeddings, TwoMarked.Selmer.everywhere_iff_kummer_images, TwoMarked.Selmer.canonicalEquiv_mk, TwoMarked.selmer_results, MarkedMean.solution
+Starting toolchain lookup
+Finished toolchain lookup in 0.0 s
+Export 1,719,303,582 bytes, SHA-256 af1f782d17868b1ac570bf2dfd737c2c5054bb07ae7b5b9b83e367c47bb6c1d2
+Reading declaration inventory 268,435,457 / 1,719,303,582 bytes
+Reading declaration inventory 536,870,920 / 1,719,303,582 bytes
+Reading declaration inventory 805,306,373 / 1,719,303,582 bytes
+Reading declaration inventory 1,073,741,843 / 1,719,303,582 bytes
+Reading declaration inventory 1,342,177,295 / 1,719,303,582 bytes
+Reading declaration inventory 1,610,612,759 / 1,719,303,582 bytes
+Found 11 named theorems among 126,849 declarations
+Axioms in file: Classical.choice, Quot.sound, propext
+Starting Lean replay
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Uses axioms: propext, Quot.sound, Classical.choice
+Finished Lean replay in 433.9 s
+Starting Nanoda replay
+theorem TwoMarked.exact_average : TwoMarked.ExactAverage := _
+
+theorem TwoMarked.weighted_prime_tail : TwoMarked.Power.WeightedTail := _
+
+theorem TwoMarked.article_results :
+  And TwoMarked.ExactAverage
+    (And TwoMarked.Power.WeightedTail
+      (And (Filter.Tendsto (TwoMarked.meanOn Set.univ) Filter.atTop (nhds (OfNat.ofNat 12)))
+        (And
+          (forall {m : Nat} [inst._@.Article.3754556235._hygCtx._hyg.5 : NeZero m]
+            (U : Finset (TwoMarked.Coverage.Quad m)),
+          Finset.Nonempty U → Filter.Tendsto (TwoMarked.meanOn (TwoMarked.Exhaust.cut U)) Filter.atTop
+            (nhds (OfNat.ofNat 12)))
+          (And
+            (forall {Y : Real},
+            LE.le (OfNat.ofNat 0) Y → Filter.Tendsto (TwoMarked.Corollary.realTail Y) Filter.atTop
+              (nhds (HMul.hMul (OfNat.ofNat 28) (HSub.hSub (OfNat.ofNat 1) (TwoMarked.Corollary.realProduct Y)))))
+            (And
+              (Asymptotics.IsBigO Filter.atTop
+                (fun (Y : Real) =>
+                HMul.hMul (OfNat.ofNat 28) (HSub.hSub (OfNat.ofNat 1) (TwoMarked.Corollary.realProduct Y)))
+                (fun (Y : Real) => HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul Y (Real.log Y))))
+              (And
+                (forall (T : TwoMarked.Corollary.Tests),
+                TwoMarked.Corollary.Tests.Large T → And (LT.lt (OfNat.ofNat 0) (TwoMarked.Corollary.Tests.rate T))
+                  (And
+                    (Filter.Tendsto
+                      (fun (H : Real) =>
+                      HDiv.hDiv
+                        (Nat.cast (Finset.card (TwoMarked.Corollary.labels (TwoMarked.Corollary.Tests.family T) H)))
+                        (Nat.cast (Finset.card (TwoMarked.Corollary.labels Set.univ H)))) Filter.atTop
+                      (nhds (TwoMarked.Corollary.Tests.rate T)))
+                    (Filter.Tendsto (TwoMarked.meanOn (TwoMarked.Corollary.Tests.family T)) Filter.atTop
+                      (nhds (OfNat.ofNat 12)))))
+                (Filter.Tendsto (TwoMarked.meanOn TwoMarked.Corollary.primitive) Filter.atTop
+                  (nhds (OfNat.ofNat 12))))))))) :=
+  _
+
+theorem TwoMarked.kummer_average :
+  And
+    (forall {x : TwoMarked.Label} (hd : Ne (WeierstrassCurve.Δ (TwoMarked.model x)) (OfNat.ofNat 0)),
+    Finite (Subtype (fun (x : TwoMarked.Selmer.GlobalH1 x) => Membership.mem (TwoMarked.Selmer.canonicalSelmer _) x)))
+    (And (Filter.Tendsto (TwoMarked.kummerMean Set.univ) Filter.atTop (nhds (OfNat.ofNat 12)))
+      (forall (m : Nat) [inst._@.KummerMean.2206493703._hygCtx._hyg.45 : NeZero m]
+        (U : Finset (TwoMarked.Coverage.Quad m)),
+      Finset.Nonempty U → Filter.Tendsto (TwoMarked.kummerMean (TwoMarked.Exhaust.cut U)) Filter.atTop
+        (nhds (OfNat.ofNat 12)))) :=
+  _
+
+theorem TwoMarked.manuscript_box :
+  forall {H : Real} (h : LE.le (OfNat.ofNat 0) H) (R : Set TwoMarked.Label) (a b r s : Int),
+  Iff (Membership.mem (TwoMarked.Corollary.labels R H) (Prod.mk a (Prod.mk b (Prod.mk r s))))
+    (And (Membership.mem R (Prod.mk a (Prod.mk b (Prod.mk r s))))
+      (And (LE.le (abs (Int.cast a)) H)
+        (And (LE.le (abs (Int.cast b)) (HPow.hPow H (OfNat.ofNat 3)))
+          (And (LE.le (abs (Int.cast r)) (HPow.hPow H (OfNat.ofNat 2)))
+            (And (LE.le (abs (Int.cast s)) (HPow.hPow H (OfNat.ofNat 2)))
+              (And (LE.le (abs (HSub.hSub (Neg.neg (Int.cast r)) (Int.cast s))) (HPow.hPow H (OfNat.ofNat 2)))
+                (Ne (WeierstrassCurve.Δ (TwoMarked.model (Prod.mk a (Prod.mk b (Prod.mk r s)))))
+                  (OfNat.ofNat 0)))))))) :=
+  _
+
+theorem TwoMarked.Selmer.mem_canonicalSelmer :
+  forall {x : TwoMarked.Label} (hd : Ne (WeierstrassCurve.Δ (TwoMarked.model x)) (OfNat.ofNat 0))
+    (a : TwoMarked.Selmer.GlobalH1 x),
+  Iff (Membership.mem (TwoMarked.Selmer.canonicalSelmer _) a)
+    (And
+      (Membership.mem
+        (AddMonoidHom.range
+          (WeierstrassCurve.kummerClassMap (WeierstrassCurve.baseChange (TwoMarked.Selmer.Descent.curve x) Real)
+            (OfNat.ofNat 2) _))
+        (DFunLike.coe
+          (WeierstrassCurve.torsionRes (TwoMarked.Selmer.Descent.curve x)
+            (TwoMarked.Selmer.Descent.placeMap (TwoMarked.Selmer.Descent.localBridge Real)) (OfNat.ofNat 2)) a))
+      (forall (p : Nat) [inst._@.SelmerCanonical.744934871._hygCtx._hyg.78 : Fact (Nat.Prime p)],
+      Membership.mem
+        (AddMonoidHom.range
+          (WeierstrassCurve.kummerClassMap (WeierstrassCurve.baseChange (TwoMarked.Selmer.Descent.curve x) (Padic p))
+            (OfNat.ofNat 2) _))
+        (DFunLike.coe
+          (WeierstrassCurve.torsionRes (TwoMarked.Selmer.Descent.curve x)
+            (TwoMarked.Selmer.Descent.placeMap (TwoMarked.Selmer.Descent.localBridge (Padic p))) (OfNat.ofNat 2))
+          a))) :=
+  _
+
+theorem TwoMarked.Selmer.everywhere_iff_all_embeddings :
+  forall {x : TwoMarked.Label} {z : TwoMarked.Selmer.Cochain x},
+  Iff (Membership.mem (TwoMarked.Selmer.everywhere x) z)
+    (And (Membership.mem (TwoMarked.Selmer.cocycles x) z)
+      (And (forall (j : AlgHom Rat TwoMarked.Selmer.K (AlgebraicClosure Real)), TwoMarked.Selmer.TrivialAlong j z)
+        (forall (p : Nat.Primes) (j : AlgHom Rat TwoMarked.Selmer.K (AlgebraicClosure (Padic (Subtype.val p)))),
+        TwoMarked.Selmer.TrivialAlong j z))) :=
+  _
+
+theorem TwoMarked.Selmer.everywhere_iff_kummer_images :
+  forall {x : TwoMarked.Label} (hd : Ne (WeierstrassCurve.Δ (TwoMarked.model x)) (OfNat.ofNat 0))
+    {c : TwoMarked.Selmer.Cochain x} (hc : Membership.mem (TwoMarked.Selmer.cocycles x) c),
+  Iff (Membership.mem (TwoMarked.Selmer.everywhere x) c)
+    (And
+      (Membership.mem
+        (AddMonoidHom.range
+          (WeierstrassCurve.kummerClassMap (WeierstrassCurve.baseChange (TwoMarked.Selmer.Descent.curve x) Real)
+            (OfNat.ofNat 2) _)) (TwoMarked.Selmer.restrictedClass Real _))
+      (forall (p : Nat) [inst._@.SelmerKummer.3709981885._hygCtx._hyg.79 : Fact (Nat.Prime p)],
+      Membership.mem
+        (AddMonoidHom.range
+          (WeierstrassCurve.kummerClassMap (WeierstrassCurve.baseChange (TwoMarked.Selmer.Descent.curve x) (Padic p))
+            (OfNat.ofNat 2) _)) (TwoMarked.Selmer.restrictedClass (Padic p) _))) :=
+  _
+
+theorem TwoMarked.Selmer.canonicalEquiv_mk :
+  forall {x : TwoMarked.Label} (hd : Ne (WeierstrassCurve.Δ (TwoMarked.model x)) (OfNat.ofNat 0))
+    (z : Subtype (fun (x : TwoMarked.Selmer.Cochain x) => Membership.mem (TwoMarked.Selmer.everywhere x) x)),
+  Eq (Subtype.val (DFunLike.coe (TwoMarked.Selmer.canonicalEquiv _) (QuotientAddGroup.mk z)))
+    (DFunLike.coe
+      (TauCeti.ContCohomology.H1pi (TauCeti.AbsoluteGaloisGroup Rat)
+        (WeierstrassCurve.TorsionCoeff (TwoMarked.Selmer.Descent.curve x) (OfNat.ofNat 2)))
+      (TwoMarked.Selmer.globalCocycle _)) :=
+  _
+
+theorem TwoMarked.selmer_results :
+  And
+    (forall (m : Nat) [inst._@.SelmerTail.2220427129._hygCtx._hyg.7 : NeZero m]
+      (U : Finset (TwoMarked.Coverage.Quad m)),
+    Finset.Nonempty U → (forall (u : TwoMarked.Coverage.Quad m),
+      Membership.mem U u → TwoMarked.Exhaust.Witnessed u) →
+    (forall (β : Real),
+    LT.lt (OfNat.ofNat 0) β → Exists
+      (fun (c : Real) =>
+      Exists
+        (fun (C : Real) =>
+        And (LT.lt (OfNat.ofNat 0) c)
+          (And (LT.lt (OfNat.ofNat 0) C)
+            (Filter.Eventually
+              (fun (H : Real) =>
+              LE.le
+                (HDiv.hDiv
+                  (Finset.sum (TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H)
+                    (fun (x : TwoMarked.Label) =>
+                    ite
+                      (Exists
+                        (fun (p : Nat) =>
+                        And (Nat.Prime p)
+                          (And (LT.lt (HPow.hPow H β) (Nat.cast p))
+                            (Dvd.dvd (HPow.hPow p (OfNat.ofNat 2))
+                              (Int.natAbs (WeierstrassCurve.Δ (TwoMarked.model x)))))))
+                      (Nat.cast (Nat.card (TwoMarked.Selmer.Sel₂ x))) (OfNat.ofNat 0)))
+                  (Nat.cast (Finset.card (TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H))))
+                (HMul.hMul C (HPow.hPow H (Neg.neg c)))) Filter.atTop))))))
+    (And
+      (forall {Y : Real},
+      LE.le (OfNat.ofNat 0) Y → Filter.Tendsto (TwoMarked.selmerTail Y) Filter.atTop
+        (nhds (HMul.hMul (OfNat.ofNat 12) (HSub.hSub (OfNat.ofNat 1) (TwoMarked.Corollary.realProduct Y)))))
+      (And
+        (Asymptotics.IsBigO Filter.atTop
+          (fun (Y : Real) => HMul.hMul (OfNat.ofNat 12) (HSub.hSub (OfNat.ofNat 1) (TwoMarked.Corollary.realProduct Y)))
+          (fun (Y : Real) => HDiv.hDiv (OfNat.ofNat 1) (HMul.hMul Y (Real.log Y))))
+        (And (LT.lt (OfNat.ofNat 0) (TwoMarked.Corollary.realProduct (OfNat.ofNat 0)))
+          (And
+            (Filter.Tendsto
+              (fun (H : Real) =>
+              HDiv.hDiv (Nat.cast (Finset.card (TwoMarked.Corollary.labels TwoMarked.squarefreeLabels H)))
+                (Nat.cast (Finset.card (TwoMarked.Corollary.labels Set.univ H)))) Filter.atTop
+              (nhds (TwoMarked.Corollary.realProduct (OfNat.ofNat 0))))
+            (Filter.Tendsto (TwoMarked.meanOn TwoMarked.squarefreeLabels) Filter.atTop (nhds (OfNat.ofNat 12))))))) :=
+  _
+
+theorem MarkedMean.solution : MarkedMean.Conclusion := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 126849 declarations with no errors
+Finished Nanoda replay in 237.6 s
+Export accepted by Lean and Nanoda. SHA-256 af1f782d17868b1ac570bf2dfd737c2c5054bb07ae7b5b9b83e367c47bb6c1d2

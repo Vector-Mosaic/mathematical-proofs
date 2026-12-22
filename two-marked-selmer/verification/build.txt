@@ -1,0 +1,50 @@
+Checked dependency revisions
+----------------------------
+Verified input payload, 733 project modules
+OK TauCeti d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+OK mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+OK plausible 054b228ce0ac61d767c6e71ba73a24728f191b72
+OK LeanSearchClient 4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9
+OK importGraph 8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0
+OK proofwidgets 2f0f3520daeac2d9310ff25b7a877a0e5cdaa203
+OK aesop 66ff77cf0c4c898799e4b94d14db55f7a02d0c5a
+OK Qq ff055a2fcc835935e0ae607339b455a5f5896b4b
+OK batteries b4b25a3886a16daacaf6615c2eea7170a6e8f458
+OK Cli 50810f72af7618bee62fe9800dc26e806c188703
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Selected output from the resumed source build
+---------------------------------------------
+Tue Dec 15 02:57:11 UTC 2026
+Building the local proof and its TauCeti prerequisites
+Verify imports 917 TauCeti and 733 project modules (including Verify). 1523 targets to request.
+0.9s | 127/1650 | 790 TauCeti pending | 20979 MiB available | requesting 19 of 303 ready
+33.2s | 261/1650 | 656 TauCeti pending | 21079 MiB available | requesting 19 of 278 ready
+94.6s | 510/1650 | 407 TauCeti pending | 20239 MiB available | requesting 18 of 202 ready
+214.2s | 751/1650 | 166 TauCeti pending | 17176 MiB available | requesting 13 of 124 ready
+423.1s | 1019/1650 | 0 TauCeti pending | 22262 MiB available | requesting 21 of 68 ready
+574.4s | 1261/1650 | 0 TauCeti pending | 20746 MiB available | requesting 19 of 70 ready
+709.9s | 1507/1650 | 0 TauCeti pending | 22023 MiB available | requesting 21 of 55 ready
+817.6s | 1649/1650 | 0 TauCeti pending | 21428 MiB available | requesting 1 of 1 ready
+Artifacts present for 1650 modules. Run sh verify.sh to check the proof.
+real	13m44.518s
+Starting final checks
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+real	0m8.325s
+Tue Dec 15 03:11:04 UTC 2026
+ACCEPTED
+
+SHA-256 of the declaration graph from each build
+------------------------------------------------
+ba5d5b2fe67380105e0725fd0ed4c93c5f619448024f177380aecd9baa9d58a0
+ba5d5b2fe67380105e0725fd0ed4c93c5f619448024f177380aecd9baa9d58a0
+
+Selected output from the second export and comparison
+-----------------------------------------------------
+733 sources and 4 Lake files byte-identical.
+Selected roots: TwoMarked.exact_average, TwoMarked.weighted_prime_tail, TwoMarked.article_results, TwoMarked.kummer_average, TwoMarked.manuscript_box, TwoMarked.Selmer.mem_canonicalSelmer, TwoMarked.Selmer.everywhere_iff_all_embeddings, TwoMarked.Selmer.everywhere_iff_kummer_images, TwoMarked.Selmer.canonicalEquiv_mk, TwoMarked.selmer_results, MarkedMean.solution
+Finished theorem export in 58.5 s
+Export 1,719,303,582 bytes, SHA-256 af1f782d17868b1ac570bf2dfd737c2c5054bb07ae7b5b9b83e367c47bb6c1d2
+Found 11 named theorems among 126,849 declarations
+Axioms in file: Classical.choice, Quot.sound, propext
+Byte comparison passed for full proof export.

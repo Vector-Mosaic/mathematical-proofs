@@ -1,0 +1,63 @@
+\section[Further local conditions]{Infinitely many local conditions}\label{sec:infinite}
+
+For each prime \(p\), let \(\rho_p\) be the fraction of all labels
+modulo \(p^2\) with \(p^2\mid\Delta\). By Lemma~\ref{grid} we have
+\(\rho_p\ll p^{-2}\). Write
+\[
+ T(Y,H)=\frac{1}{\#\HH}\sum_{A\in\HH\cap\badt_Y} S(A).
+\]
+
+\begin{corollary}\label{assembly:fulltail}
+For every fixed real \(Y\ge0\),
+\[
+ \lim_{H\to\infty}T(Y,H)=12\left(1-\prod_{p>Y}(1-\rho_p)\right).
+\]
+The limit is \(O(1/(Y\log Y))\) for \(Y\ge3\).
+\end{corollary}
+\begin{proof}
+First work in a fixed good class \(\D\). In \eqref{four} the
+contribution of \(n\) on \(\badt_Y\) tends to zero as \(H,Y\)
+tend to infinity by \eqref{pre:tail} and monotonicity. For the
+constant term, primes \(p>H^{1/7}\) are covered by
+Theorem~\ref{assembly:weighted} since \(S\ge1\). For
+\(Y<p\le H^{1/7}\), cover the full box by complete residue blocks
+modulo \(p^2\), possible at bounded cost since \(p^2\le H\).
+This leaves \(O_{\D}(\sum_{p>Y}\rho_p)\) after normalization.
+
+By Proposition~\ref{family:exhaust}, finitely many disjoint good
+classes cover a proportion at least \(1-\eta\). Their complement
+is itself a cylinder, with limiting contribution at most \(12\eta\)
+by Theorem~\ref{main}. Letting \(\eta\) decrease to zero gives
+\(T(Y,H)\to0\) as \(Y,H\to\infty\) independently.
+
+For fixed \(Y\), impose only the tests at \(Y<p\le L\).
+Theorem~\ref{main} and the Chinese remainder theorem give limiting
+mass \(12(1-\prod_{Y<p\le L}(1-\rho_p))\) for failure of at least
+one test. The error is at most \(T(L,H)\). Let \(L\) tend to
+infinity after \(H\). Finally
+\(\sum_{p>Y}\rho_p\ll1/(Y\log Y)\) by Chebyshev's bound on the
+prime count and dyadic summation.
+\end{proof}
+
+\begin{corollary}\label{assembly:large}
+At each prime \(p\) prescribe a nonempty set of allowed residues
+modulo a fixed power of \(p\), of fraction \(\delta_p\). Suppose
+that for every sufficiently large \(p\) all labels with
+\(p^2\nmid\Delta\) are allowed. The intersection has positive
+density \(\prod_p\delta_p\) and mean Selmer size twelve.
+\end{corollary}
+\begin{proof}
+The product is positive since eventually \(1-\delta_p\le\rho_p\).
+Through \(L\) the count and the Selmer sum, divided by \(\#\HH\),
+have limits \(\prod_{p\le L}\delta_p\) and \(12\prod_{p\le L}\delta_p\).
+For large \(L\) the remaining tests cost at most \(T(L,H)\) in
+either quantity. Pass to the limit and divide.
+\end{proof}
+
+\key{Examples}
+The label \((0,1,-1,0)\) gives \(y^2+y=x^3-x\) of discriminant
+\(37\). It passes every squarefree test, including those at \(2,3\).
+Thus labels of squarefree discriminant have positive density and
+mean twelve. The same applies to weighted primitive labels, which
+exclude \(p\mid a,\ p^3\mid b,\ p^2\mid r,\ p^2\mid s\) occurring
+together. Such divisibilities would force \(p^{12}\mid\Delta\).

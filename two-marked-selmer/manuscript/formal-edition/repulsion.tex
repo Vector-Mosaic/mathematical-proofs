@@ -1,0 +1,177 @@
+\begin{lemma}\label{packing:repulsion}
+Let \(E:y^2=x^3+Ax+B\) be an integral short equation with
+\(\Delta_E\ne0\) and \(\rank E(\Q)=d\). Assume
+\(|A|\le H^4,\ |B|\le H^6\) and \(H\ge1\).
+For every \(\eps,\eta>0\) the number of integral points with
+\(|x|\le H^2,\ |y|\le H^3\) is
+\[
+ \ll_{\eps,\eta} H^\eps \exp((\mathcal B(1/2)+\eta)d).
+\]
+Those whose directions have inner product at least \(1/2\) with a
+prescribed unit vector number at most
+\[
+ \ll_{\eps,\eta} H^\eps \exp((\mathcal B(1/3)+\eta)d).
+\]
+\end{lemma}
+
+\begin{proof}
+We use the repulsion principle of Helfgott--Venkatesh \cite{HV}.
+For points in a box we give a direct partition into \(O_\eps(H^\eps)\)
+classes such that distinct points in a class satisfy
+\begin{equation}\label{packing:gap}
+ \widehat h(P-Q)>0,\qquad
+ \widehat h(P-Q)\ge\max(\widehat h(P),\widehat h(Q)).
+\end{equation}
+Normalize \(\widehat h\) as the limit of \(4^{-n}h_x(2^nP)\), where
+\(h_x\) is the logarithmic height of the abscissa. The idea is to make
+the chord through \(P,-Q\) steep and to keep the homogeneous
+coordinates primitive as we double the difference.
+
+\paragraph{The finite primes.}
+Record the largest positive \(t\) for which
+\(t^4\mid A,\ t^6\mid B,\ t^2\mid x,\ t^3\mid y\).
+Since \(t^{12}\mid\Delta_E\), this costs at most
+\(\tau(|\Delta_E|)\) choices, with \(\tau\) the divisor function.
+Divide by the indicated powers and reuse \(A,B,x,y\) on the divided
+model. Its canonical height is unchanged since the change of abscissa
+alters \(h_x\) by at most \(2\log t\).
+
+We arrange that \(P-Q\) has smooth reduction everywhere on this model.
+At a prime with \(p^4\mid A,\ p^6\mid B\), the abscissa is a unit.
+Otherwise the equation forces successively \(p^2\mid y,\ p^2\mid x\)
+and \(p^3\mid y\), contradicting maximality. Such points already
+reduce smoothly.
+
+At each remaining bad prime record the coset modulo the subgroup of
+smooth reduction. If \(e\) is the discriminant valuation, the index on
+a minimal model is at most \(\max(4,e)\) by Tate's algorithm
+\cite[\S\S6--7]{Tate}. The invariants \(-48A,-864B\) show that any
+further reduction of scale is by a single factor of \(p\), possible
+only at \(2,3\). In this case the index increases by at most
+\(p^2+1\le10\). Indeed the model is obtained from a minimal one by
+multiplying the coordinates by \(p^2,p^3\), up to an invertible
+integral change of variables \cite[\S\S2--3]{Tate}. A nonidentity
+point in the kernel of reduction on the minimal model has an
+abscissa with a pole of order at least two. After multiplication it
+still has a pole or has unit abscissa, both smooth on the rescaled
+model whose special fibre is \(y^2=x^3\). Passing from the smooth
+subgroup to that kernel costs at most the number of points on the
+reduced cubic, at most \(p^2+1\).
+
+Since \(10\max(4,e)\le(e+1)^6\) for \(e\ge1\), all finite choices
+together cost at most \(\tau(|\Delta_E|)^7=H^{o(1)}\).
+Indeed \(|\Delta_E|\ll H^{12}\), and for any fixed \(\delta>0\)
+the ratio \((e+1)/p^{e\delta}\) is at most one for large \(p\)
+and bounded uniformly in \(e\) at each remaining prime.
+Every double of \(P-Q\) still has smooth reduction by the subgroup
+property.
+
+\paragraph{The real place.}
+Choose \(N\ge0\) with \(H\le2^N\le2H\).
+For each point record the least power \(T\) of two, \(T\ge1\), with
+\[
+ |x|\le T^2,\qquad |A|\le T^4,\qquad |B|\le T^6.
+\]
+Also record the signs of \(x,y,3x^2+A\). For two points
+\((x,y),(z,w)\) agreeing in these data put
+\[
+ d_x=|x-z|,\qquad X=\max(|x|,|z|),\qquad q=x^2+xz+z^2+A.
+\]
+Then \(d_x\le X\) and \(d_xX\le |q|\). For the latter assume
+\(x\ge z\ge0\), reflecting both abscissas if necessary. Use
+\[
+ q-(3z^2+A)=d_x(x+2z),\qquad (3x^2+A)-q=d_x(2x+z)
+\]
+according as the two derivatives are nonnegative or nonpositive.
+In particular if both ordinates vanish, \(d_x|q|=0\) forces equality.
+
+For nonzero ordinates record a dyadic \(Y\) with
+\(Y/2\le|y|\le Y\). Now \(d_x|q|=|y^2-w^2|\le Y^2\), so
+\[
+ d_x^3\le d_x^2 X\le Y^2,\qquad
+ d_x^4 |A|\le4Y^4,\qquad d_x^6 |B|\le6Y^6.
+\]
+The last two inequalities follow from
+\(|A|\le|q|+3X^2\) and \(|B|\le Y^2+X^3+|A|X\).
+By minimality of \(T\) we get \(d_xT\le3Y\), also true for \(T=1\)
+since \(Y\ge1\). Finally record
+\[
+ \left\lfloor LTx/Y\right\rfloor\bmod(3L+1),
+ \qquad L=4096(N+1).
+\]
+The bound just proved excludes wraparound, so equal residues give equal
+floors and \(d_xLT\le Y\). The real partition costs \(O((N+1)^3)\)
+choices. Distinct points in one class have distinct abscissas, and
+\(|y+w|\ge Y\). Thus with \(S=T^2\) and \(R=P-Q\),
+\begin{equation}\label{packing:steep}
+ x(R)=\left(\frac{y+w}{x-z}\right)^2-x-z\ge(L^2-2)S.
+\end{equation}
+
+\paragraph{From a steep chord to a height gap.}
+On homogeneous abscissas \([u:v]\) the duplication map is
+\[
+ F=u^4-2Au^2v^2-8Buv^3+A^2v^4,\qquad
+ G=4v(u^3+Auv^2+Bv^3).
+\]
+For \(M_S=\max(|u|,S|v|)\) one has
+\(\max(|F|,S|G|)\le12M_S^4\) since \(|A|\le S^2,\ |B|\le S^3\).
+The initial value is \(S\) at both points, so iteration gives
+\[
+ \max(\widehat h(P),\widehat h(Q))\le \log S+\tfrac13\log 12.
+\]
+For \(R\) and all its doubles, a primitive pair stays primitive.
+Indeed a common prime divisor of \(F,G\) forces \(v\) to be a unit
+there. Setting \(v=1\) locally gives
+\(G=4y^2\) and \(F=(3x^2+A)^2-8xy^2\).
+A common zero would make both partial derivatives vanish modulo that
+prime, contrary to smoothness.
+
+We need two elementary estimates. As long as \(|u|\ge8S|v|\),
+\[
+ 2|F|\ge|u|^4,\qquad |G|\le8|u|^3|v|.
+\]
+Thus the absolute abscissa drops by at most a factor of \(16\) per step.
+Here \(G\ne0\) for finite abscissas in this range, since
+\(|x|^3>|Ax|+|B|\).
+At every step, putting \(M=\max(|u|,|v|)\), we have
+\[
+ M^4\le 2^{22}S^7\max(|F|,|G|).
+\]
+Indeed in the remaining range \(|u|<8S|v|\) use the identity
+\[
+ 4(4A^3+27B^2)v^7
+ =4v(3u^2+4Av^2)F+(-3u^3+5Auv^2+27Bv^3)G.
+\]
+The absolute values of the two coefficients on the right sum to at most
+\(4096 S^3|v|^3\), and \(|4A^3+27B^2|\ge1\).
+
+Choose \(j\) with \(N+1\le4^j\le4(N+1)\). By
+\eqref{packing:steep}, \(x(R)\ge2^{16}16^j S\). The first estimate
+therefore applies for \(j\) steps, giving
+\[
+ 4^{-j}h_x(2^jR)\ge\log x(R)-\tfrac13\log2.
+\]
+The total loss from the second estimate in all subsequent steps is
+at most
+\[
+ \frac{\log(2^{22}S^7)}{3\cdot4^j}\le12\log2
+ \qquad(S\le2^{2N}).
+\]
+Consequently \(\widehat h(R)\ge\log S+2\log2\), proving
+\eqref{packing:gap}.
+
+\paragraph{Counting directions.}
+There is at most one torsion point per class. By polarization the
+other points have distinct directions with mutual inner products at
+most \(1/2\). Proposition~\ref{spherical:rate} gives the first bound.
+For a cap with unit axis \(e\), every direction \(v\) in the cap
+satisfies \(\|v-e/2\|^2\le3/4\). Lift it to the unit vector
+\[
+ \frac{2}{\sqrt3}
+ \left(v-e/2,\sqrt{3/4-\|v-e/2\|^2}\right)
+\]
+in one extra dimension. Squared distances are multiplied by at least
+\(4/3\), so mutual inner products are at most \(1/3\).
+Apply Proposition~\ref{spherical:rate} again, absorbing the extra
+dimension in the constant.
+\end{proof}

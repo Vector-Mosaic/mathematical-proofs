@@ -1,0 +1,56 @@
+\clearpage
+\section[Recovering the lost mark]{What does the projection forget?}\label{sec:packing}
+
+In the middle range we apply Section~\ref{sec:bidegree} to the
+determinant \(f_{1i}\) in the two slots complementary to \(1,i\).
+The form has nine coefficients of size \(O(H^{1+2\rho})\).
+We will count each class through this much smaller object. The
+cost is the number of ways to put back the second marked point.
+
+\subsection{Recovering the curve and the class}
+
+\begin{lemma}\label{packing:pencils}
+With the choice of \(i\) fixed, \(f_{1i}\) determines the short
+equation \papereqref{packing:short} and the signed point \((Z_i,U_i)\).
+For a fixed ordered label, at most one rational orbit gives this form.
+\end{lemma}
+
+\begin{proof}
+We may permute slots \(2,3,4\). On \(B_0\) in \papereqref{orbits:arrays}
+this permutes the three \(r_i\), hence it does so on the whole fibre
+by Lemma~\paperref{orbits:geometric}. Use \(i=2\). With \(B\) flattened
+as in the article set \(\Sigma=BJB^t\). For \(z=X\otimes Y\),
+\[
+ 2 f_{12}(X,Y)=z^t\Sigma z .
+\]
+The only ambiguity in \(\Sigma\) is addition of a multiple of \(J\),
+since the only quadratic relation on these \(z\) is
+\(z_1z_4=z_2z_3\). Subtract a quarter of the trace times the identity
+from \(J\Sigma\). This removes the ambiguity.
+
+Write \(a',b',r',s'\) for the label after dilation by \(M=4\).
+By cyclic permutation, \(J\Sigma\) has the characteristic polynomial
+in \papereqref{orbits:invariants}. Centering replaces its argument
+by \(T+a'/2\), giving
+\[
+ T^4-\tfrac12uT^2-4vT+w,\qquad
+ u=(a')^2+12r',\quad v=a'r'+b'.
+\]
+The coefficients recover
+\[
+ Z_2=3u/M^2,\quad U_2=108v/M^3,\quad
+ A_4=-27(u^2/4+12w)/M^4
+\]
+by expansion of \papereqref{packing:short}. Substitution gives \(A_6\).
+
+Now fix the ordered label. It fixes the trace and the nonzero
+determinant. If \(B'\) has the same form, then
+\(BJB^t=B'J(B')^t\), so \((B^{-1}B')^t\) is in
+\(\operatorname{SO}(J)(\Q)\). The two-ruling factorization of
+Lemma~\paperref{orbits:geometric} puts \(B'\) in the same rational orbit.
+\end{proof}
+
+A second marked point now recovers the line \papereqref{packing:chord},
+hence the ordered label once we specify the slot indices.
+Proposition~\paperref{orbits:strict} then recovers the Selmer class.
+We can choose which point to retain before paying for its partner.

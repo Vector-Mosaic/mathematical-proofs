@@ -1,0 +1,70 @@
+\thispagestyle{opening}
+\def\headtitle{The geometric proof}
+\mast{Technical supplement \quad / \quad Version 1 \quad / \quad December 2026}
+{\noindent\LARGE\bfseries\color{ink} A geometric proof of the weighted\\[3pt]
+square-divisor estimate\par}
+\authors
+\medskip
+\phantomsection\label{sec:alternative}
+\addcontentsline{toc}{section}{Geometric proof of the weighted estimate}
+
+\noindent This supplement replaces Section~\paperref{sec:fast} of
+\emph{The average size of the 2-Selmer group of elliptic curves with
+two marked points}. It proves Theorem~\paperref{assembly:weighted} without
+the recent bound \papereqref{class:fast}. We use the labels, the two
+prime tests and the elementary field estimates from the paper, as
+well as its hypercube parametrization. Numbered references with
+letters refer to this supplement. Those with digits refer to the paper.
+
+\key{What we must prove}
+Fix a good residue class \(\D\). Each label \(A\) has
+\(S(A)=4+4n(A)\), where \(n(A)\) counts the nonzero classes with
+zero localization at \(q\). We must show that for fixed \(\beta>0\)
+and some \(c>0\),
+\[
+ \sum_{\substack{A\in\D\cap\HH\\
+              \exists p>H^\beta,\ p^2\mid\Delta(A)}} S(A)
+       \ll_{\D,\beta} H^{8-c}.
+\]
+Decrease \(\beta\) to at most \(1/7\). The geometric proof can afford
+the classical estimate \(h_2\ll D^{0.28}\) for the \(2\)-torsion in
+a cubic class group \cite[Theorem~1.1 and \S5.1]{BST}. It pays for
+this weight only once the labels themselves are sufficiently rare.
+
+\key{The choice of what to count}
+Write \(T=H^t\) for the start of a dyadic block \(T\le p<2T\).
+All decimal exponents are exact rationals.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range of \(t\) & What we count & Key step\\
+\midrule
+\(\beta\) to \(1.47\) & Integral representatives & Two small bases force long lifts\\
+\(1.47\) to \(2.16\) & Rational classes & Retain one mark and recover a partner\\
+\(2.16\) to \(3.5\) & Labels & A thin box for the second slice\\
+Above \(3.5\) & Fields & A first moment replaces the worst case\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first two ranges the objects already record the Selmer class.
+Multiplying by the size of a Selmer group a second time would lose
+the estimate. The last section assembles the four bounds. Readers
+interested mainly in the exponents can start there.
+
+\key{Why a volume estimate can fail}
+A rectangle of side lengths \(100\) and \(1/100\) has area one,
+yet it can contain \(101\) points of \(\Z^2\) on one horizontal line.
+This is the obstruction in Sections~\ref{sec:bidegree}
+and~\ref{sec:distinguished}. A short side can leave one choice even
+when its length is tiny. In both counts we pair the long side with
+the short one and bound the cost of rounding before we sum.
+
+\key{The proof in Lean}
+The formalization uses the same four types of count, with different
+cutoffs and some different arguments. In particular the elementary
+span comparison in Section~\ref{sec:dual}, the rank-four lattice in
+Section~\ref{sec:bidegree}, the translated ball in
+Section~\ref{sec:packing} and the pairing in
+Section~\ref{sec:distinguished} are shortcuts in this exposition.
+The archive contains the original arguments and verification records.

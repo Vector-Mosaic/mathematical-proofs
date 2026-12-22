@@ -1,0 +1,323 @@
+\section{Integral representatives and the local mass}\label{sec:local}
+
+The group volume contributes a factor of eight to the count.
+The strict condition divides it by four, and all changes of scale
+cancel across the places. This section computes the resulting
+volume. Passing to a count of everywhere soluble orbits will
+require the large-prime estimates.
+
+We count labels \(A\) using tensors of label \(D_M A\) with \(M=4\).
+The dilation \(D_M\) of Section~\ref{sec:orbits} corresponds to
+\((x,y)\mapsto(M^2x,M^3y)\), an isomorphism of marked curves
+preserving Kummer classes. The factor four clears denominators
+at 2 and is unrelated to the index of the strict subgroup.
+As before we assume \(\Delta\ne0\) and distinct marked abscissas.
+
+\subsection{A single choice of coordinates at all places}
+
+\begin{lemma}\label{local:lift}
+For \(A\in\Z_p^4\) each class in \(E_A(\Q_p)/2E_A(\Q_p)\)
+has an integral representative over \(D_M A\). At odd primes
+\(M=1\) also works. Over \(\R\) all soluble orbits over \(D_M A\)
+for labels of height parameter \(H>0\) admit semialgebraic
+representatives with every entry bounded by \(64\sqrt{MH}\)
+in absolute value, uniformly up to the discriminant boundary.
+\end{lemma}
+
+\begin{proof}
+The zero class uses \(B_0\). For a nonzero class take
+\(Q=(x,y)\) as in \eqref{orbits:arrays}. We can avoid the finitely
+many excluded points since doubling has nonzero differential, so
+its image is open over each local field. Write \(t_i\) for the
+first variable divided by the second in slot \(i\). Factor
+\(y=u_2u_3u_4\) and substitute \(-t_1,t_2/u_2,t_3/u_3,t_4/u_4\)
+in \(C_Q\). This gives determinant product \(-1/y\) and the form
+\begin{equation}\label{local:form}
+ -t_1t_2t_3t_4-t_1
+ -\sum_{i=2}^4\left(u_i t_jt_k+\frac{x-r_i}{u_i}t_i\right)-a,
+ \qquad \{i,j,k\}=\{2,3,4\}.
+\end{equation}
+We need to control \(u_i\) and \((x-r_i)/u_i\) simultaneously.
+
+\paragraph{Finite places.}
+We first show that every point with \(|16x|_p>1\) is a double,
+including at \(p=2\). Write
+\[
+ Y=2y+ax+b,\qquad Y^2=\Phi(x)=4g(x)=4x^3+cx^2+2dx+e,
+ \qquad T=\Phi'/2.
+\]
+Here \(c,d,e\) are integral. The tangent formula for the abscissa
+\(u\) of a half gives
+\[
+ T(u)^2=\Phi(u)(8u+4x+c).
+\]
+Writing \(w=4x\) and \(u=wt\), this equation becomes
+\[
+ t^4-t^3=\frac{cx+d}{w^2}t^2
+          +\frac{2(dx+e)}{w^3}t
+          +\frac{ex+(ce-d^2)/4}{w^4}.
+\]
+Every coefficient on the right has norm at most
+\(|x|_p/|w|_p^2=|16x|_p^{-1}<1\). Thus \(t=1\) is a simple
+root modulo \(p\) and lifts to a unit by Hensel's lemma.
+Both \(\Phi(x)\) and \(\Phi(u)\) have strictly dominant cubic
+terms since \(|4x|_p,|4u|_p>1\).
+
+To check that this abscissa gives a rational half, put
+\[
+ V=\frac{(u-x)T(u)-\Phi(u)}{Y}.
+\]
+Expanding \(\Phi(x)\) about \(u\) and using the tangent equation
+gives \(V^2=\Phi(u)\). The tangent at \((u,V)\) has slope
+\(T(u)/V\) and third intersection \((x,-Y)\), counting multiplicity.
+
+Consequently a point in a nonzero class has \(16x\in\Z_p\),
+so \(M^2x\) is integral, even for \(M=1\) at odd primes. The
+scaled ordinate is integral by its monic quadratic equation.
+Now use the scaled coordinates in \eqref{local:form}, omitting
+the scale from the notation. The curve equation gives
+\(v_p(y)\le\sum_i v_p(x-r_i)\). Allocate \(v_p(y)\) among the
+three factors in order, assigning at each step the smaller of
+the remaining valuation and \(v_p(x-r_i)\). Absorb the unit in
+the last factor. This makes every entry integral. In applying
+\cite[\S4, Case~7(a)]{BH}, the truncation matters since the
+equation need not bound the sum of any two prescribed valuations
+by \(v_p(y)\).
+
+\paragraph{The real place.}
+First take height parameter one. The image of doubling lies in
+the identity component since the component group has order at
+most two. Being open, it is that entire component. The only
+possible nonzero class is the bounded oval when \(g\) has three
+real roots. With \(L<U\) the two smaller roots, take
+\(x=L+j(U-L)/5\) for the least \(j\in\{1,2,3,4\}\) such that
+\(x\notin\{r,s,h\}\), and take the larger ordinate there.
+
+Every root \(z\) of \(g\) has \(|z|\le8\), since for \(|z|>8\)
+we have \(4\prod_i|z-r_i|\ge4(|z|/2)^3>(2|z|)^2\ge|az+b|^2\).
+Thus \(|x|\le8\), \(|x-r_i|\le10\) and \(|ax+b|\le9\).
+The equation gives \(|y|(|y|-9)\le10^3\), hence \(|y|\le64\)
+and \(\prod_i|x-r_i|\le73|y|\). We may therefore choose
+\[
+ |x-r_i|/64\le |u_i|\le64,\qquad u_2u_3u_4=y.
+\]
+The products of the endpoints bracket \(|y|\). Starting at
+the lower endpoints, increase each factor in turn until it
+reaches its upper bound or the product reaches \(|y|\), then
+assign one sign. This semialgebraic choice keeps all entries
+in \eqref{local:form} bounded by 64 even as \(|y|\) tends to zero.
+The entries of \(B_0\) satisfy the same bound.
+
+Finally start with \(D_{1/H}A\) and multiply the tensor by
+\(\sqrt{MH}\). This scales the label by \(D_{MH}\) and every
+quartic by the square \((MH)^2\), bijecting the soluble orbits
+and giving the stated bound.
+\end{proof}
+
+\subsection{How many transformations preserve integrality?}
+
+\begin{lemma}\label{local:distance}
+If \(B,uB\) are integral over \(\Z_p\), \(u\in G(\Q_p)\), and
+\(d_i\) is the elementary divisor gap in the \(i\)-th projective
+factor of \(u\), then
+\[
+ 2d_i\le v_p(\Disc F_i(B)).
+\]
+On the regular integral locus the number \(m_p(B)\) of
+Proposition~\ref{orbits:weights} is finite and locally constant.
+It equals one if the four quartic discriminants are units.
+The inverse weight with any of the local conditions below is bounded
+and continuous off a null set.
+\end{lemma}
+\begin{proof}
+Scalar matrices have no effect on the normalized quartic action
+of Section~\ref{sec:orbits}. In adapted integral bases it takes
+\(F(X,Y)\) to \(p^{-2d_i}F(X,p^{d_i}Y)\).
+Hence the leading two input coefficients \(a_0,a_1\) are divisible
+by \(p^{2d_i},p^{d_i}\), respectively. The discriminant belongs
+to \((a_0,a_1^2)\), since setting \(a_0=0\) gives \(a_1^2\)
+times the cubic discriminant. This proves the bound.
+
+Bounded gaps give finitely many cosets in the four projective
+groups by elementary divisors. The inverse image of the integral
+projective subgroups is \(K_p\). Indeed any scalars making a lift
+integral invertible have unit product, which one can absorb in
+one matrix. Thus there are finitely many candidate cosets modulo
+\(K_p\), only the identity coset if all gaps vanish. The same list
+works on a neighbourhood with fixed discriminant valuations.
+Each integrality test there is clopen. Existence of a local point
+on the smooth double cover or a root in its branch set is open by
+smooth lifting and closed by properness on this locus. Label
+congruences are clopen. The discarded discriminant and coincident
+abscissa loci are polynomial null sets.
+\end{proof}
+
+\subsection{Change of variables}
+
+Use coordinate measures on tensors and labels, with integral boxes
+of volume one at finite places. Normalize the invariant differential
+on \(G\) by pulling it back to the product on \(\SL_2^4\) giving
+volume one to the Lie algebra bases
+\(\operatorname{diag}(1,-1),E_{12},E_{21}\).
+
+\begin{lemma}\label{local:jac}
+The map \((u,A)\mapsto uB_0(A)\) is dominant with Jacobian
+\(\pm48\) at \(u=1\). In local orbit coordinates using
+\(D_M A\) the absolute Jacobian at a place \(v\) is
+\(|48M^8|_v\) on every regular orbit.
+\end{lemma}
+\begin{proof}
+Write \(J_0(A)\) for the determinant of the twelve orbit directions
+and four label derivatives. Applying \(\operatorname{diag}(1,c^{-2})\)
+in the first slot and \(\operatorname{diag}(1,c)\) in each other slot
+carries \(B_0(A)\) to \(B_0(D_cA)\). It has determinant \(c^8\)
+on \(V\), the same as \(D_c\) on labels, and determinant one on
+the Lie algebra by conjugation. Hence \(J_0(D_cA)=J_0(A)\).
+This polynomial is constant since all four label weights are positive.
+
+At \(A=0\) index a coordinate by the slots using the second basis
+vector. The support of \(B_0\) is
+\(\varnothing,134,124,123\), with values one. The diagonal
+directions on these four rows have determinant of absolute value
+\(8\), by adding the first row to the other three. The \(a,b\)
+columns give the unit vectors at \(1234,234\). Modulo these rows
+the four \(E_{21}\) directions give the singletons. On \(34,24,23\)
+the first \(E_{12}\) and the \(r,s\) columns are
+\((1,1,1),(-1,0,1),(0,-1,1)\), of determinant \(3\).
+On \(12,13,14\) the other \(E_{12}\) columns give zeros on the
+diagonal and ones elsewhere, of determinant \(2\). Thus
+\(|J_0|=8\cdot3\cdot2=48\), proving dominance as well.
+
+For any other local section over the labels, compare the tangent
+maps at a single point over an algebraic closure. A group element
+matching the two tensors exists by Lemma~\ref{orbits:geometric}.
+It preserves both ambient and Lie algebra volumes. After this
+identification the two sets of label derivatives differ by vectors
+in \(\ker d\pi\). This kernel consists exactly of the orbit
+directions since \(\pi B_0\) is the identity and the orbit has
+dimension twelve. Thus the determinant is unchanged. This argument
+also gives local charts over each completion by the implicit
+function theorem. Finally \(D_M\) contributes \(M^8\).
+\end{proof}
+
+\subsection{The two volume constants}
+
+Work on one residue class at a time, then add the volumes for
+disjoint classes. This makes all restrictions on labels products
+of local conditions. We impose solubility on orbits, and in the
+strict count require the first quartic to have a root at \(q\).
+
+\begin{proposition}\label{local:mass}
+Take the real fundamental multiset divided by the real stabilizer
+size, and the finite tensor integrals weighted by \(m_p^{-1}\)
+through a prime cutoff. Divide each volume by its label volume.
+As the cutoff tends to infinity their product tends to \(8\) on
+any fixed nonempty cylinder. On a good cylinder imposing the
+strict condition at \(q\) changes the limit to \(2\).
+\end{proposition}
+
+\begin{proof}
+Write \(V_p=\vol K_p\), \(V_\infty=\vol(G(\Z)\backslash G(\R))\).
+We first compute the contribution at a single place.
+For \(A\) in the local label set \(\Omega_v\), put
+\(e_v(A)=\#E_A[2](\Q_v)\), and let \(C_v(A)\) be the allowed
+classes in \(E_A(\Q_v)/2E_A(\Q_v)\).
+
+We explain why we can use one chart per local class when integrating
+over a neighbourhood of a regular label. Choose a section through one
+representative of each class by Lemma~\ref{local:jac}. After shrinking
+the neighbourhood, these sections stay soluble. Their translates cover
+the soluble fibre at the original label and their union is open by the
+inverse function theorem. By Lemma~\ref{local:lift}, one compact box
+meets every soluble orbit over a small closed neighbourhood. The
+soluble part of this box over that neighbourhood is compact. Delete
+the union of the translated charts. The remaining compact set projects
+to a closed set missing the original label. Thus the charts still
+cover all classes nearby. Their number is locally constant by the
+doubling calculation below and persistence of the simple roots of
+the two-torsion polynomial. Hence no two classes have merged.
+One can partition a countable such cover into disjoint measurable
+sets before integrating.
+
+At \(p\), transformations giving integral tensors in any such
+class have volume \(m_pV_p\), by Lemma~\ref{local:lift} and the
+coset definition. The orbit map has fibres of size \(e_p(A)\)
+by Lemmas~\ref{orbits:translation} and~\ref{orbits:kummer}.
+The weight cancels the entire multiplicity \(m_p\), giving
+\[
+ \int_{B\ \mathrm{allowed}}\frac{dB}{m_p(B)}
+ =|48M^8|_p\,V_p\int_{\Omega_p}
+    \frac{\#C_p(A)}{e_p(A)}\,dA .
+\]
+At infinity each orbit contributes the real Jacobian times the
+real covolume, with the multiset divided by \(e_\infty(A)\).
+This gives the same right side with \(p\) replaced by \(\infty\).
+These are the changes of variables in
+\cite[Propositions~7.7, 8.1 and (35)]{BH} in our coordinates.
+
+On the compact group \(E_A(\Q_v)\), doubling has Jacobian
+\(|2|_v\) and kernel size \(e_v(A)\). Comparing volumes gives
+\[
+ \frac{\#(E_A(\Q_v)/2E_A(\Q_v))}{e_v(A)}=|2|_v^{-1}.
+\]
+The quotient at the split prime \(q\) has size four, so restricting
+to zero divides its mass by four. The ratios are constant in \(A\).
+By the product formula the factors \(|48M^8/2|_v\) cancel once the
+cutoff includes \(2,3\) and the fixed cylinder primes.
+
+It remains to multiply the group volumes. The map \(\SL_2^4\to G\)
+has kernel the eight tuples of signs of product one.
+Over \(\Z_p\) its image in \(K_p\) has index
+\(\#(\Z_p^\times/\Z_p^{\times2})^3\). Indeed one may prescribe the
+first three determinant units independently, and square determinants
+can be removed by scalar multipliers of product one. By smooth
+reduction \(\vol\SL_2(\Z_p)=\#\SL_2(\F_p)/p^3=1-p^{-2}\).
+Our differential normalization therefore yields
+\[
+ V_p=(1-p^{-2})^4
+ \frac{\#(\Z_p^\times/\Z_p^{\times2})^3}{8}
+ =(1-p^{-2})^4
+ \begin{cases}1 &p\text{ odd},\\8&p=2.\end{cases}
+\]
+At \(2\) the square classes of units are the four odd residues
+modulo eight. The divisor eight in the volume is still the size of
+the kernel over \(\Q_2\). One can see this before reducing modulo two
+by taking a sufficiently small principal congruence neighbourhood
+of the identity. Its eight translates by the central signs are
+disjoint, and the covering is a local isomorphism on each.
+
+Over \(\R\) all eight determinant-sign components meet \(G(\Z)\)
+by diagonal signs. Its intersection with the positive component
+is the image of \(\SL_2(\Z)^4\) by the determinant argument over
+\(\Z\). The eight kernel elements already lie in \(\SL_2(\Z)^4\).
+Thus \(V_\infty\) is the fourth power of the
+single \(\SL_2\) covolume. In upper half-plane coordinates
+\(n(x)a(\sqrt y)k(\theta)\) our differential is
+\(dx\,dy\,d\theta/(2y^2)\), as seen at the identity. The modular
+domain has hyperbolic area \(\pi/3\), with angle length \(\pi\)
+modulo central signs, giving \(\pi^2/6=\zeta(2)\). We obtain
+\[
+ V_\infty\prod_p V_p=\zeta(2)^4\cdot 8\prod_p(1-p^{-2})^4=8,
+ \qquad \frac{8}{4}=2
+\]
+for the unrestricted and strict limits respectively.
+\end{proof}
+
+\begin{lemma}\label{local:witness}
+For sufficiently large auxiliary primes outside the cylinder,
+requiring a nonzero first Kummer class at one of \(n\) such distinct
+primes loses at most a fraction \((1-c)^n\) of the finite product
+mass for some absolute \(c>0\). In combination with strictness
+at \(q\) this forces irreducibility.
+\end{lemma}
+\begin{proof}
+At an auxiliary prime \(p>100\) use the labels satisfying \(A_p\)
+of Lemma~\ref{family:density}. They have measure at least \(1/32\)
+and give split good reduction. The four soluble classes have equal
+mass and three are nonzero. Thus we can take \(c=3/128\).
+Multiplying the complementary proportions proves the estimate. By
+Lemma~\ref{orbits:kummer} the witness excludes a rational root
+in slot one, while the three marks are nonzero modulo doubling
+at \(q\), excluding roots in slots two to four. These are local
+tests and apply before solubility at all places is known.
+\end{proof}

@@ -1,0 +1,319 @@
+\section{Tensors with many balanced singular flags}\label{curve:section}
+
+Write \(P\) for any set of primes in \([T,2T)\), and put
+\(r=T^{1/3+\sigma}\) with \(0<\sigma\le 1/80\).
+For each \(p\in P\) let \(X_p\) be any set of balanced flags.
+For an integral tensor \(B\) let \(m_p(B)\) be the number of flags in
+\(X_p\) singular for \(B\bmod p\). We work in the box
+\[
+ \mathcal B=\{B\in\Z^{16}:0<\|B\|_\infty\le r\}.
+\]
+All arguments below are for sufficiently large \(T\). In particular
+\(2r^2<p\), and \(p\) is odd.
+
+\begin{proposition}\label{curve:main}
+For every \(B\in\mathcal B\) and \(p\in P\) we have
+\(m_p(B)\le 6(p+1)^2\). There are sets
+\(E_1,E_2,F_p\subseteq\mathcal B\), with \(E_1,E_2\) independent of \(p\),
+such that
+\[
+\begin{aligned}
+ m_p(B)>16 &\Longrightarrow B\in E_1\cup F_p,\\
+ m_p(B)>16(p+1) &\Longrightarrow B\in E_2,
+\end{aligned}
+\]
+with
+\[
+ \#E_1\ll_\sigma r^{10+\sigma},\qquad
+ \#E_2\ll r^7,\qquad
+ \sum_{p\in P}\#F_p\ll r^{13}.
+\]
+\end{proposition}
+
+To prove the first inclusion we separate two cases. Integral equations
+holding exactly at \(B\) give the smaller count for \(E_1\).
+When an equation holds only modulo \(p\), we combine the resulting
+divisibility test with a parametrization over \(\F_p\).
+
+\subsection{Local counts and a common exceptional set}
+
+Write \(q=p+1\). A nonzero multilinear form on \(n\) binary slots
+has at most \(nq^{n-1}\) zeros and, for \(n\ge 2\), at most
+\(\binom n2 q^{n-2}\) singular flags on \((\PP^1(\F_p))^n\).
+Indeed, fix a first-slot line giving a nonzero slice. In each first-slot
+fibre there is at most one zero unless the whole fibre vanishes, in
+which case the chosen slice vanishes there. Also, a singular point forces
+the whole fibre to vanish. Two such points force the transverse first
+derivatives to vanish everywhere on that fibre by linearity, so the
+chosen slice is singular there. Thus the respective maxima satisfy
+\[
+ Z_n\le q^{n-1}+q Z_{n-1},\qquad
+ S_n\le Z_{n-1}+q S_{n-1}.
+\]
+The claim follows from \(Z_1=1,\ S_1=0\). Since \(r<p\), every
+\(B\in\mathcal B\) has nonzero reduction. This proves the first assertion.
+
+Call a tensor \emph{split} if some partition into two pairs of slots
+makes its \(4\times4\) coefficient matrix have rank one. This property
+is unchanged by basis changes in the four slots. If the reduction splits,
+all corresponding integral \(2\times2\) minors vanish, since they are
+multiples of \(p\) of absolute value at most \(2r^2<p\). Include all
+integral split tensors in \(E_2\). Their number is \(O(r^7)\), since a
+nonzero pivot, its row and its column determine the matrix. We shall
+take \(E_1\) to contain \(E_2\).
+
+At any balanced singular flag, contraction against the indicated
+line in a single slot cannot kill the tensor identically. Indeed, in that
+slot a nonzero pair of integral coefficients would yield a perpendicular
+vector of length at most \(\sqrt2 r<p^{0.49}\) on the line modulo \(p\).
+We will also use the binary quadratic consequence of
+Lemma~\ref{flags:balance}. An integral binary quadratic of height \(O(r^2)\)
+reducing to a nonzero multiple of a square with balanced root has
+discriminant divisible by \(p\) and nonzero over \(\Q\).
+
+\subsection{Sixteen charts}
+
+Choose one of the counted flags \(x\), if any. Group all counted flags
+according to the set of slots where they differ from \(x\). There are
+sixteen charts. We first ask when a chart can contain two distinct
+counted flags. All coordinates in the classification are over \(\F_p\).
+
+\paragraph{One, two or three changed slots.}
+One changed slot gives a \emph{ruling}. With the other three lines fixed,
+the whole fibre is singular by interpolation between two singular points.
+Three changed slots are impossible. Contracting in the remaining common
+line gives a trilinear form singular at two flags differing in all three
+slots. Taking these as opposite coordinate vertices kills the constant,
+the three singletons, the three pairs and the last coefficient. This
+contradicts the single-slot contraction observation.
+
+Suppose two slots change, numbered \(1,2\), with the lines in \(3,4\)
+fixed at \(x_3,x_4\). Contracting there gives a bilinear form singular
+at \(x\) and another vertex opposite in both varying slots, hence zero.
+Complete \(x_3,x_4\) to bases. Writing \(s,t\) for coordinates on
+these two slots, the tensor takes the form
+\begin{equation}\label{curve:pair}
+ B(-,-,s,t)=s_1t_0 U+s_0t_1 V+s_1t_1 W
+\end{equation}
+with \(U,V,W\) bilinear in slots \(1,2\). Both \(U,V\) are nonzero by
+the single-slot observation. They vanish at \(x\) and at every flag of the
+chart. In coordinates with \(x_i\) the first vector, the chart has lines
+\((a,1),(b,1)\) in slots \(1,2\). The coefficient of \(ab\) vanishes
+in both forms since they vanish at \(x\). Thus each is a nonzero affine
+linear polynomial in \(a,b\). There are at most \(p\) solutions, and
+two distinct solutions imply that \(U,V\) are proportional. We call
+\eqref{curve:pair} with this proportionality the \emph{two-slot case}.
+
+\paragraph{Four changed slots.}
+Choose a counted flag \(y\) in this chart and take the lines of \(x,y\)
+as the first and second basis vectors in each slot. Only coefficients
+with exactly two first vectors survive. Write \(q_{ij}\) for the value
+with first vectors in slots \(i,j\) and second vectors elsewhere.
+Let \(M\) be the symmetric zero-diagonal matrix with off-diagonal
+entries \(q_{ij}\). At the lines \((s_i,1)\) the equation is
+\[
+ \sum_{i<j}q_{ij}s_is_j=0.
+\]
+The singular flags in the chart are exactly the vectors in \(\ker M\),
+since the gradient is \(Ms\) and \(p\) is odd. No kernel vector has
+support one, for a zero column would mean that contraction by the
+corresponding first vector kills the tensor. Support three is impossible
+by the three-slot argument applied to this flag and \(y\).
+
+A kernel vector with support \(\{1,2\}\) gives
+\[
+ q_{12}=0,\qquad
+ \begin{pmatrix}q_{13}&q_{23}\\q_{14}&q_{24}\end{pmatrix}
+ \binom{s_1}{s_2}=0.
+\]
+Consequently \eqref{curve:pair} applies with fixed lines \(y_3,y_4\).
+The contraction there is zero, and the transverse forms have coefficient
+rows \((q_{13},q_{23})\) and \((q_{14},q_{24})\) on the two mixed
+monomials. They are proportional and nonzero. This argument also applies
+after any permutation of the slots.
+
+If a four-slot chart has more than \(p+1\) counted flags, choose a varying
+coordinate and two distinct counted flags agreeing there. Use one of
+these as \(y\). The other now has support two, say \(\{1,2\}\), and
+we may take the chosen coordinate to be \(3\). By the choice of this coordinate,
+a third flag gives
+\(v\in\ker M\) with \(v_3\ne0\). Its first two equations imply
+\(v_4\ne0\), since the row \((q_{13},q_{23})\) is nonzero. Thus
+\[
+ 0=v_3(Mv)_3+v_4(Mv)_4-v_1(Mv)_1-v_2(Mv)_2
+   =2q_{34}v_3v_4.
+\]
+It follows that \(q_{34}=0\) as well. The flattening across
+\(12\mid34\) has only the mixed block left, of rank one. The tensor
+splits. No other chart can exceed \(p+1\) flags, so the second line of
+Proposition~\ref{curve:main} follows.
+
+It remains to count the ruling and two-slot cases and the case of three
+flags \(x,y,z\) pairwise opposite in every slot. Indeed, more than
+sixteen flags force two in a common chart. In the four-slot chart the
+only remaining nonzero kernel vectors have full support, giving just
+such a triple.
+
+\subsection{Two discriminant tests}
+
+For each of the first two cases we exhibit a description by eleven
+parameters and a discriminant test chosen from a fixed finite list.
+The projection bound of Lemma~\ref{flags:projection} then counts
+\(O(r^{12})\) pairs \((p,B)\) in these cases outside \(E_2\).
+In counting parameters, a projective direction costs one parameter,
+using the two ordinary affine charts. On each chart we may complete
+its representative to a basis with a fixed coordinate vector. Thus
+transforming back to the original entries gives a fixed finite list of
+rational maps.
+
+\paragraph{Ruling.}
+Let slot \(1\) vary freely, and use bases in the other slots with
+the fixed directions first. Every nonzero term must have second vector
+in at least two of these three slots. This gives three parameters for
+the fixed directions and eight for the four surviving binary linear
+forms. At arguments \(u,v\) in slots \(1,2\), the matrix on slots
+\(3,4\) takes the form
+\[
+ \begin{pmatrix}
+  0 & v_1 b(u)\\
+  v_1 c(u) & v_0 a(u)+v_1 d(u)
+ \end{pmatrix}.
+\]
+Neither \(b\) nor \(c\) vanishes identically, since contraction
+against either of the last two fixed directions is nonzero.
+Some \(u\) among \((1,0),(0,1),(1,1)\) in ordinary coordinates
+avoids both zeros. For that \(u\), the determinant in the ordinary
+bases is an integral binary quadratic in the second slot of height
+\(O(r^2)\). Modulo \(p\) the displayed calculation identifies it,
+up to a unit, with \(-b(u)c(u)v_1^2\) in adapted coordinates.
+The root is the fixed balanced second line, as required.
+
+\paragraph{Two slots.}
+In~\eqref{curve:pair} the two fixed directions, \(U\), the scalar
+relating \(V\) to \(U\), and \(W\) cost \(2+4+1+4=11\) parameters.
+If \(W\) is proportional to \(U\) the tensor splits. Otherwise choose
+two ordinary rows \(m,n\) of the \(12\mid34\) flattening such that
+\(U_mW_n-U_nW_m\ne0\). Contract both rows against the same argument
+in slot \(3\) and take the determinant of the two resulting linear forms
+on slot \(4\). In the adapted bases the determinant is
+\[
+ \det\begin{pmatrix}
+  s_1U_m&s_0V_m+s_1W_m\\
+  s_1U_n&s_0V_n+s_1W_n
+ \end{pmatrix}=s_1^2(U_mW_n-U_nW_m).
+\]
+Once again the integral test uses ordinary bases. Its binary quadratic
+has height \(O(r^2)\) and a balanced double root modulo \(p\).
+In both cases it is the discriminant computed in ordinary coordinates
+that is nonzero over \(\Q\) and divisible by \(p\).
+
+\subsection{Three mutually opposite flags}
+
+There are two useful choices of coordinates for a triple. The first reduces
+the parameter count and the second identifies an integral test.
+
+\paragraph{A twelve-parameter description.}
+Keep \(x,y\) as coordinate vertices in the four-slot chart.
+The vector \(s\in\ker M\) corresponding to \(z\) has all four entries
+nonzero. The flags with coordinates \((t s_i,1)\) are singular for
+every \(t\in\F_p\). Together with \(x\) at infinity this gives a family
+in which every slot runs bijectively through the projective line.
+Choose the two flags whose first slots are the two ordinary coordinate
+lines. These flags are opposite in every slot. The other six lines cost
+six parameters and only six pair coefficients survive in their bases.
+Inverting the four basis changes gives the asserted maps. This
+description only uses the existence of the triple, and it is immaterial
+whether the two newly chosen flags are balanced.
+
+\paragraph{A rank-one identity.}
+Return to \(x,y\) and rescale their basis vectors so that \(z\) has
+coordinates \((1,1)\) in every slot. The four row sums of \(M\) now
+vanish. Adding the first two sums and subtracting the other two,
+and then permuting indices, gives
+\[
+ e=q_{12}=q_{34},\qquad a=q_{13}=q_{24},\qquad b=q_{14}=q_{23},
+ \qquad e+a+b=0 .
+\]
+If one of \(e,a,b\) vanishes, say \(e=0\), the mixed block has
+determinant \(a^2-b^2=0\) and the tensor splits. We may assume
+\(eab\ne0\).
+
+Write \(R(s,t)\) for the matrix on slots \(3,4\) obtained by
+contracting the first two slots against vectors with adapted coordinates
+\(s,t\). Use ordinary coordinates for the matrix itself. Its expression
+after changing the last two bases is
+\[
+ \begin{pmatrix}
+ e s_1t_1&a s_0t_1+b s_1t_0\\
+ b s_0t_1+a s_1t_0&e s_0t_0
+ \end{pmatrix}.
+\]
+Write \(D\ne0\) for the product of these two basis determinants and
+\([s,t]=s_0t_1-s_1t_0\). With the pairing
+\(\langle U,V\rangle=\det(U+V)-\det U-\det V\), multiplication gives
+\begin{equation}\label{curve:polar}
+ D\langle R(s,t),R(S,T')\rangle
+   = e^2[s,S][t,T']-2ab[s,t][S,T'] .
+\end{equation}
+Here the cross term uses \(e^2-a^2-b^2=2ab\).
+
+The diagonal value in~\eqref{curve:polar} is a nonzero form of
+bidegree \((2,2)\). Consequently it is nonzero on at least one of
+the nine pairs of ordinary directions from \((1,0),(0,1),(1,1)\),
+by quadratic interpolation in each variable. Complete each chosen
+direction to a unimodular basis using another vector on the list.
+Let \(u,v,w,z'\) be the four resulting matrices in order
+\(00,01,10,11\), now computed over \(\Z\) in the ordinary bases
+on the last two slots. Their entries are of size at most \(4r\).
+For each fixed choice the map from \(B\) to these four matrices is
+injective.
+
+Let \(G\) be their Gram matrix and \(J\) the matrix of the determinant
+pairing in the indicated order, so
+\(J_{14}=J_{41}=1,\ J_{23}=J_{32}=-1\), with all other entries zero.
+On the chosen bases the first term on the right of~\eqref{curve:polar}
+is a nonzero scalar multiple of \(J\), and the last is an outer product.
+Thus modulo \(p\) there is a \(\lambda\ne0\) such that
+\(\operatorname{rank}(G-\lambda J)\le1\), with \(G_{11}\ne0\).
+
+\paragraph{Five integral tests.}
+Set
+\[
+ A=G_{11},\quad L=G_{12},\quad N=G_{13},\quad
+ S=LN-AG_{23},\quad H=AG_{14}-S .
+\]
+The minor at rows \(1,2\) and columns \(1,3\) gives
+\(S=A\lambda\ne0\) modulo \(p\). Using the first entry as pivot
+gives five further congruences modulo \(p\),
+\[
+ \begin{aligned}
+ AG_{22}&=L^2,& AG_{33}&=N^2,\\
+ A^2G_{24}&=LH,& A^2G_{34}&=NH,& A^3G_{44}&=H^2 .
+ \end{aligned}
+\]
+The differences of the two sides are fixed integral polynomials in
+the entries of \(B\), from a finite list as the bases vary. For example
+\(|G_{ij}|\le64r^2\) gives an upper bound \(10(64r^2)^4\) on every
+absolute difference.
+
+If one difference is nonzero in \(\Z\), the twelve-parameter
+description and Lemma~\ref{flags:projection} give \(O(r^{13})\) such
+pairs \((p,B)\). Otherwise \(A,S\) are nonzero integers and, putting
+\(\lambda_0=S/A\), the same equations give
+\[
+ G-\lambda_0 J=A^{-1} h h^{\mathsf T},
+ \qquad h=(A,L,N,H/A)^{\mathsf T}.
+\]
+This is an identity over \(\Q\) with nonzero shift.
+By Lemma~\ref{flags:defect} at radius \(4r\), the number of such tensors for
+each choice of bases is \(O_\sigma(r^{10+\sigma})\).
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{curve:main}]
+Take \(E_2\) to be the split set above, and \(E_1\) its union with
+the integral cases of the last paragraph over the fixed finite list of
+choices. Put in \(F_p\) the tensors counted by the discriminant tests
+or a nonzero difference in the five tests at \(p\). The chart
+classification proves both inclusions, and the total paired count is
+\(O(r^{12}+r^{13})\), as claimed.
+\end{proof}
+

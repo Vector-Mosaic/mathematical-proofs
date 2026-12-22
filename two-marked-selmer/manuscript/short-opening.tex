@@ -1,0 +1,129 @@
+\thispagestyle{opening}
+\mast{Short proof \quad / \quad Version 1 \quad / \quad December 2026}
+{\noindent\LARGE\bfseries\color{ink} The average size of the 2-Selmer group\\[4pt]
+ of elliptic curves with two marked points\par}
+\authors
+
+\medskip
+\noindent\textbf{Abstract.}
+Bhargava and Ho showed that the average size of the \(2\)-Selmer
+group in their two-marked family is at most twelve. We prove that
+the limit is twelve, also after imposing fixed congruences.
+For the lower bound we count representatives in a bounded region.
+The difficulty is that one class can contribute many times to
+a count with only finitely many local tests. We bound the overcount
+outside a negligible set. To control the remaining error we use
+a sieve of Oller on equations and count number fields of degree
+at most four.
+
+\section{The result}\label{s:result}
+Take an ordered label \(A=(a,b,r,s)\in\Z^4\). Write \(h=-r-s\) and
+\begin{equation}\label{s:curve}
+ E_A:\qquad y^2+(ax+b)y=(x-r)(x-s)(x-h).
+\end{equation}
+The origin is the point at infinity. Mark \((r,0)\) and \((s,0)\).
+Let \(\HH\) consist of the labels of nonzero discriminant \(\Delta(A)\)
+such that
+\[
+ |a|\le H,\qquad |b|\le H^3,\qquad \max(|r|,|s|,|r+s|)\le H^2.
+\]
+Each label has weight one. This includes nonminimal models and
+counts distinct labels separately even when their curves are isomorphic.
+It is the family \(F_2\) of \cite[\S1, (56)]{BH} with
+\((a_1,a_2,a'_2,a''_2,a_3)=(a,r,s,h,b)\) and height at most \(H^{12}\).
+
+\begin{theorem}\label{s:main}
+Let \(S(A)=\#\Sel_2(E_A/\Q)\). For every nonempty union \(\mathcal C\)
+of residue classes modulo a fixed integer \(m\ge1\),
+\[
+ \lim_{H\to\infty}
+ \frac{\displaystyle\sum_{A\in\HH\cap\mathcal C} S(A)}
+      {\#(\HH\cap\mathcal C)}=12.
+\]
+In particular the unrestricted mean is twelve.
+\end{theorem}
+
+\noindent No individual group has twelve elements. Each has
+order a power of two. The rational points modulo doubling inject into the
+Selmer group, so its size bounds \(2^{\rank E_A(\Q)}\). The two
+marks generate a subgroup of order four for almost every label. We will find at least eight further classes on average.
+The upper bound of Bhargava and Ho \cite[Theorem~1.1(g)]{BH}
+will then leave no room for an excess.
+
+\thinbar
+\noindent\small
+This proof uses work of Laga and Oller and a recent field-counting
+theorem of Alpöge, Anonymous and Claude. The accompanying geometric
+proof and the unconditional Lean formalization both avoid that theorem.
+The last section identifies the formal statement.\normalsize
+\clearpage
+\subsection*{What must be counted}
+A \(2\)-Selmer class lies in \(H^1(\Q,E_A[2])\) and comes from
+a point modulo doubling at every completion. Local points need
+not come from a single rational point. Our way to count classes
+is to represent them by vectors of sixteen integers. Changes of
+coordinates preserving the curve and class can be made over
+\(\Q\) or over \(\Z\). Several integral orbits can represent a single
+rational orbit. We divide by a multiplicity at each prime so that
+each class gets at most one unit. In a finite count this division
+stops at a prime cutoff \(P\).
+
+Suppose two integral orbits are distinguished only at a prime
+\(p>P\). Together they can receive weight two. Worse, a vector
+that passes the first tests could be insoluble at a later prime.
+Both errors require \(p^2\mid\Delta(A)\). We will bound the weight
+of \emph{all} the contributing rational orbits over such labels,
+including any that are insoluble.
+
+\key{The two counts}
+Put \(X=\sqrt H\). The four label coordinates have sizes
+\(X^2,X^6,X^4,X^4\). A representative in a bounded region after
+scaling has sixteen entries of size \(O(X)\). Both counts are
+of order \(X^{16}=H^8\).
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.2\linewidth}p{.46\linewidth}p{.25\linewidth}@{}}
+\toprule
+Objects & What we need & Where it enters\\
+\midrule
+Labels & Few rational orbits lie over labels with a large square divisor.
+ & Lemma~\ref{s:weighted}\\
+Representatives & The finite count recovers arbitrarily close to eight.
+ & Proposition~\ref{s:finite}\\
+Local orbits & After discards each omitted prime costs at most a factor four.
+ & Lemma~\ref{s:regular}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Split at \(p=\sqrt X\). Below it, a complete block of
+\(p^2\) residues fits in a side of length \(X\). Above it, each
+prime square costs more than \(X\) in a discriminant of size
+\(O(X^{24})\). Only a bounded number can occur.
+
+\subsection*{The two inequalities}
+Missing a class is harmless for a lower bound. We can therefore
+restrict to a bounded region of representatives and discard
+irregular reductions. What we cannot afford is to overcount.
+
+Suppose one label in a thousand were exceptional, and each such
+label had a thousand times the usual weight. Their contribution
+would still be substantial. Two estimates exclude this possibility
+for primes above \(\sqrt X\). The fraction of exceptional labels
+decays as a power of \(X\). The number of rational orbits with
+integral representatives above any one label grows more slowly
+than every positive power of \(X\).
+
+The second estimate has a simple explanation. Between a reference
+vector and any representative there are four transformations over
+the algebraic closure. Choose one. It has at most four conjugates,
+so the field generated by its entries has degree at most four.
+Ramification is confined to primes we can specify from the label.
+For a fixed field, listing how the conjugates differ from the
+chosen transformation leaves at most six possible rational orbits.
+
+\key{Further conditions}
+Section~\ref{s:finish} gives the same mean for squarefree
+discriminants. The label \((0,1,-1,0)\) has \(\Delta=37\), so
+every local test is nonempty. See \cite{Thorne} for the analogous
+two-marked problem over a function field.

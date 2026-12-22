@@ -1,0 +1,79 @@
+\clearpage
+\section{Reading the formal proof}\label{sec:lean}
+
+Begin with \texttt{Statement.lean}. This short file imports only
+Mathlib and ends with a statement of Theorem~\ref{main} called
+\texttt{MarkedMean.Conclusion}. Its proof is
+\texttt{MarkedMean.solution} in \texttt{Solution.lean}. The proof
+uses Lean~4.36.0 with \href{https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{Mathlib}
+and \href{https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0}{Tau Ceti}.
+The latter supplies, in particular, elliptic curve, height and
+Galois cohomology results. The proof takes no sieve estimate,
+bound on an average or unproved arithmetic result as an input.
+
+\paragraph{The family.}
+The Weierstrass coefficients in the statement are
+\((a,0,b,rs+rh+sh,-rsh)\). The finite set \texttt{box} uses the
+inequalities on page~1 and removes the zero discriminants.
+The proof often uses the integral height cutoff
+\(\lfloor H^{12}\rfloor\). The lemma \texttt{box\_eq} identifies
+the two sets exactly for \(H\ge0\).
+
+\paragraph{The group.}
+The statement uses continuous cocycles on the absolute Galois group
+of \(\Q\) with values in \(E[2]\). At each completion, for every
+choice of embedding, the restriction must be a coboundary with
+values in the full geometric point group. The global quotient
+uses only coboundaries of two-torsion points. In
+\texttt{SelmerCanonical.lean}, \texttt{canonicalEquiv} identifies
+the group used by the proof with
+\[
+ \{z\in H^1(\Q,E[2]):\ \operatorname{res}_v z\in
+       \operatorname{im}\big(E(\Q_v)/2E(\Q_v)\to H^1(\Q_v,E[2])\big)
+       \text{ for every }v\}.
+\]
+A cocycle maps to its own class. The intersection includes the
+real place. The proof establishes finiteness for every nonsingular
+label and gives a second statement of the mean using the subgroup
+above directly.
+
+\paragraph{Further entry points.}
+The names below lie in \texttt{TwoMarked}.
+The file \texttt{Verify.lean} checks the conclusions against explicit
+statements and reports their transitive axioms.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Conclusion\\
+\midrule
+\texttt{exact\_average} & Theorem~\ref{main} with integral height cutoff\\
+\texttt{kummer\_average} & Theorem~\ref{main} with the subgroup displayed above\\
+\texttt{selmer\_power} & Estimate \eqref{main:tail} on good cylinders\\
+\texttt{selmer\_tail} & The Euler product in Corollary~\ref{assembly:fulltail}\\
+\texttt{large\_family\_mean} & Density and mean in Corollary~\ref{assembly:large}\\
+\texttt{squarefree\_average} & The squarefree discriminant case, including \(2,3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two proofs sometimes take different routes. Lean uses the
+auxiliary weight \(16+S\) in the sieve and removes the constant
+in \texttt{SelmerTail.lean}. It counts the exceptional loci in
+Section~\ref{sec:dual} by the elementary method in the companion note
+\emph{Counting balanced singular flags in a short box}. In the last
+prime range it saves \(0.07\) in the exponent of \(H\), which suffices
+for~\eqref{main:tail}. The sharper intermediate exponents in the text
+are unnecessary for the limit.
+
+\paragraph{Verification.}
+In \texttt{lean/}, run \texttt{sh verify.sh} to check the source.
+Separately, \texttt{recheck.py} exported eleven theorems with their
+dependencies. Lean and Nanoda accepted the same export using only
+\texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}.
+
+\medskip
+\noindent{\small\textbf{Contributions.}
+Justin Sublette directed the research and built the Apeiros framework.
+ChatGPT Astra 6.3 agents developed the argument and prepared the
+manuscript, formalization and computational checks.}

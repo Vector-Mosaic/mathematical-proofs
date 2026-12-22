@@ -1,0 +1,144 @@
+\thispagestyle{opening}
+\mast{Worked examples \quad / \quad Version 1 \quad / \quad December 2026}
+{\noindent\LARGE\bfseries\color{ink} Four, eight and sixteen\par}
+\authors
+
+\medskip
+\noindent How can the mean be twelve if no group has size twelve?
+Here are the three rows of the illustrated guide, with every
+class accounted for. Use the labels \(A=(0,0,-d,0)\), giving
+\[
+ E_d:\quad y^2=(x+d)x(x-d),\qquad \Delta=64d^6.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+\(d\) & From the marks & Extra sets of four & Extra classes & Total\\
+\midrule
+\(1\) & 4 & 0 & 0 & \textbf{4}\\
+\(5\) & 4 & 1 & 4 & \textbf{8}\\
+\(41\) & 4 & 3 & 12 & \textbf{16}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The last two rows average twelve. We chose them to illustrate
+the arithmetic. The issue in the theorem is to control \emph{all}
+equations, including ones with much larger groups.
+
+\section{Finding the classes}
+
+Two nonzero rational numbers give the same \emph{square class} if
+their ratio is a rational square. We write \(18\) and \(1/2\), for
+example, as \(2\) in this group. Multiplication is the group law.
+
+For \(E_d\), ordinary \(2\)-descent represents a Selmer class by
+a triple of square classes with square product. An affine point
+gives \((x+d,x,x-d)\), so the first two entries determine the third.
+At a root keep the two nonzero entries and complete the triple by
+the product rule. The origin gives \((1,1,1)\).
+
+\key{The four marked classes}
+The line \(y=0\) gives three points of order two.
+Keeping only the first two entries gives
+\[
+ \begin{array}{c|cccc}
+    & O & (-d,0) & (0,0) & (d,0)\\ \hline
+ \text{pair} & (1,1) & (2,-d) & (d,-1) & (2d,d).
+ \end{array}
+\]
+They are distinct for each \(d\) here. For \(d=5,41\) even their
+first entries are distinct.
+
+\key{Extra classes from points}
+In the last column we multiply by the unique marked
+pair making the first entry one.
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}c r r c c@{}}
+\toprule
+\(d\) & \(x\) & \(y\) & Pair & After multiplication\\
+\midrule
+5  & \(-4\) & 6 & \((1,-1)\) & \((1,-1)\)\\
+41 & \(-9\) & 120 & \((2,-1)\) & \((1,41)\)\\
+41 & 841 & 24\,360 & \((2,1)\) & \((1,-41)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent For instance \(841+41=2\cdot21^2\),
+\(841=29^2\) and \(841-41=2\cdot20^2\). This gives the pair
+\((2,1)\) and \(y=2\cdot21\cdot29\cdot20\).
+
+Each new pair gives four classes by multiplication by the marked
+pairs. For \(d=41\) the product \((1,-1)\) gives a third extra
+set. This proves the three lower bounds.
+
+\clearpage
+\section{Ruling out any further classes}
+
+We must also allow a Selmer class that comes from points over
+every completion but has no rational point. Write \((A,B,AB)\)
+for its triple. At each place there is a local point representing
+it. We can take an affine one with \(y\ne0\) by adding doubles
+near the origin, since the local doubling subgroup is open.
+Thus locally
+\[
+ x+d\sim A,\qquad x\sim B,\qquad x-d\sim AB ,
+\]
+where \(\sim\) means equality up to a nonzero square.
+
+\subsection{How many pairs can pass the tests?}
+\emph{Over the reals}, \(x+d\) must be positive. If it were negative
+all three factors would be negative. Thus \(A>0\).
+
+\emph{At any prime \(p\)}, if \(v_p(x)<0\), all three valuations
+are equal. Their sum is even, so all are even.
+
+\emph{Away from \(2d\)}, for \(x\) integral at \(p\) at most one of
+the three factors is divisible by \(p\), so again all valuations
+are even. At \(2\), since \(d\) is odd, if \(x\) is divisible by
+\(2\) both neighbours are units. Thus \(v_2(x)\) is always even.
+
+Removing square factors leaves at most the sign and the primes
+dividing \(2d\). The first entry is positive and the second is odd.
+Since \(d\) is one or an odd prime, the lists are
+\[
+ A\in\{1,2,d,2d\},\qquad B\in\{1,-1,d,-d\}.
+\]
+For \(d=1\) there are at most four pairs. For \(d=41\) there
+are at most sixteen. Both bounds have already been reached.
+
+\subsection{The last obstruction at five}
+For \(d=5\), multiply by a marked pair so that \(A=1\).
+There is exactly one such choice in each set of four.
+We claim that \(B=5\) and \(B=-5\) both fail at \(5\).
+
+Otherwise \(x\) has odd valuation at \(5\), whereas \(x+5\)
+has even valuation. This forces \(v_5(x)=1\).
+Indeed a negative valuation was excluded above, and
+\(v_5(x)>1\) gives \(v_5(x+5)=1\).
+The even valuation of \(x+5\) is then at least two. Consequently
+\[
+ \frac{x}{5}\equiv -1\pmod5,\qquad
+ \frac{x-5}{5}\equiv -2\equiv3\pmod5.
+\]
+Yet \(x-5\sim AB=\pm5\), so this last unit is a square up to
+sign. Both signs are squares modulo \(5\), while \(3\) is not.
+Only \(B=1,-1\) survive, giving exactly \(2\cdot4=8\) classes.
+
+\key{What this shows}
+On the last two curves there are four and twelve classes
+outside the marked subgroup. Their mean is eight. Every one
+in these examples comes from a rational point. The general
+argument has to include classes detected only by local solubility.
+
+\thinbar
+\noindent\small
+For the descent map see Barrera Salazar, Pacetti and Tornaría,
+\href{https://arxiv.org/pdf/2001.02263\#page=3}{\S1}. Here the
+cubic algebra is \(\Q^3\). At a root the rule on page~1 follows by
+continuity at each completion, since the two nonzero entries are
+locally constant modulo squares. Rational square classes are
+distinguished by their sign and the parities of the prime valuations.
+The next example uses a cubic field instead.\normalsize

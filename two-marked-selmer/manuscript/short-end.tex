@@ -1,0 +1,125 @@
+\clearpage
+\section[The limit]{Passing to the limit}\label{s:finish}
+
+\begin{proof}[Proof of Theorem~\ref{s:main}]
+In Proposition~\ref{s:finite} keep only irreducible
+vectors and discard those in Lemma~\ref{s:waste}. Consider any
+rational orbit that survives. Before dividing by \(N_X\), its total
+weight is at most
+\begin{equation}\label{s:charge}
+ \underbrace{\left(\prod_{p\le P}m_p(v)\right)
+             \left(\prod_{p>P}m_p(v,L_p)\right)}_{
+               \text{bound for the number of integral orbits}}
+ \underbrace{\left(\prod_{p\le P}m_p(v)^{-1}\right)}_{
+               \text{finite correction}}
+ =\prod_{p>P}m_p(v,L_p).
+\end{equation}
+Use the coset bound of Section~3.3 and \(\sum_\gamma w(\gamma v)\le1\).
+The local restrictions are \(K_p\)-invariant.
+
+Only primes \(p>\sqrt X\) with \(p^2\mid\Delta(A)\) can
+contribute a factor other than one. Each such square exceeds \(X\).
+Since \(0<|\Delta(A)|\ll X^{24}\), at most \(24\) can occur
+for large \(X\). Thus each rational orbit costs at most \(4^{24}\).
+By Lemma~\ref{s:weighted} these labels cost \(o(X^{16})\) in total,
+including insoluble orbits.
+
+For every other survivor Lemma~\ref{s:regular} gives solubility
+and at most one unit per class. Restoring discarded terms, including
+reducibles, gives
+\begin{equation}\label{s:squeeze}
+ R_P(X)\le\frac{1}{N_X}\sum_{A\notin\mathcal B_P}e(A)
+        +O_{M,w}(1/P)+o_{P,M,w}(1).
+\end{equation}
+Both sums use the same residue piece.
+Take \(X\to\infty\) first, then \(P\to\infty\). Proposition~\ref{s:finite}
+gives
+\[
+ \liminf_{P\to\infty}\liminf_{X\to\infty}
+ \frac1{N_X}\sum_{A\notin\mathcal B_P} e(A)\ge 8-\epsilon .
+\]
+Let \(\epsilon\) decrease to zero.
+Adding \eqref{s:marked} gives a lower limit of at least twelve.
+This holds on each residue piece in \eqref{s:normal} and hence
+on every label congruence by finite addition.
+
+For residue sets of density \(\delta>0\) and their complements
+the lower limits, normalized by the full count, are at least
+\(12\delta\) and \(12(1-\delta)\). These add to the full upper
+bound of \cite[Theorem~1.1(g)]{BH}. Hence each sum tends to its
+lower bound. Divide the first by the limiting frequency \(\delta\).
+\end{proof}
+
+\begin{corollary}\label{s:infinite}
+At each prime \(p\) prescribe a nonempty set of allowed residues of
+\(A\) modulo a fixed power of \(p\), of fraction \(\delta_p\).
+At every sufficiently large \(p\) allow at least the labels with
+\(p^2\nmid\Delta(A)\). The intersection has positive density
+\(\prod_p\delta_p\) and mean Selmer size twelve.
+\end{corollary}
+\begin{proof}
+On the full family \(e\) has mean eight by \eqref{s:marked} and
+Theorem~\ref{s:main}. Subtract the last lower bound. The contribution
+of \(e\) on \(\mathcal B_P\) vanishes in upper limit as \(P\) grows.
+For \(m(A)\le4\), use Lemma~\ref{s:weighted} above \(\sqrt X\).
+Below that threshold, the reduced polynomial \(\Delta\) vanishes
+modulo \(p^2\) on an \(O(p^{-2})\) fraction as in Lemma~\ref{s:waste}.
+Complete blocks fit at bounded cost since the shortest side is \(2X^2\).
+Sum over \(p>P\).
+
+For the conditions up to \(P\), the Chinese remainder theorem
+gives the partial product as density, and Theorem~\ref{s:main}
+gives mean twelve. Since \(S\ge1\), the same tail bound controls
+both sums and counts as \(P\to\infty\). Every factor is positive,
+and \(1-\delta_p=O(p^{-2})\) for large \(p\). Hence the limiting
+product is positive.
+\end{proof}
+
+\clearpage
+\section[Scope and verification]{Scope of the proof and the Lean result}\label{s:scope}
+
+\key{The field-counting input}
+Use the second part of \texttt{ClassGroupsAndFields.Statement}
+in \cite{AAC}, specifically the first clause of \texttt{AllCountsWith}.
+For \(d\le g\), this bounds the number of fields in \(\overline\Q\)
+of degree \(d\) unramified outside the primes dividing \(m\) by
+\(C(g)m^{1/(g+1)}\). Fix \(g\ge4\) so large that \(1/(g+1)\le\epsilon\)
+and sum over \(d\le4\). This is the only use of that theorem.
+
+\key{Replacing Lemma~\ref{s:weighted} by geometry}
+In Lemma~\ref{s:regular}, regular lifts are soluble even at a node.
+Indeed \(\mathcal J(k)/2\mathcal J(k)\) for the generalized Jacobian
+injects into \(H^1(k,\mathcal H_k)\), and both have order \(h\).
+Lift a point giving the reduced transporter class by smoothness.
+Its torsor of halves agrees with the transporter by Hensel on their
+étale isomorphism scheme, since doubling is étale and surjective. Thus in \eqref{s:charge} we may charge
+exceptional orbits to \(S(A)\). On the good residue classes of
+the detailed proof, its geometric Theorem~3.1 at \(\beta=1/4\)
+bounds their total by \(o(X^{16})\), since \(\sqrt X=H^{1/4}\).
+On these classes \(e(A)=4n(A)\) in the notation of that proof.
+Exhaust each congruence by such classes using its Proposition~2.3.
+Their lower bounds give Theorem~\ref{s:main}. For
+Corollary~\ref{s:infinite}, use \(m(A)\le S(A)\) and the same
+geometric estimate on the covered classes. The complement has
+arbitrarily small density and mean twelve by Theorem~\ref{s:main}.
+
+\key{What is formalized}
+The theorem \texttt{MarkedMean.solution} in Lean proves both limits
+in Theorem~\ref{s:main} and finiteness at every nonsingular label.
+Its statement in \texttt{Statement.lean} defines the classes using
+cocycles and the local coboundary conditions. For the equivalent
+formulation in terms of local Kummer images, see the declaration
+\texttt{TwoMarked.kummer\_average}.
+The formal proof uses the geometric approach, proves its own
+upper bound and does not use this field count. Separate Lean files check the coordinate
+change on affine opens, the discriminant, the tangent test and
+its exact count, the product of miss rates, and the list bound in
+Lemma~\ref{s:weighted}, including its use for Selmer cocycles.
+The rest of this short argument, including the local geometry and
+the volume calculation, is given as a written proof.
+
+\thinbar
+\noindent\small\textbf{Contributions.}
+Justin Sublette directed the research and built Apeiros.
+ChatGPT Astra 6.3 agents developed the proof and prepared the
+exposition, formalization and computational checks.\normalsize

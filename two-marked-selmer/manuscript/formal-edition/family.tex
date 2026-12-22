@@ -1,0 +1,236 @@
+\section{Two local tests for the full labelled family}\label{sec:family}
+
+\subsection{Counting labels}
+
+We retain the order of the factors and count every nonsingular integral
+label. In the notation of \cite[\S1, Theorem 1.1(g), and (56)]{BH}, the
+list \((a_1,a_2,a'_2,a''_2,a_3)\) equals \((a,r,s,-r-s,b)\).
+The naive height is
+\[
+ \max\{|a|^{12},|r|^6,|s|^6,|r+s|^6,|b|^4\}.
+\]
+Thus the cutoff here is \(H^{12}\) in that convention. We impose no
+minimality restriction. Completing the square gives
+\[
+ g(x)=\prod_{i=2}^4(x-r_i)+(ax+b)^2/4,\qquad
+ \Delta=16\operatorname{disc}(g).
+\]
+In particular the marked roots \(r_i\) need not be roots of \(g\).
+
+A cylinder means a union of residue classes of \((a,b,r,s)\) modulo a
+fixed positive integer \(m\). For one such residue class the number of
+labels in the height range is
+\begin{equation}\label{family:volume}
+ \frac{12}{m^4}H^8+O_m(H^7).
+\end{equation}
+The twelve in \eqref{family:volume} is a volume. It arises
+independently of the Selmer mean. The possible pairs \((r,s)\)
+lie in the hexagon cut out by \(|r|,|s|,|r+s|\le C=\lfloor H^2\rfloor\).
+It breaks into three pieces, each a rectangle in suitable coordinates.
+
+\medskip
+\noindent\begin{minipage}[c]{.37\linewidth}
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(148,133)(-74,-66)
+\color{ink}
+\newcommand{\edge}[3]{\put(#1,#2){\rotatebox[origin=lB]{#3}{\rule[-.42pt]{77.782pt}{.84pt}}}}
+\edge{0}{55}{-45}\put(54.58,-55){\rule{.84pt}{55.2pt}}
+\put(0,-55.42){\rule{55.42pt}{.84pt}}\edge{-55}{0}{-45}
+\put(-55.42,0){\rule{.84pt}{55.42pt}}\put(-55,54.58){\rule{55pt}{.84pt}}
+\color{teal}
+\put(0,-.42){\rule{55pt}{.84pt}}\put(-.42,-55){\rule{.84pt}{55pt}}
+\edge{-55}{55}{-45}
+\put(-1.55,-1.55){\rule{3.1pt}{3.1pt}}
+\put(0,27){\makebox(0,0){\small\((s,h)\)}}
+\put(-29,0){\makebox(0,0){\small\((h,r)\)}}
+\put(28,-28){\makebox(0,0){\small\((r,s)\)}}
+\color{ink}
+\put(66,0){\makebox(0,0){\small\(r\)}}
+\put(0,64){\makebox(0,0){\small\(s\)}}
+\end{picture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.61\linewidth}
+Every nonzero triple \((r,s,h)\) of sum zero has exactly one
+cyclic transition from a positive entry to a nonpositive one.
+Use that pair as coordinates. They vary freely over
+\[
+ \{1,\ldots,C\}\times\{-C,\ldots,0\}
+\]
+since their negative sum has absolute value at most \(C\).
+This rule also assigns the shared edges. Adding the origin gives
+exactly \(3C(C+1)+1\) lattice points.
+\end{minipage}
+\medskip
+
+Fixing the residues of \(r,s\) fixes both coordinates in each piece
+modulo \(m\), leaving \(3H^4/m^2+O_m(H^2+1)\) choices in total.
+The coordinates \(a,b\) contribute \(2H/m+O(1)\) and \(2H^3/m+O(1)\)
+choices. Finally for each \(a,r,s\) there are at most four singular
+values of \(b\), since the leading term of \(\Delta\) in \(b\) is
+\(-27b^4\). This proves \eqref{family:volume}.
+
+We record the corresponding discrepancy for a union of classes.
+For \(1\le m\le H\), let \(V\) be the number of labels, including
+singular ones, in the box with parameter \(H+2m\). Let \(L\) be the
+total number of nonsingular labels in the original box.
+Translating every label in a single residue class by all vectors
+in \(\{0,\ldots,m-1\}^4\) gives distinct labels in the enlarged box,
+since the final residues recover the offsets. The margin allows
+both \(r\) and \(s\) to move. Thus any set \(U\) of residues
+contributes at most \(V\#U/m^4\) labels. Applying this also to its
+complement bounds the absolute error from \(L\#U/m^4\) by
+\(V-L=O(mH^7)\), uniformly in \(U\).
+
+\clearpage
+\subsection{Detecting the marks and ruling out two-torsion}
+
+Write \(P_i=(r_i,0)\). The chord law gives \(P_2+P_3+P_4=O\).
+For \(p>3\) consider two tests on the residues of a label.
+Each requires good reduction of the displayed equation.
+\begin{itemize}
+ \item \(A_p\) requires \(g\) to split completely over \(\F_p\) and
+ the images of \(P_2,P_3\) to span \(E(\F_p)/2E(\F_p)\).
+ \item \(B_p\) requires \(g\) to be irreducible over \(\F_p\) and \(r\ne s\) in \(\F_p\).
+\end{itemize}
+The first test lets us divide out the marked subgroup. The second
+rules out rational two-torsion, hence also the stabilizers that
+would interfere with counting each orbit once.
+
+\paragraph{An example.}
+Take \(A=(1,4,-1,0)\), of discriminant \(-6691\).
+At \(5\), completing the square gives
+\[
+ \left(y+\frac{x+4}{2}\right)^2=(x-1)(x-2)(x-3).
+\]
+There are eight points including the origin. The doubles are the
+origin and the point of abscissa \(2\). None of the three marks,
+with abscissas \(-1,0,1\), is a double. As they sum to zero, they
+represent the three nonzero classes modulo doubling. At \(7\), the
+values of \(g(x)=x^3-x+(x+4)^2/4\) for \(x=0,\ldots,6\) are
+\(4,1,1,3,6,2,4\). None is zero. Thus the label passes \(A_5\) and \(B_7\).
+
+For counting we use primes above \(100\) so that the estimates
+below have simple uniform constants. Call a cylinder \emph{good}
+if it imposes \(A_q\) and \(B_\ell\) at two distinct fixed primes
+\(q,\ell>100\). It may impose further fixed congruences.
+
+\begin{lemma}\label{family:density}
+For every prime \(p\ge101\), with uniform measure on \(\F_p^4\),
+\[
+ \Pr(A_p)\ge\frac1{32},\qquad
+ \Pr(B_p)\ge\frac16 .
+\]
+\end{lemma}
+
+\begin{proof}
+We first count short cubics, then count the ordered pairs of points
+on each associated curve that give admissible labels. A quadratic
+twist supplies the mean point count we need.
+
+\emph{Cubics.}
+Let \(\mathcal C_j\) consist of the pairs \(c=(u,v)\) for which
+\(f_c(X)=X^3+uX+v\) has \(j\) distinct roots in \(\F_p\).
+Among the \(p^2\) ordered triples of sum zero, at most \(3p\) have
+a repeated entry. Each split separable cubic accounts for six
+orders. Also \(\sum_j j\#\mathcal C_j=p^2\), since fixing \(X,u\)
+specifies exactly one \(v\) with \(f_c(X)=0\).
+Subtracting \(\sum_j\#\mathcal C_j=p^2\) gives
+\[
+ \#\mathcal C_3\ge (p^2-3p)/6\ge p^2/8,\qquad
+ \#\mathcal C_0=\#\mathcal C_2+2\#\mathcal C_3\ge p^2/4.
+\]
+Both \(\mathcal C_3\) and \(\mathcal C_0\) consist of separable cubics,
+since a cubic without a root is irreducible and \(\F_p\) is perfect.
+
+\emph{Point counts.}
+Let \(n_c\) be the number of affine points of \(Y^2=f_c(X)\),
+and put \(N_c=n_c+1\). For any nonsquare \(d\in\F_p^\times\), the map
+\(c\mapsto c'=(d^2u,d^3v)\) permutes each \(\mathcal C_j\). Since
+\(f_{c'}(dX)=d^3f_c(X)\), the two numbers of ordinates above \(X,dX\)
+sum to two, also when \(f_c(X)=0\).
+Thus \(n_c+n_{c'}=2p\). On either stratum,
+\[
+ \sum_{c\in\mathcal C_j}n_c=p\#\mathcal C_j,\qquad
+ \sum_{c\in\mathcal C_j}n_c^2\ge p^2\#\mathcal C_j,
+\]
+the second inequality following by summing \((n_c-p)^2\ge0\).
+
+\emph{From points to labels.}
+The coordinate change \(X=x+a^2/12,\ Y=y+(ax+b)/2\)
+puts the marked model in short form. To invert it, take two ordered
+affine points of distinct abscissas on a short curve and write their
+chord as \(Y=m_0X+n_0\). Set \(a=2m_0\), \(b=2n_0+a^3/12\).
+The three intersection abscissas, with multiplicity, sum to
+\(m_0^2=3a^2/12\). Subtracting \(a^2/12\) from each gives
+\(r,s,h\) of sum zero, with the first two in the prescribed order.
+This is an injection from the selected pairs on all short curves to
+labels, since completing the square and translating recovers the
+short equation and the ordered points. Translation preserves the
+factorization type of the cubic.
+
+\emph{Counting the pairs.}
+If \(c\in\mathcal C_3\), the doubling kernel has order four, so
+the quotient is \(\F_2^2\). Exactly \(6\) of its \(16\) ordered
+pairs span it. Their lifts are affine with distinct abscissas, since
+equal or opposite points have the same image. This gives at least
+\(3p^2\#\mathcal C_3/8\ge p^4/32\) labels for \(A_p\).
+
+For \(c\in\mathcal C_0\), discarding \(P=O,\ Q=O,\ P=Q,\ P=-Q\)
+leaves at least \(N_c^2-4N_c\) pairs. Their total is at least
+\[
+  \bigl(p^2-4(p+1)\bigr)\#\mathcal C_0 \ \ge\ p^4/6 .
+\]
+These labels pass \(B_p\).
+\end{proof}
+
+\begin{lemma}\label{family:strict}
+On a good cylinder \(E[2](\Q)=0\), the three \(r_i\) are distinct and
+\(P_2,P_3\) are independent over \(\Z\).
+The kernel of localization at \(q\) in \(\Sel_2(E)\) has size
+\(k=S/4\). Each \(P_i\) has nonzero image in
+\(E(\Q)/2E(\Q)\).
+\end{lemma}
+
+\begin{proof}
+Irreducibility modulo \(\ell\) rules out a rational root of the
+monic \(g\in\Z_\ell[x]\), so \(E[2](\Q)=0\).
+Reduction at \(q\) is onto with uniquely 2-divisible kernel
+by the formal group law. It identifies
+\(E(\Q_q)/2E(\Q_q)\) with \(E(\F_q)/2E(\F_q)\).
+The marks span this four-element group, so \(S=4k\).
+They give its three distinct nonzero classes, forcing distinct
+abscissas since their ordinates agree. From any nontrivial relation
+between \(P_2,P_3\) we could cancel all common factors of two,
+contradicting independence modulo doubling.
+\end{proof}
+
+In particular the binary quartic \(4Z^4g(X/Z)\) has exactly one rational
+projective zero. For \(\{i,j,k'\}=\{2,3,4\}\), the line
+\(y=m_1(x-r_i)\) leaves, after removing its intersection at \(P_i\),
+the residual polynomial
+\[
+ x^2+(r_i-m_1^2-am_1)x+r_jr_{k'}+m_1^2r_i-m_1 b.
+\]
+Its discriminant is a monic quartic in \(m_1\).
+A root over \(\F_q\) would give a double residual point \(Q\)
+with \(P_i+2Q=O\), even in the flex case. This contradicts the
+test at \(q\). Monicity excludes a root at infinity and forces
+every \(\Q_q\)-root to be integral. Thus there is no projective
+root over \(\Q_q\) or \(\Q\).
+
+\begin{proposition}\label{family:exhaust}
+For every \(\eta>0\) one can choose a finite disjoint union of good
+cylinders of limiting label density at least \(1-\eta\). The same
+statement holds for relative density inside any nonempty cylinder.
+\end{proposition}
+
+\begin{proof}
+Choose disjoint lists of \(n\) large primes coprime to the given
+modulus. By \eqref{family:volume} and the Chinese remainder theorem,
+their residues are independently uniform in the limit. The proportion
+failing to find \(A_q\) in the first list or \(B_\ell\) in the second
+is at most \((1-1/32)^n+(1-1/6)^n\) by Lemma~\ref{family:density}.
+Take \(n\) large enough and partition the successful labels by their
+combined residues. Each part has a fixed witnessing pair.
+\end{proof}

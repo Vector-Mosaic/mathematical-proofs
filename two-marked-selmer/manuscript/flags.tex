@@ -1,0 +1,181 @@
+\section[Counting singular flags]{Counting singular flags at smaller primes}\label{sec:dual}
+
+For a flag \(x\in(\PP^1(\F_p))^4\), let \(A_x\subset\Z^{16}\)
+consist of tensors singular at \(x\) modulo \(p\). In bases starting
+with the indicated lines, the constant and four singleton entries
+vanish. In \(\Lambda_x\subset A_x\) require also that the constant
+vanish modulo \(p^2\), independently of lifts by the singleton
+conditions. The same bases lift invertibly modulo \(p^2\), so \(\Lambda_x\) has index \(p^6\) in \(\Z^{16}\).
+Write \(N(L,U)=\#(L\cap[-U,U]^{16})\). All sums below run over
+\(T\le p<2T\) and balanced flags, so each nonzero integral lift of
+any of their lines has Euclidean length at least \(p^{0.49}\).
+
+\begin{proposition}\label{dual:flags}
+For \(U\ge T^{1/3}\ge1\),
+\begin{equation}\label{dual:eq1}
+ \sum_{p,x} N(\Lambda_x,U)
+ \ll_\eps U^{16}\big(T^{-1}+T^{1/3+\eps}/U\big).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put \(r=T^{1/3}\). In a box this small we can drop the extra
+congruence and still bound the average number of singular flags.
+We claim
+\begin{equation}\label{dual:eq2}
+ \sum_{p,x}N(A_x,r)\ll_\eps r^{16+\eps}.
+\end{equation}
+To see why this suffices, suppose the points counted by \(N(\Lambda_x,U)\) span \(\R^{16}\).
+Choose sixteen independent such vectors. Rounding an integral
+vector's coordinates in this basis and subtracting the resulting
+lattice vector gives a representative of its coset of sup norm at most
+\(8U\). Translating the
+points by these representatives gives \(p^6\) disjoint copies inside
+the box of radius \(9U\). Otherwise the points lie in a subspace
+of dimension at most fifteen. Its part in the box is covered by
+\(O((U/r)^{15})\) sets of diameter \(r\), by a Euclidean grid in
+orthonormal coordinates. Differences within each set belong to
+\(A_x\), giving at most \(N(A_x,r)\) points per set. Summing both
+bounds, the total is
+\(\ll U^{16}/T+(U/r)^{15}r^{16+\eps}\) by \eqref{dual:eq2},
+since there are \((p+1)^4\) flags at each prime.
+
+We prove \eqref{dual:eq2} by fixing \(B\) in the smaller box.
+The zero tensor costs \(O(T^5)\). Otherwise \(\bar B\ne0\), and
+contraction against a balanced line cannot vanish identically.
+A nonzero coefficient pair in that slot would give a perpendicular
+lift of length at most \(\sqrt2 r<p^{0.49}\). We take \(T\) large,
+as bounded \(T\) is immediate.
+
+\paragraph{When can a flag occur at many primes?}
+Write \(Z\) for the singular locus of \(\Delta_V=0\), of
+codimension at least two. Outside \(Z\) a tensor contributes at
+only \(O(1)\) primes. Indeed, if \(\Delta_V(B)\ne0\) this follows
+from its size. Otherwise Lemma~\ref{endpoints:open} gives a unique
+geometric singular flag, rational by Galois invariance. Take primitive vectors \(v_i\)
+of lengths \(h_i\) and unimodular completions \((v_i,w_i)\). Then
+\[
+ B\big((w_i+s_i v_i)_{i=1}^4\big)
+ =t+n^ts+\tfrac12 s^tMs,\qquad
+ L=\det\begin{pmatrix}M&n\\n^t&2t\end{pmatrix}.
+\]
+Singularity kills all higher terms. The matrix \(M\) exchanges the
+opposite entries of the zero-diagonal Hessian at the flag, preserving
+its nonzero determinant by expansion. Thus \(L\) is twice \(\det M\)
+times the critical value. It is nonzero, since a zero critical value
+would give another singular flag.
+
+Write \(h=\prod h_i\). Translating \(s\) preserves \(L\) by
+unitriangular congruence, so we can make the \(w_i\) perpendicular
+to \(v_i\), of lengths \(1/h_i\). Dividing the first four rows and
+columns of the bordered matrix by the respective \(h_i^2\) leaves
+entries \(O(r/h)\) by multilinearity. Thus
+\[
+  1\le |L|\ll h^4(r/h)^5=r^5/h .
+\]
+The reduced flag cannot be balanced, which would require
+\(h\ge p^{1.96}\). Another flag requires reduction into \(Z\), so
+\(p\) divides a fixed nonzero partial derivative value of polynomial
+size in \(r\).
+
+\paragraph{When can many flags occur at one prime?}
+Fix one counted flag \(x\), if any, and group all counted flags by the slots
+in which they differ from \(x\). In each of these sixteen charts with
+another flag \(y\), choose \(x_i\) first in each basis, and \(y_i\)
+second in the changed slots. We show that two flags in one chart
+force membership in a fixed cone \(D\) of dimension at most eleven.
+More than \(p\) in one chart force a rank-one flattening into two
+pairs of slots.
+
+\emph{One to three changes.}
+One change gives a whole singular ruling by linearity, with at
+most \(p\) flags in this chart. With the other
+three lines fixed, every surviving term has at least two second
+indices among those three, giving eight entries plus three parameters
+for the lines. Three changes are impossible. Contracting in the common
+line gives a trilinear form singular at opposite vertices, hence zero.
+For two changes the analogous bilinear contraction vanishes. In
+the two fixed slots the transverse derivatives are bilinear forms
+in the varying slots, both nonzero by the contraction observation.
+At arguments \((a,1),(b,1)\) they are affine linear in \(a,b\),
+since they vanish also at \(x\). Thus there are at most \(p\)
+solutions, and two distinct solutions force proportionality.
+This costs two fixed lines, five parameters for the proportional
+forms and four for the remaining bilinear form.
+
+\emph{Four changes.}
+Only the six entries \(q_{ij}\) with first vectors in exactly
+slots \(i,j\) survive. At \((s_i,1)\) the equation is
+\(\sum_{i<j}q_{ij}s_is_j=0\), so the singular flags in the chart
+are the kernel of the corresponding zero-diagonal matrix.
+Each column is nonzero by contraction at \(x\).
+A nonzero off-diagonal entry gives an invertible principal
+\(2\times2\) block, so the kernel has dimension at most two. In dimension two the quadratic factors
+over the algebraic closure. Multilinearity gives disjoint variable
+sets, and neither factor can involve just one variable by contraction
+at \(y\). Thus the partition is two plus two. Homogenizing the two
+factors separately gives the claimed rank-one flattening.
+
+A nonzero kernel vector cannot have support one by the column
+condition, or three by comparison with \(y\). Support \(\{1,2\}\), after permutation,
+gives \(q_{12}=0\) and proportional rows
+\((q_{13},q_{23}),(q_{14},q_{24})\), by the kernel equations.
+These rows give the two transverse forms with lines \(y_3,y_4\)
+fixed, returning us to the two-change count.
+For full support rescale the first vectors to make the kernel vector
+\((1,1,1,1)\). The row sums vanish, so opposite entries agree and
+the three common values sum to zero. This two-dimensional space
+is spanned by the products
+\([12][34],[13][24]\) of binary determinants in the adapted arguments, as expansion shows.
+A common basis change therefore only rescales the tensor.
+We can fix the first basis, leaving three projective basis changes
+and two coefficients, hence \(3\cdot3+2=11\) parameters.
+Take \(D\) to be the union of the closures of the ruling, proportional
+and determinant-product families under all slot permutations.
+
+\paragraph{Summation.}
+The cone \(D\) is fixed over \(\Q\), and the indicated families
+still lie in its reduction for large \(p\). Indeed each consists of
+basis changes of an explicit polynomial family, so the defining
+equations vanish identically upon substitution. Clear denominators
+to reduce these identities.
+
+Neither \(Z\) nor \(D\) has a nonzero linear component. The connected group \(\GL_2^4\) preserves
+each component and acts irreducibly, since diagonal matrices separate
+the coordinate lines and slotwise swaps act transitively on them.
+For these cones of dimension at most \(d=14,11\) respectively,
+Salberger's dimension growth theorem \cite[Thm.~0.1]{Sal} gives
+\(O_\eps(r^{d-1+\eps})\) integral vectors. Apply it to each
+projectivized integral component over \(\Q\), of degree at least two,
+then sum over multiples of primitive representatives.
+
+Outside \(D\), reduction into it costs \(O(r^{12})\) pairs
+\((B,p)\) by the geometric sieve \eqref{endpoints:sieve} with
+codimension at least five and cutoff \(T/2\), since each such
+\(B\) admits only \(O(1)\) primes. A rank-one flattening modulo \(p\)
+holds integrally since its minors are bounded by \(2r^2<p\).
+A pivot, its row and its column give \(O(r^7)\) possibilities.
+
+Count up to sixteen flags per pair first, then allow \(O(T)\)
+for reductions into \(D\) and \(O(T^2)\) for rank-one flattenings.
+Including zero gives the bound
+\[
+ O_\eps\big( T^5+r^{16}+Tr^{13+\eps}
+     +T(r^{12}+Tr^{10+\eps})+T^3r^7\big)=O_\eps(r^{16+\eps}),
+\]
+as required.
+\end{proof}
+
+\begin{remark}\label{dual:budget}
+With \(U=C H^{1/2+\rho}\), \(C\ge1,\rho\ge0\), the sum of
+\eqref{dual:eq1} over dyadic blocks starting at \(H^\beta\)
+through \(H^{1.47}\), divided by \(H^8\), is
+\[
+ \ll_\eps H^{16\rho}
+ \big(H^{-\beta}+H^{-1/100+\eps}\big).
+\]
+Here we have rescaled \(\eps\). The two geometric sums are controlled
+by opposite endpoints.
+For \(0<\rho\le\beta/10^5\), both exponents are negative for
+sufficiently small \(\eps\).
+\end{remark}

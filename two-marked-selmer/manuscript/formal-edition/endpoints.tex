@@ -1,0 +1,675 @@
+\section{Why a prime square gives two integral representatives}
+\label{sec:endpoints}
+
+The same rational orbit can contain several integral orbits. Here
+we exploit this multiplicity. At an ordinary node, divisibility by
+$p^2$ allows a rational change of basis that leaves the tensor
+integral. Its most visible effect on the coefficients is
+\[
+ (\text{constant},\ \text{singles},\ \text{pairs},\
+       \text{triples},\ \text{full})
+ \ \longmapsto\
+ (p^{-2}c_\varnothing,\ p^{-1}c_i,\ c_{ij},\ p c_{ijk},\
+       p^2c_{1234}).
+\]
+If both ends of this change have small representatives, the four
+lines of tangency modulo $p$ cannot have unusually short integral
+lifts. This observation supplies the geometric restriction needed
+in Sections~\ref{sec:dual} and~\ref{sec:bidegree}.
+
+We work in the regular locus with the real height and solubility
+conditions of Section~\ref{sec:local}. By an integral orbit we mean a
+$G(\Z)$-orbit in $V(\Z)$. It is irreducible if none of the four binary
+quartics has a rational root. The \emph{raw count} counts integral
+orbits before the finite-prime weights are applied. A normalized
+count is divided by $R^{16}=H^8$, comparable to the size of any
+fixed nonempty cylinder.
+
+\subsection{Counting representatives in boxes}
+
+A single orbit can meet a box many times. We use this fact in two
+ways. For upper bounds we produce many distinct points of each
+orbit by integral shears, then divide the lattice count by their
+number. For the exact constant we give each point a fraction of its
+orbit's weight. This second argument will let us impose the fixed
+local tests of Lemma~\ref{assembly:finite}.
+
+We first bound a change of variables between two bounded quartics.
+We use the maximum absolute coefficient or matrix entry as norm.
+
+\begin{lemma}\label{endpoints:quartic}
+Let $f,g$ be real binary quartics with norms at most $K$, and
+let $N$ be a real invertible two-by-two matrix of determinant $t$.
+If $f((X,Y)N)=t^2g(X,Y)$, then
+\[
+ |\Disc f|\,\|N\|^4\ll K^6 t^2 .
+\]
+\end{lemma}
+\begin{proof}
+After interchanging variables in either quartic as necessary,
+write $N=\left(\begin{smallmatrix}A&b\\ c&e\end{smallmatrix}\right)$
+with $|A|=\|N\|$. Put $F(X,Y)=f(X,Y+(b/A)X)$. Substituting
+$X-(c/A)Y$ for $X$ gives
+\[
+ F(AX,tY/A)=t^2g(X-(c/A)Y,Y).
+\]
+Both shears have parameter of size at most one, so $F$ and the
+sheared $g$ have norm $O(K)$. Comparing $X^4$ and $X^3Y$ shows
+that their coefficients in $F$ have sizes $O(Kt^2/A^4)$ and
+$O(K|t|/A^2)$ respectively. The discriminant is homogeneous of
+degree six and every monomial contains the first coefficient or
+the square of the second. Indeed setting the first equal to zero
+gives a factor $Y$ in $F$, so the remaining discriminant contains
+the squared resultant of $Y$ with the residual cubic.
+Since $\Disc F=\Disc f$, the claim follows.
+\end{proof}
+
+Write $\Gamma=G(\Z)$ and let $\Gamma'=G'(\Z)$ be its lift.
+The kernel of $\Gamma'\to\Gamma$ consists of the eight tuples of
+scalar signs of product one. Index $c_I$ by the slots in which
+the second basis vector is used. Choose a reduced representative
+of each integral orbit as below, with four dyadic scales $s_i\ge1$.
+The \emph{main body} consists of the chosen representatives with
+$c_\varnothing\ne0$, the \emph{cusp} of those with $c_\varnothing=0$.
+An orbit may meet the box of radius $LR$ in either case.
+
+\begin{lemma}\label{endpoints:body}
+With normalization by $R^{16}$, the following estimates hold.
+\begin{enumerate}
+\item The irreducible cusp contributes $O(R^{-1}\log^4(2R))$.
+\item The main body, including reducibles, contributes $O(1)$.
+The part with $\max_i s_i>S\ge1$ contributes $O(S^{-2})$.
+The part with no representative of norm at most $LR$ contributes
+$O(1/L)$ for $L\ge1$.
+\item For $1\le m\le R$ and a $\Gamma$-invariant set of $a$ residue
+classes modulo $m$, the main-body contribution is
+$O(a/m^{16}+m/R)$.
+\item Fix $m$ and a $\Gamma$-invariant real weight $u$ on
+$V(\Z/m\Z)$. Count every integral orbit meeting the box of radius
+$LR$, including reducibles, with weight
+$u(B\bmod m)/\#\operatorname{Stab}_\Gamma(B)$.
+For fixed $L\ge1$ the normalized count has a limit as $R\to\infty$.
+As $L\to\infty$ these limits tend to
+\[
+ \mathcal V_\infty\,m^{-16}\sum_{a\bmod m}u(a),
+ \qquad \mathcal V_\infty=12\cdot\frac{48M^8}{2}V_\infty .
+\]
+Here $\mathcal V_\infty$ is the real tensor mass before division by
+the label volume in Proposition~\ref{local:mass}. One can also take
+a single growing $L=L(R)$ for all fixed $m$ and $u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Reduction and integral shears.}
+By Lemma~\ref{local:lift} we may write a representative as
+$R g v$ with $v$ bounded, using matrices of determinant $\pm1$ in
+the four slots of $g$. Indeed scaling each matrix by the inverse
+square root of its absolute determinant does not change the tensor.
+In each row lattice take a shortest nonzero vector as the first row.
+It is primitive. Complete it to a basis of the original orientation and subtract an
+integer multiple of the first row to reduce the parallel component
+of the second to at most half the first length. If the first length
+is $l$, minimality and area one give $l^2\le l^2/4+l^{-2}$, so $l\ll1$.
+Thus the two lengths in slot $i$ are $O(1/s_i)$ and $O(s_i)$
+for some dyadic $s_i\asymp1/l$, $s_i\ge1$. These operations use
+only integral matrices of determinant one.
+
+Put
+\[
+ D_0=\prod_i s_i,\qquad
+ U_I=\frac{R}{D_0}\prod_{i\in I}s_i^2.
+\]
+The reduced tensor has $|c_I|\ll U_I$, and $\prod_I U_I=R^{16}$
+since each scale occurs with each sign eight times. In slot $i$
+add $n_i$ times the first row to the second, with
+$0\le n_i<s_i^2$ integral. The same bounds hold with an enlarged
+absolute constant. The $D_0^2$ resulting tensors are distinct.
+Otherwise a nonidentity tuple of shears, of infinite order in
+$\Gamma$, would lie in a finite stabilizer. Different orbits give
+disjoint sets. Thus in each block of scales we may divide every
+box count by $D_0^2$.
+
+\emph{The main body and residues.}
+The nonzero constant term forces even the shortest width $R/D_0$
+to be $\gg1$. Thus there are $O(R^{16}/D_0^2)$ orbits per block.
+Sum four geometric series to obtain the total and the tail for
+$\max s_i>S$. If the orbit misses the box of radius $LR$, then
+$D_0\gg L$ since the largest width is $RD_0$. Here use
+$\sum_{D_0\gg L}D_0^{-2}\ll L^{-1}\sum D_0^{-1}\ll L^{-1}$,
+both sums being over blocks. For $m\le R/D_0$ every width is at
+least $m$, so one residue class costs $O(R^{16}/m^{16})$ points
+before dividing by $D_0^2$. Invariance allows us to count every
+shear image in the allowed set. For $D_0>R/m$ drop the condition
+and apply the same tail sum. This proves parts two and three.
+
+\emph{The cusp.}
+For an irreducible tensor the quartic of slot $i$ at the first
+basis vector is a nonzero integer of size $O((R/s_i)^4)$ by
+covariance and the first row bound. Hence $s_i\ll R$.
+In the cusp, suppose also that $c_i=c_j=0$. For either remaining slot $k$,
+fix the unused slot at its first basis vector and use $k$ as the
+pencil direction in the resulting cube. The determinant of the pencil
+has the form
+\[
+ \det\left(X\begin{pmatrix}0&0\\0&c_{ij}\end{pmatrix}
+       +Y\begin{pmatrix}c_k&c_{jk}\\c_{ik}&c_{ijk}\end{pmatrix}\right)
+   = c_{ij}c_k XY + (c_kc_{ijk}-c_{ik}c_{jk})Y^2.
+\]
+Its discriminant $(c_{ij}c_k)^2$ is nonzero by irreducibility.
+Thus at most two singletons vanish and, when two do, the corresponding
+pair is nonzero. The shears preserve these zeros and the required
+nonzero entries.
+Every other index contains one of the required nonzero indices,
+so all remaining widths are $\gg1$. Delete the widths forced to
+zero and divide by $D_0^2$ to get the following bounds per block.
+\[
+\begin{array}{c|ccc}
+ \text{vanishing singletons}&\text{none}& i&i,j\\ \hline
+ \text{count, up to a constant}
+    & R^{15}/D_0 & R^{14}/s_i^2 & R^{13}D_0/(s_i^2s_j^2)
+\end{array}
+\]
+The last entry is $O(R^{14})$ since $U_{\{i,j\}}\gg1$.
+There are $O(\log^4(2R))$ blocks, proving part one.
+
+\emph{How to divide the weight of an orbit.}
+Let $\mathcal U$ consist of the regular real-soluble tensors $v$
+whose label $D_{1/M}\pi(v)$ lies in the unit height region.
+Since $\pi(B/R)=D_{1/H}\pi(B)$, these are precisely the normalized
+tensors for our real conditions. Set $A_L=\mathcal U\cap\{\|v\|\le L\}$
+and write
+\[
+ T_L(v)=\{\gamma\in\Gamma':\gamma v\in A_L\},\qquad
+ w_L(v)=
+ \begin{cases}8/\#T_L(v)&v\in A_L,\\0&v\notin A_L.\end{cases}
+\]
+Near any regular $v$ only finitely many $\gamma$ can occur.
+The four quartics have bounded coefficients and discriminants
+bounded away from zero in a sufficiently small neighbourhood, by
+the discriminant identities below. The target quartics have bounded
+coefficients on $A_L$. Lemma~\ref{endpoints:quartic} with $|t|=1$
+therefore bounds every entry of the four integral matrices.
+
+If an orbit meets $A_L$ in $d$ distinct points and its stabilizer
+in $\Gamma$ has order $e_{\Z}$, then $\#T_L(v)=8d e_{\Z}$ anywhere
+on that orbit. Each point in the box receives $1/(d e_{\Z})$,
+so their total weight is $1/e_{\Z}$. This is one on a good cylinder
+since the test $B_\ell$ rules out rational two-torsion. The normalized
+count in part four is therefore
+\begin{equation}\label{endpoints:packet}
+ R^{-16}\sum_{B\in V(\Z)} w_L(B/R)\,u(B\bmod m).
+\end{equation}
+
+\emph{Counting a fixed residue.}
+The function $w_L$ has bounded support, takes values in $[0,1]$
+and is continuous almost everywhere. Indeed solubility of the smooth
+real double cover is locally constant by continuation of a smooth
+point and compactness in projective coordinates. By local finiteness,
+the only other possible discontinuities are on the excluded algebraic
+loci, the height faces and the translates of the box faces. They lie
+in a countable union of zero sets of nonzero polynomials, hence are null.
+Including the equal-abscissa locus in this bounded count would give
+the same limit.
+For each fixed tensor residue $a$,
+\[
+ R^{-16}\sum_{z\in\Z^{16}} w_L((mz+a)/R)
+ \longrightarrow m^{-16}\int_{V(\R)} w_L(v)\,dv .
+\]
+Indeed the cubes of side $m/R$ tagged at $(mz+a)/R$ give Riemann
+sums. The step functions converge almost everywhere and are
+bounded by the indicator of a fixed larger box.
+
+\emph{Computing the integral.}
+Use the real group
+$\widetilde G=\{g\in G'(\R):|\det g_i|=1\ \text{for all }i\}$
+with Haar measure pulled back locally from $G(\R)$.
+As in the reduction above it maps onto $G(\R)$, again with the
+eight central signs as kernel. All eight lie in $\Gamma'$, so a
+left fundamental region $\mathcal F$ for $\Gamma'$ has volume
+$V_\infty$.
+
+Fix $v\in\mathcal U$ and now count group elements. For each
+$g\in\mathcal F$, every transformation in $T_L(gv)$ contributes
+$8/\#T_L(gv)$, so the sum is eight if this set is nonempty.
+Unfolding the integral gives
+\begin{align*}
+ \frac18\int_{\widetilde G}w_L(gv)\,dg
+ &=\frac18\int_{\mathcal F}\sum_{\gamma\in\Gamma'}
+        w_L(\gamma gv)\,dg\\
+ &=\int_{\mathcal F}{\bf1}_{T_L(gv)\ne\varnothing}\,dg
+ \ \longrightarrow\ V_\infty .
+\end{align*}
+It is the last indicator that increases to one. Individual point
+weights can decrease.
+
+For each regular unit label $A\in\Omega_\infty$ and class
+$c\in C_\infty(A)$ choose a representative $v_{A,c}$ over $D_M A$.
+We may do this smoothly near any such label. Use $B_0$ for zero.
+For the other class, when present, choose an abscissa between the
+two smaller real roots of $g(x)$, away from the marks, as in
+Lemma~\ref{local:lift}. Hold it fixed nearby, continuing the
+larger ordinate smoothly, and use the normalized $C_Q$.
+A countable cover followed by disjoint measurable refinement suffices.
+Each orbit map from $\widetilde G$ has fibres of size
+$8e_\infty(A)$. Lemma~\ref{local:jac} thus gives
+\[
+ \int w_L(v)\,dv =
+ 48M^8 \int_{\Omega_\infty}
+ \frac{1}{e_\infty(A)}
+ \sum_{c\in C_\infty(A)}
+ \left(\frac18\int_{\widetilde G} w_L(gv_{A,c})\,dg\right)dA .
+\]
+Since $\#C_\infty(A)/e_\infty(A)=1/2$ and
+$\vol\Omega_\infty=12$, monotone convergence gives the asserted
+real mass.
+
+\emph{One sequence of boxes.}
+For each integer $j\ge1$, choose $R_j\ge j$, strictly increasing,
+so that for $L=j$ every fixed-residue sum above with $m\le j$
+differs from its limit by less than $1/j$ whenever $R\ge R_j$.
+There are only finitely many such tests. Take $L(R)=1$ below $R_1$
+and $L(R)=j$ on $[R_j,R_{j+1})$. Thus
+\begin{equation}\label{endpoints:diagonal}
+ R^{-16}\sum_{B\in V(\Z)} w_{L(R)}(B/R)\,u(B\bmod m)
+ \ \longrightarrow\
+ \mathcal V_\infty\,m^{-16}\sum_{a\bmod m}u(a)
+\end{equation}
+for every fixed $m$ and every real function $u$ on its residue
+classes. Invariance is needed only to interpret
+\eqref{endpoints:packet} as an orbit count. This proves part four.
+\end{proof}
+
+\subsection{The geometry of an ordinary node}
+
+A \emph{singular flag} or \emph{tangency} is a point of $(\PP^1)^4$
+where the multilinear form and all four affine first derivatives
+vanish. Write $\Delta_V$ for the discriminant of the first covariant
+quartic. It has degree $24$ in $B$. The first quartic of $B_0$
+dehomogenizes to $4g(x)$ with a simple root at infinity, so
+$\Disc F_1=4^6\Disc g=256\Delta$. By covariance and dominance this
+identity in the polynomial label functions extends to all $B$.
+On our scaled labels $\Delta_V=256M^{12}\Delta$.
+
+\begin{lemma}\label{endpoints:open}
+Over an algebraic closure in characteristic zero the hypersurface
+$\Delta_V=0$ is irreducible and reduced. It consists of the tensors
+with a singular flag. The four quartics have the same discriminant.
+The invariant closed set
+\[
+ Z=\{B:\Delta_V(B)=0,\ d\Delta_V(B)=0\}
+\]
+has codimension at least two in $V$. Outside $Z$ the following
+properties hold on the hypersurface.
+\begin{enumerate}
+\item The singular flag is unique. In each slot its coordinate
+is the unique double root of the corresponding quartic, whose other
+two roots are simple.
+\item In bases centred at this flag all six pair coefficients are
+nonzero, the Hessian is invertible, and the derivative of $\Delta_V$
+in the constant direction is nonzero.
+\end{enumerate}
+These statements hold after reduction at all sufficiently large primes.
+\end{lemma}
+
+\begin{proof}
+\emph{Identifying the hypersurface.}
+The incidence of tensors with a specified singular flag is irreducible
+of dimension $4+11=15$. The flag varies in four dimensions and imposes
+five independent linear conditions. The image in $V$ is closed by
+properness of the flag space.
+
+To identify this image, take a trilinear slice by fixing one slot.
+The slice has zero Cayley discriminant exactly when it has a tangency.
+Indeed write its pencil of matrices as $Az_0+Cz_1$ and take a repeated
+root of its determinant, with any point allowed when the determinant
+vanishes identically. At rank one the adjugate formula says the left
+and right null vectors kill the transverse derivative. At rank zero
+choose nonzero vectors killing the transverse bilinear form. The same
+calculation gives the converse.
+
+Centre the slice at a tangency, so its constant and singletons vanish.
+In the Cayley discriminant all partial derivatives then vanish except
+possibly the constant derivative, which is four times the product of
+the three pair coefficients. Thus a tangency of $B$ gives a repeated
+root in every quartic. Conversely take a repeated root of the first
+quartic and a tangency of the resulting trilinear slice. If this
+product is nonzero, the repeated-root condition forces the transverse
+slice to vanish there. If one pair coefficient vanishes, say that of
+slots two and three, fixing slot four at its first vector makes the
+slice identically zero. Its derivative in slot four and the transverse
+slice are bilinear forms on slots two and three. They have a common
+projective zero, since the determinant of the two rows in slot three
+is a binary quadratic in slot two. In both cases we obtain a singular
+flag of $B$.
+
+\emph{Checking the open conditions.}
+Take $c_\varnothing=u$, all pairs and the full coefficient equal to
+one, and the odd coefficients zero. All four quartics in the chart
+$(1,x)$ are
+\[
+ 4x^4+(u^2-6u-3)x^2+4u,\qquad
+ \Disc=256u(u-9)^2(u-1)^6.
+\]
+At $u=0$ the unique double root is zero and both other roots are
+simple. The Hessian has off-diagonal entries one and determinant
+$-3$. The discriminant derivative in $u$ is nonzero. This proves
+reducedness. The four discriminants cut out the same irreducible
+divisor, and agree on the displayed family, so they are equal.
+
+In particular $Z$ has codimension at least two. At any point
+outside $Z$ on the hypersurface, the discriminant of each quartic
+has nonzero differential even after composition with the tensor
+map. Therefore each quartic has exactly one double root and two
+simple roots. Indeed, after moving a nonroot to infinity, two
+double roots or a root of order at least three make the greatest
+common divisor with the derivative have degree at least two.
+The Sylvester matrix then has corank at least two and all first
+derivatives of its determinant vanish. The zero quartic is likewise
+excluded by homogeneity.
+
+The double roots determine the singular flag, proving uniqueness.
+Centre the tensor at this flag. In slot $i$ the only first-order
+variation of the quartic that can change its discriminant is a
+change in its value at the double root. This follows directly from
+the discriminant formula with the constant and linear terms zero.
+By the trilinear slice computation that change is
+$4c_{jk}c_{jl}c_{kl}\,dc_\varnothing$ for the other three slots
+$j,k,l$. Hence the derivative in the constant direction and all six
+pair coefficients are nonzero. Finally put
+$A=c_{12}c_{34}$, $B_1=c_{13}c_{24}$ and $C=c_{14}c_{23}$.
+The coefficient of $x^2$ in the first quartic at $(1,x)$ is
+\[
+ A^2+B_1^2+C^2-2(AB_1+AC+B_1C)=\det(c_{ij})_{1\le i,j\le4},
+ \qquad c_{ii}=0,
+\]
+by expansion. It is nonzero since the root is exactly double.
+This is the required Hessian. All calculations and the dimension
+bound persist outside finitely many primes.
+\end{proof}
+
+\subsection{Counting local integral representatives}
+
+\begin{lemma}\label{endpoints:nodal}
+Let $p$ be sufficiently large. Suppose $B\in V(\Z_p)$,
+$\nu=v_p(\Delta_V(B))<\infty$ and $\bar B\notin Z(\F_p)$.
+The first quartic double cover is locally soluble and
+\[
+ m_p(B)=1+\lfloor\nu/2\rfloor .
+\]
+If $\nu>0$, one can choose bases over $\Z_p$ in which the four
+singleton coefficients are zero, the six pair coefficients are units
+and the constant has valuation $\nu$. For the scaled labels, $g$
+then has a double and a simple root modulo $p$.
+\end{lemma}
+
+\begin{proof}
+\emph{A smooth point on the reduced cover.}
+In both the good and nodal cases the reduced binary quartic has
+a simple geometric root, which we can take to be finite. Indeed
+at a node there are two simple roots by Lemma~\ref{endpoints:open}.
+The following elementary argument for $p\ge17$ avoids a point-counting
+theorem. Write $f$ for the dehomogenized polynomial and put
+\[
+ R_1=f',\qquad F=f^{(p-1)/2},\qquad H_1=X^p-X.
+\]
+If $y^2=f(x)$ has no smooth affine $\F_p$-point, then at each
+$x\in\F_p$ either $f(x)=R_1(x)=0$ or $F(x)=-1$. Hence
+$R_1(F+1)=H_1G$ with $\deg G\le p+1$. Differentiate using
+$H_1'=-1$ and $2fF'=-R_1F$. Multiplying by $2fR_1$ and eliminating
+$F$ gives
+\[
+ H_1 S=2fR_1G+R_1^3,\qquad
+ S=2fR_1G'-(2fR_1'-R_1^2)G .
+\]
+Thus $\deg S\le8$. Another differentiation yields
+\[
+ H_1S'=2S+(R_1^2+4fR_1')G+3R_1^2R_1'.
+\]
+Eliminating $G$ modulo $H_1$ shows that $H_1$ divides
+$R_1^5-2fR_1^3R_1'-4fR_1S$. This has degree at most fifteen,
+so it vanishes identically. That forces $f\mid R_1^5$, impossible
+at a simple geometric root. The resulting smooth point lifts over
+$\Z_p$ by Hensel's lemma.
+
+If $\nu=0$, we have $m_p=1$ by Lemma~\ref{local:distance}.
+Suppose $\nu>0$. The singular flag is rational over the
+residue field by uniqueness. The cubic $g$ cannot have a triple root. After
+translation a monic cubic is $x^3+u_1x+u_2$, with discriminant
+$-4u_1^3-27u_2^2$. A triple root makes both coefficients zero and
+kills the entire discriminant differential, even after composition
+with the label map. This contradicts Lemma~\ref{endpoints:open}.
+
+\emph{Constructing the cosets.}
+Lift the singular flag by solving the four derivative equations over
+$\Z_p$ using Hensel's lemma and the invertible Hessian. This kills
+the singletons exactly. On the subspace with singletons zero,
+$\Delta_V$ is divisible by the constant coefficient, since a zero
+constant gives a tangency. The quotient is a unit by the derivative
+test. Hence $v_p(c_\varnothing)=\nu$.
+
+For $0\le 2d\le\nu$ put $\operatorname{diag}(1,p^d)$ in each slot
+and absorb the scalar $p^{-2d}$ into one of the matrices. This gives
+determinant product one. The effect on the five types of coefficients
+is particularly simple.
+\[
+\begin{array}{c|ccccc}
+ |I|&0&1&2&3&4\\ \hline
+ c_I\ \text{before}&p^\nu\cdot\text{unit}&0&\text{unit}&c_I&c_I\\
+ \text{multiplier}&p^{-2d}&p^{-d}&1&p^d&p^{2d}
+\end{array}
+\]
+Thus the tensor stays integral. The four projective lattice distances
+all equal $d$, so different values of $d$ give distinct left cosets.
+
+\emph{Exhausting the cosets.}
+For any other integralizing transformation let $d_i$ denote those
+four distances. We know $2d_i\le\nu$ by Lemma~\ref{local:distance}.
+When $d_i>0$, Smith form specifies the row lattice up to homothety
+by a primitive line modulo $p^{d_i}$. If $r$ lifts this line in a
+local affine chart, quartic covariance requires
+\[
+ p^{2d_i}\mid F_i(r),\qquad p^{d_i}\mid F_i'(r).
+\]
+Thus the line reduces to the double root. Since $F_i''$ is a unit
+there, the second condition determines the line uniquely modulo
+$p^{d_i}$. At distance zero there is only the standard lattice
+up to homothety. The four homothety classes determine the left
+$G(\Z_p)$-coset as in Lemma~\ref{local:distance}.
+
+Choose input bases at these lines. Also align each distance-zero
+slot with the tangency, possible by an integral basis change on the
+left. Now all six pair coefficients are units. By Smith form and
+the determinant-product condition the valuation added to the pair
+$ij$ is
+\[
+ d_i+d_j-\tfrac12(d_1+d_2+d_3+d_4).
+\]
+It is nonnegative by integrality. Complementary pairs have opposite
+increments, so all increments vanish. This forces $d_1=d_2=d_3=d_4$,
+and we have already constructed every possibility.
+\end{proof}
+
+\subsection{Discarding the exceptional reductions}
+
+We record the version of the geometric sieve needed here and
+in Section~\ref{sec:dual}. Compare \cite[Thm.~3.3]{Bha}. A short
+proof will make clear why primes larger than the box cause no
+extra logarithm in our estimate.
+
+\begin{lemma}\label{endpoints:projection}
+Let $X\subset\mathbb A^{16}$ be a fixed closed locus over $\Q$
+of dimension at most $d=16-k$, where $k\ge2$. Ignore finitely
+many fixed primes in a model over $\Z$. The number of integral
+vectors of norm at most $U\ge1$ reducing into $X$ at some prime
+$p>Y\ge2$ is
+\begin{equation}\label{endpoints:sieve}
+ \ll_X U^{16}Y^{1-k}+U^{17-k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Choosing the projection.}
+After a fixed integral linear change of nonzero determinant, write
+the coordinates as $(y,z)$ with $d$ base variables $y$ and $k$
+remaining variables $z_i$. We may arrange that each $z_i$ satisfies
+on $X$ an equation $P_i(y,z_i)=0$ monic in $z_i$.
+
+Indeed, as long as more than $d$ variables remain, they satisfy a
+nonzero polynomial relation over $\Q$ by the dimension bound.
+Take its highest homogeneous part and choose a direction
+$(1,a_2,\ldots,a_m)$ where it is nonzero, with integral $a_j$.
+Such a choice exists since the integer grid is Zariski dense.
+Replace $x_j$ by $x_j-a_jx_1$ for $j>1$. The relation is now
+monic in $x_1$ after division by a nonzero constant. Set $x_1$
+aside and repeat on the remaining coordinates. By transitivity of
+integrality each variable set aside satisfies a monic equation
+over $\Q[y]$. Scale that variable by an integer $c$ clearing the
+denominators. For an equation of degree $m$ use $c^mP_i(y,Z/c)$.
+The resulting monic equations hold on reductions outside finitely
+many primes, since a power of each lies in the defining ideal over
+$\Q$ and the denominators in these identities are fixed.
+
+\emph{Counting the fibres.}
+The transformed integral vectors lie in a box with $W\asymp_X U$
+consecutive integers per side, $W\ge2$. Fix one of $O(W^d)$ choices
+of $y$. For $Y<p\le W$ each $z_i$ has boundedly many possible
+residues, hence $O(W/p)$ choices. Summing even over all integers
+greater than $Y$ costs $O(W^kY^{1-k})$ per fibre.
+
+For $p>W$ each allowed residue has at most one lift per coordinate.
+If all the monic equations hold over $\Z$, there are $O(1)$ tuples
+and they are counted just once. Otherwise choose a failing index
+$i$ and its coordinate $z_i$, in $O(W)$ ways. The nonzero value
+$P_i(y,z_i)$ has size at most $W^{O(1)}$. It has only $O(1)$ prime
+divisors greater than $W$, each allowing $O(1)$ choices of the
+remaining coordinates. Multiplying by the number of base points
+gives \eqref{endpoints:sieve}.
+\end{proof}
+
+\begin{lemma}\label{endpoints:finite}
+For fixed $\beta>0$, the normalized raw count of irreducible orbits
+with $\bar B\in Z(\F_p)$ at some $p>H^\beta$ is $O_\beta(H^{-c})$
+for some $c>0$. If $0<\beta<1/6$ and $P_0$ exceeds the fixed
+exceptional primes, the normalized raw count satisfying either
+\[
+ \bar B\in Z(\F_p)\ \text{for some }p>P_0,\qquad\text{or}\qquad
+ p^2\mid\Delta_V(B)\ \text{for some } P_0<p\le H^\beta
+\]
+is $O(P_0^{-1})+o(1)$ as $H\to\infty$.
+\end{lemma}
+
+\begin{proof}
+Keep the main body with all $s_i\le H^\tau$. The normalized loss is
+$O(H^{-2\tau}+R^{-1}(\log(2R))^4)$ by Lemma~\ref{endpoints:body}.
+The remaining tensors lie in a box of radius $U=C R H^{4\tau}$.
+Different orbits give different tensors there. Apply
+Lemma~\ref{endpoints:projection} with $X=Z$, $k=2$ and
+$Y=H^\beta$. After division by $R^{16}$ the bound becomes
+$O(H^{64\tau-\beta}+H^{60\tau-1/2})$, which saves a power for
+$64\tau<\min(\beta,1/2)$.
+
+For $P_0<p\le H^\beta$ work directly in the main body with the
+residue estimate in Lemma~\ref{endpoints:body}. The same projection
+gives $\# Z(\F_p)\ll p^{14}$ by counting the fourteen base coordinates
+and the boundedly many choices above each, away from primes dividing
+the determinant. Charge all $p^{16}$ lifts of each such residue.
+There are $O(p^{15})$ other zeros of $\Delta_V\bmod p$, by the
+polynomial zero bound. Each has a unit partial derivative, so the
+condition $\Delta_V=0\bmod p^2$ on its lifts is a single nontrivial
+affine linear equation in the sixteen new digits. Thus the two
+tests together admit $O(p^{30})$ of the $p^{32}$ residues. Summing
+the normalized bounds including the $m/R$ term at $m=p^2$ gives
+\[
+ \ll \sum_{P_0<p\le H^\beta}\left(\frac1{p^2}+\frac{p^2}{R}\right)
+ \ll P_0^{-1}+H^{3\beta-1/2}.
+\]
+The irreducible cusp contributes $o(1)$ once for the union of events.
+\end{proof}
+
+\subsection{Balance from the two representatives}
+
+\begin{proposition}\label{endpoints:pair}
+Fix $\beta>0$. For every sufficiently small fixed $\tau>0$,
+consider the irreducible rational classes admitting an integral
+representative. Discard a collection of these classes of normalized
+count $O_{\beta,\tau}(H^{-c})$, with $c=c(\beta,\tau)>0$.
+Each remaining class has an integral representative $B$ of size
+$O(RH^{4\tau})$ with the following property. For every $p>H^\beta$
+with $p^2\mid\Delta_V(B)$, there is a flag of four lines in
+$\F_p^2$ such that
+\begin{enumerate}
+\item the value of $B$ on lifts vanishes modulo $p^2$ and its
+four affine derivatives vanish modulo $p$,
+\item each nonzero integer vector reducing into any of these four
+lines has Euclidean length at least $p^{0.49}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Choosing one small representative.}
+Take $z>0$ small in terms of $\beta$, followed by $\tau>0$ small
+in terms of $z,\beta$. Call a representative good if it occurs in
+the truncated main body of the preceding proof, avoids $Z$ for all
+$p>H^\beta$, and satisfies $|\Delta_V|\ge H^{12-z}$.
+In the box of radius $U=C R H^{4\tau}$ the additional number lost to
+small discriminants is
+\[
+ \ll U^{15}(1+H^{1/2-z/24}).
+\]
+Indeed, take a fixed primitive integer direction on which $\Delta_V$
+is nonzero. The box meets $O(U^{15})$ lattice lines of that direction
+by completing it to an integral basis. Along each line the polynomial
+has degree $24$ with constant nonzero leading coefficient. Every
+point counted lies within $O(H^{(12-z)/24})$ of one of its complex
+roots. The normalized loss thus saves a power if $60\tau<z/24$.
+
+Call an integral orbit bad if its chosen reduced representative
+fails any of these three tests. Discard a rational class as soon as
+\emph{one} of its integral orbits is bad. We lose at most as many
+rational classes as bad integral orbits, so the preceding bounds
+give the required saving. Now choose any one integral orbit per
+remaining class and take its good representative $B$. Every
+integral orbit in the same rational class also has a good
+representative. This is why we counted bad integral orbits before
+choosing representatives of rational classes.
+
+\emph{Changing the representative at one prime.}
+For each prime in the statement lift the four adapted critical
+bases of Lemma~\ref{endpoints:nodal} modulo $p^2$ to integral
+determinant-one matrices. One may rescale the complementary
+vectors by units and then lift elementary row operations over
+$\Z/p^2\Z$. Apply the transformation of that lemma with $d=1$.
+The result is integral since $p^2$ divides the constant and $p$
+divides the singletons. The transformation is rational and has
+determinant product one. Hence its new integral orbit in the
+same rational class has a good representative $B'$.
+
+\emph{The flag and its size.}
+Composing the change at $p$ with integral basis changes gives
+\[
+ B'=p^{-2}(M_1\otimes M_2\otimes M_3\otimes M_4)B,\qquad
+ M_i\in\operatorname{Mat}_2(\Z),\qquad |\det M_i|=p .
+\]
+Here we used the integral lifts through the split scalar quotient.
+The rows of each $M_i$ span the index-$p$ lattice of vectors
+reducing into its row line modulo $p$. These four lines give the
+flag. In Smith bases all four diagonal forms are
+$\operatorname{diag}(1,p)$, so integrality of $B'$ gives exactly
+the stated congruences. Multilinearity and the derivative congruences
+show that the value condition is independent of the lifts.
+
+It remains to bound the distortion of these four matrices. Divide
+both tensors by $R$. Each resulting quartic has coefficient norm
+$O(H^{16\tau})$ and discriminant of absolute value $\gg H^{-z}$.
+By quartic covariance the two quartics in slot $i$ satisfy the
+hypothesis of Lemma~\ref{endpoints:quartic} with $N=M_i$ and
+$|t|=p$. Hence
+\[
+ \|M_i\|\ll\sqrt p\, H^{z/4+24\tau}.
+\]
+Any nonzero integral combination $v$ of the rows has
+$\|v\|_2\gg p/\|M_i\|$, since $v M_i^{-1}$ is a nonzero integral
+vector. Thus $\|v\|_2\ge p^{0.49}$ for large $H$ provided
+$z/4+24\tau<\beta/100$. This is compatible with all the preceding
+choices by taking $z$ small, then $\tau$ smaller.
+\end{proof}

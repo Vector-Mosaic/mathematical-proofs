@@ -1,0 +1,80 @@
+\clearpage
+\section[Putting the counts together]{Putting the four counts together}\label{sec:sum}
+
+\begin{proof}[Geometric proof of Theorem~\paperref{assembly:weighted}]
+Recall \(S=4+4n\) and \(0<\beta\le1/7\).
+For the constant term the argument after Lemma~\paperref{grid} handles
+\(H^\beta<p\le H^{2.16}\), as well as triple roots of \(g\bmod p\)
+at all \(p>H^\beta\), at cost \(O_\beta(H^{8-\beta})\).
+
+For \(n\), choose one integral orbit for each nonzero strict class
+by Propositions~\paperref{orbits:strict}, \paperref{orbits:weights} and
+Lemma~\paperref{local:lift}. These orbits are irreducible. Distinct
+label--class pairs give distinct orbits since the invariant recovers
+the label. Apply Proposition~\ref{endpoints:pair} once, taking
+\(\rho=\beta/10^5\). We lose \(O(H^{8-\rho})\) classes.
+All remaining classes under consideration have a representative
+of norm \(O(H^{1/2+\rho})\) and balanced lines for each offending
+prime. The cubic is nodal at these primes by
+Lemma~\ref{endpoints:nodal}. Thus beyond \(H^{2.16}\) we may count
+the entire Selmer weight on labels with a nodal prime.
+
+We now divide all costs by \(H^8\), comparable to \(\nf\).
+Use dyadic blocks \(T\le p<2T\), starting afresh at each lower
+endpoint and shortening the last block as necessary.
+Each displayed exponent has room for a sufficiently small
+\(\eps>0\) and the \(O(\log H)\) blocks.
+
+\paragraph{From \(H^\beta\) to \(H^{1.47}\).}
+Counting each representative together with a flag can only increase
+the answer. Remark~\ref{dual:budget} bounds the cost by
+\[
+ \ll_\eps H^{16\rho}
+   (H^{-\beta}+H^{-1/100+\eps}).
+\]
+
+\paragraph{From \(H^{1.47}\) to \(H^{2.16}\).}
+Choose an eligible prime, representative and flag per pair.
+Keep slots \(1,i\) for the greatest-height mark. Count \(p\),
+the two retained lines, the projected determinant and the mark
+indices. By Lemma~\paperref{fields:index},
+\(D\ll H^{12}/T^2\le H^{9.06}\) up to a fixed constant.
+Lemmas~\ref{packing:pencils} and~\ref{packing:repulsion} bound each
+fibre by \(O(H^{0.43})\). Putting \(U\ll H^{1+2\rho}\) in
+\eqref{bidegree:bound} and allowing \(O(T)\) primes gives
+\[
+ \ll H^{0.43-8}T\big(H^{9+18\rho}/T^2+T^{5/2}\big)
+ \ll H^{-0.04+18\rho}+H^{-0.01}.
+\]
+The first term is largest at the left endpoint, the second at the right.
+
+\paragraph{From \(H^{2.16}\) to \(H^{3.5}\).}
+By Lemmas~\paperref{fields:index} and~\paperref{fields:bound} the weight per
+label is \(O_\eps(H^\eps (H^{12}/T^2)^{0.28})\). Multiply
+\eqref{distinguished:eq1} by this weight. For \(T=H^t\) the
+normalized exponent before \(\eps\) is
+\[
+ -t+(2t-5)_++0.28(12-2t).
+\]
+It is convex, with endpoint values \(-0.0096\) and \(-0.10\).
+
+\paragraph{Above \(H^{3.5}\).}
+Now \(D\ll H^5\) by Lemma~\paperref{fields:index}.
+Sum over cubic fields of both signatures. Bhargava--Varma
+\cite[Theorem~1(a),(b)]{BV} and Davenport--Heilbronn
+\cite[Theorem~1]{DHS} give \(\sum_{D\le Y} h_2\ll Y\).
+On \(Y/2<D\le Y\), Lemma~\paperref{fields:trace} counts the equations
+per field, Lemma~\ref{packing:repulsion} restores the labels at
+cost \(O(H^{1.4})\), and Lemma~\paperref{fields:bound} restores the
+weight at cost \(O_\eps(H^\eps h_2)\). Thus the total normalized
+contribution is at most
+\[
+ \ll_\eps H^{1.4+\eps-8}
+ \sum_{\substack{Y\ll H^5\\Y\ {\rm dyadic}}}
+       (Y+H^2Y^{5/6}+H^4Y^{1/2})
+ \ll_\eps H^{-0.1+\eps}.
+\]
+We count each relevant field here regardless of how many primes
+occur. All four ranges save a power. This proves the weighted
+estimate, completing the geometric route to Theorem~\paperref{main}.
+\end{proof}

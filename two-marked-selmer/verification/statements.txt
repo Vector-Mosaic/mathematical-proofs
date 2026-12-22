@@ -1,0 +1,187 @@
+info: CheckMain.lean:8:0: Audit target for TwoMarked.exact_average
+(∀ (x : TwoMarked.Label), (TwoMarked.model x).Δ ≠ 0 → Finite (TwoMarked.Selmer.Sel₂ x)) ∧
+  Filter.Tendsto
+      (fun N =>
+        (∑ x ∈ TwoMarked.below Set.univ N, ↑(Nat.card (TwoMarked.Selmer.Sel₂ x))) / ↑(#(TwoMarked.below Set.univ N)))
+      Filter.atTop (𝓝 12) ∧
+    ∀ (m : ℕ) [NeZero m] (U : Finset (TwoMarked.Coverage.Quad m)),
+      U.Nonempty →
+        Filter.Tendsto
+          (fun N =>
+            (∑ x ∈ TwoMarked.below (TwoMarked.Exhaust.cut U) N, ↑(Nat.card (TwoMarked.Selmer.Sel₂ x))) /
+              ↑(#(TwoMarked.below (TwoMarked.Exhaust.cut U) N)))
+          Filter.atTop (𝓝 12)
+info: CheckMain.lean:8:0: #audit_theorem passed for TwoMarked.exact_average
+Declared  TwoMarked.ExactAverage
+Transitive axioms  [propext, Classical.choice, Quot.sound]
+
+Audit target for TwoMarked.article_results
+TwoMarked.ExactAverage ∧
+  (∀ (m : ℕ) [NeZero m] (U : Finset (TwoMarked.Coverage.Quad m)),
+      U.Nonempty →
+        (∀ u ∈ U, TwoMarked.Exhaust.Witnessed u) →
+          ∀ (β : ℝ),
+            0 < β →
+              ∃ c C,
+                0 < c ∧
+                  0 < C ∧
+                    ∀ᶠ (H : ℝ) in Filter.atTop,
+                      (∑ x ∈ TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H,
+                            if ∃ p, Nat.Prime p ∧ H ^ β < ↑p ∧ p ^ 2 ∣ (TwoMarked.model x).Δ.natAbs then
+                              16 + ↑(Nat.card (TwoMarked.Selmer.Sel₂ x))
+                            else 0) /
+                          ↑(#(TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H)) ≤
+                        C * H ^ (-c)) ∧
+    Filter.Tendsto
+        (fun H =>
+          (∑ x ∈ TwoMarked.Corollary.labels Set.univ H, ↑(Nat.card (TwoMarked.Selmer.Sel₂ x))) /
+            ↑(#(TwoMarked.Corollary.labels Set.univ H)))
+        Filter.atTop (𝓝 12) ∧
+      (∀ (m : ℕ) [NeZero m] (U : Finset (TwoMarked.Coverage.Quad m)),
+          U.Nonempty →
+            Filter.Tendsto
+              (fun H =>
+                (∑ x ∈ TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H, ↑(Nat.card (TwoMarked.Selmer.Sel₂ x))) /
+                  ↑(#(TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H)))
+              Filter.atTop (𝓝 12)) ∧
+        (∀ (Y : ℝ),
+            0 ≤ Y →
+              Filter.Tendsto (TwoMarked.Corollary.realTail Y) Filter.atTop
+                (𝓝 (28 * (1 - TwoMarked.Corollary.realProduct Y)))) ∧
+          ((fun Y => 28 * (1 - TwoMarked.Corollary.realProduct Y)) =O[Filter.atTop] fun Y => 1 / (Y * Real.log Y)) ∧
+            (∀ (T : TwoMarked.Corollary.Tests),
+                T.Large →
+                  0 < T.rate ∧
+                    Filter.Tendsto
+                        (fun H =>
+                          ↑(#(TwoMarked.Corollary.labels T.family H)) / ↑(#(TwoMarked.Corollary.labels Set.univ H)))
+                        Filter.atTop (𝓝 T.rate) ∧
+                      Filter.Tendsto (TwoMarked.meanOn T.family) Filter.atTop (𝓝 12)) ∧
+              Filter.Tendsto (TwoMarked.meanOn TwoMarked.Corollary.primitive) Filter.atTop (𝓝 12)
+#audit_theorem passed for TwoMarked.article_results
+Declared  TwoMarked.ExactAverage ∧
+  TwoMarked.Power.WeightedTail ∧
+    Filter.Tendsto (TwoMarked.meanOn Set.univ) Filter.atTop (𝓝 12) ∧
+      (∀ (m : ℕ) [NeZero m] (U : Finset (TwoMarked.Coverage.Quad m)),
+          U.Nonempty → Filter.Tendsto (TwoMarked.meanOn (TwoMarked.Exhaust.cut U)) Filter.atTop (𝓝 12)) ∧
+        (∀ (Y : ℝ),
+            0 ≤ Y →
+              Filter.Tendsto (TwoMarked.Corollary.realTail Y) Filter.atTop
+                (𝓝 (28 * (1 - TwoMarked.Corollary.realProduct Y)))) ∧
+          ((fun Y => 28 * (1 - TwoMarked.Corollary.realProduct Y)) =O[Filter.atTop] fun Y => 1 / (Y * Real.log Y)) ∧
+            (∀ (T : TwoMarked.Corollary.Tests),
+                T.Large →
+                  0 < T.rate ∧
+                    Filter.Tendsto
+                        (fun H =>
+                          ↑(#(TwoMarked.Corollary.labels T.family H)) / ↑(#(TwoMarked.Corollary.labels Set.univ H)))
+                        Filter.atTop (𝓝 T.rate) ∧
+                      Filter.Tendsto (TwoMarked.meanOn T.family) Filter.atTop (𝓝 12)) ∧
+              Filter.Tendsto (TwoMarked.meanOn TwoMarked.Corollary.primitive) Filter.atTop (𝓝 12)
+Transitive axioms  [propext, Classical.choice, Quot.sound]
+'TwoMarked.article_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoMarked.exact_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoMarked.weighted_prime_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoMarked.manuscript_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoMarked.Selmer.everywhere_iff_kummer_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoMarked.Selmer.everywhere_iff_all_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit target for TwoMarked.kummer_average
+(∀ (x : TwoMarked.Label) (h : (TwoMarked.model x).Δ ≠ 0), Finite ↥(TwoMarked.Selmer.canonicalSelmer h)) ∧
+  Filter.Tendsto
+      (fun H =>
+        (∑ x ∈ (TwoMarked.Corollary.labels Set.univ H).attach, ↑(Nat.card ↥(TwoMarked.Selmer.canonicalSelmer ⋯))) /
+          ↑(#(TwoMarked.Corollary.labels Set.univ H)))
+      Filter.atTop (𝓝 12) ∧
+    ∀ (m : ℕ) [NeZero m] (U : Finset (TwoMarked.Coverage.Quad m)),
+      U.Nonempty →
+        Filter.Tendsto
+          (fun H =>
+            (∑ x ∈ (TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H).attach,
+                ↑(Nat.card ↥(TwoMarked.Selmer.canonicalSelmer ⋯))) /
+              ↑(#(TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H)))
+          Filter.atTop (𝓝 12)
+#audit_theorem passed for TwoMarked.kummer_average
+Declared  (∀ (x : TwoMarked.Label) (h : (TwoMarked.model x).Δ ≠ 0), Finite ↥(TwoMarked.Selmer.canonicalSelmer h)) ∧
+  Filter.Tendsto (TwoMarked.kummerMean Set.univ) Filter.atTop (𝓝 12) ∧
+    ∀ (m : ℕ) [NeZero m] (U : Finset (TwoMarked.Coverage.Quad m)),
+      U.Nonempty → Filter.Tendsto (TwoMarked.kummerMean (TwoMarked.Exhaust.cut U)) Filter.atTop (𝓝 12)
+Transitive axioms  [propext, Classical.choice, Quot.sound]
+'TwoMarked.kummer_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoMarked.Selmer.canonicalEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoMarked.Selmer.mem_canonicalSelmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit target for TwoMarked.selmer_results
+(∀ (m : ℕ) [NeZero m] (U : Finset (TwoMarked.Coverage.Quad m)),
+    U.Nonempty →
+      (∀ u ∈ U, TwoMarked.Exhaust.Witnessed u) →
+        ∀ (β : ℝ),
+          0 < β →
+            ∃ c C,
+              0 < c ∧
+                0 < C ∧
+                  ∀ᶠ (H : ℝ) in Filter.atTop,
+                    (∑ x ∈ TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H,
+                          if ∃ p, Nat.Prime p ∧ H ^ β < ↑p ∧ p ^ 2 ∣ (TwoMarked.model x).Δ.natAbs then
+                            ↑(Nat.card (TwoMarked.Selmer.Sel₂ x))
+                          else 0) /
+                        ↑(#(TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H)) ≤
+                      C * H ^ (-c)) ∧
+  (∀ (Y : ℝ),
+      0 ≤ Y →
+        Filter.Tendsto
+          (fun H =>
+            (∑ A ∈ TwoMarked.Corollary.labels Set.univ H,
+                if ∃ p, Nat.Prime p ∧ Y < ↑p ∧ p ^ 2 ∣ (TwoMarked.model A).Δ.natAbs then
+                  ↑(Nat.card (TwoMarked.Selmer.Sel₂ A))
+                else 0) /
+              ↑(#(TwoMarked.Corollary.labels Set.univ H)))
+          Filter.atTop (𝓝 (12 * (1 - TwoMarked.Corollary.realProduct Y)))) ∧
+    ((fun Y => 12 * (1 - TwoMarked.Corollary.realProduct Y)) =O[Filter.atTop] fun Y => 1 / (Y * Real.log Y)) ∧
+      0 < TwoMarked.Corollary.realProduct 0 ∧
+        Filter.Tendsto
+            (fun H =>
+              ↑(#(TwoMarked.Corollary.labels {x | ∀ (p : ℕ), Nat.Prime p → ¬p ^ 2 ∣ (TwoMarked.model x).Δ.natAbs} H)) /
+                ↑(#(TwoMarked.Corollary.labels Set.univ H)))
+            Filter.atTop (𝓝 (TwoMarked.Corollary.realProduct 0)) ∧
+          Filter.Tendsto (TwoMarked.meanOn {x | ∀ (p : ℕ), Nat.Prime p → ¬p ^ 2 ∣ (TwoMarked.model x).Δ.natAbs})
+            Filter.atTop (𝓝 12)
+#audit_theorem passed for TwoMarked.selmer_results
+Declared  (∀ (m : ℕ) [NeZero m] (U : Finset (TwoMarked.Coverage.Quad m)),
+    U.Nonempty →
+      (∀ u ∈ U, TwoMarked.Exhaust.Witnessed u) →
+        ∀ (β : ℝ),
+          0 < β →
+            ∃ c C,
+              0 < c ∧
+                0 < C ∧
+                  ∀ᶠ (H : ℝ) in Filter.atTop,
+                    (∑ x ∈ TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H,
+                          if ∃ p, Nat.Prime p ∧ H ^ β < ↑p ∧ p ^ 2 ∣ (TwoMarked.model x).Δ.natAbs then
+                            ↑(Nat.card (TwoMarked.Selmer.Sel₂ x))
+                          else 0) /
+                        ↑(#(TwoMarked.Corollary.labels (TwoMarked.Exhaust.cut U) H)) ≤
+                      C * H ^ (-c)) ∧
+  (∀ (Y : ℝ),
+      0 ≤ Y → Filter.Tendsto (TwoMarked.selmerTail Y) Filter.atTop (𝓝 (12 * (1 - TwoMarked.Corollary.realProduct Y)))) ∧
+    ((fun Y => 12 * (1 - TwoMarked.Corollary.realProduct Y)) =O[Filter.atTop] fun Y => 1 / (Y * Real.log Y)) ∧
+      0 < TwoMarked.Corollary.realProduct 0 ∧
+        Filter.Tendsto
+            (fun H =>
+              ↑(#(TwoMarked.Corollary.labels TwoMarked.squarefreeLabels H)) /
+                ↑(#(TwoMarked.Corollary.labels Set.univ H)))
+            Filter.atTop (𝓝 (TwoMarked.Corollary.realProduct 0)) ∧
+          Filter.Tendsto (TwoMarked.meanOn TwoMarked.squarefreeLabels) Filter.atTop (𝓝 12)
+Transitive axioms  [propext, Classical.choice, Quot.sound]
+Audit target for MarkedMean.solution
+MarkedMean.Conclusion
+Target in weak head normal form
+(∀ (A : MarkedMean.Label), (MarkedMean.curve A).Δ ≠ 0 → Finite (MarkedMean.Sel₂ A)) ∧
+  Filter.Tendsto (fun H => MarkedMean.mean (MarkedMean.box H)) Filter.atTop (𝓝 12) ∧
+    ∀ (m : ℕ) [NeZero m] (U : Finset (ZMod m × ZMod m × ZMod m × ZMod m)),
+      U.Nonempty →
+        Filter.Tendsto (fun H => MarkedMean.mean ({A ∈ MarkedMean.box H | MarkedMean.residue m A ∈ U})) Filter.atTop
+          (𝓝 12)
+#audit_theorem passed for MarkedMean.solution
+Declared  MarkedMean.Conclusion
+Transitive axioms  [propext, Classical.choice, Quot.sound]
+'TwoMarked.selmer_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkedMean.solution' depends on axioms: [propext, Classical.choice, Quot.sound]

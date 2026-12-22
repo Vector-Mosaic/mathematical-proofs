@@ -1,0 +1,115 @@
+\section{An algebraic proof of the spherical estimate}\label{sec:spherical}
+
+We give a proof of the code bound used in Lemma~\ref{packing:repulsion}.
+It obtains the classical Kabatiansky--Levenshtein exponent
+\cite[Proposition 3.7]{HV} using polynomial differentiation and
+two positive semidefinite matrices. In the application the cap lift
+changes the relevant cosine from \(1/2\) to \(1/3\). Keeping the
+exponent sharp at the latter value matters for the first endpoint
+in Proposition~\ref{packing:count}.
+
+\begin{proposition}\label{spherical:rate}
+For \(0<c<1\) and \(R>\mathcal B(c)\), any \(M\) unit vectors in
+\(\R^n\) with pairwise inner products at most \(c\) satisfy
+\(M\ll_{c,R}\exp(Rn)\).
+\end{proposition}
+
+\begin{proof}
+We may assume \(M>0\) and \(n\ge3\). Any fixed number of small
+dimensions may be handled by padding the vectors with zeros.
+We first construct polynomials \(P_j\) of degree \(j\) with
+\(P_j(1)=1\), positive semidefinite matrices
+\(\big(P_j(\av{x_i,x_\ell})\big)_{i,\ell}\) on every list of unit
+vectors, and recurrence
+\begin{equation}\label{spherical:recurrence}
+ tP_j(t)=a_jP_{j+1}(t)+b_jP_{j-1}(t),\qquad
+ a_j=\frac{n-2+j}{n-2+2j},\quad b_j=\frac{j}{n-2+2j}.
+\end{equation}
+The term with \(b_0\) is omitted.
+
+\paragraph{Positivity by differentiation.}
+Write \(L=\av{x,Y}\), \(Q=\av{Y,Y}\) for unit \(x\) and
+variable \(Y\). Set \(Z_0=1,\ Z_1=L\) and
+\[
+ Z_{j+2}=LZ_{j+1}-q_j QZ_j,\qquad
+ q_j=b_{j+1}a_j,\qquad m_j=(j+1)a_j .
+\]
+These polynomials are homogeneous in \(Y\). Writing
+\(D_x=\sum x_i\partial_i\), one has
+\(D_x Z_{j+1}=m_j Z_j\). Indeed \(D_xL=1,\ D_xQ=2L\), so
+differentiating the recurrence proves this by induction using
+\[
+ m_j-2q_j=m_{j+1}-1,\qquad
+ q_{j+1}m_j=(m_{j+2}-1)q_j .
+\]
+The initial cases follow from \(m_0=1\) and \(m_1=2-2q_0\).
+All \(Z_j\) are harmonic. Assuming this through degree \(j+1\),
+the Laplacian of \(Z_{j+2}\) is
+\(
+ 2D_x Z_{j+1}-(2n+4j)q_j Z_j=0
+\)
+by Euler's identity and \((2n+4j)q_j=2m_j\).
+
+Pair degree-\(j\) homogeneous polynomials by
+\([f,g]=f(\partial)g\), a constant. Monomials are orthogonal with
+positive squared norms \(\alpha!\), and multiplication by \(Q\) is
+adjoint to the Laplacian. Thus for any unit \(x,y\),
+\[
+ [Z_j(x,\cdot),Z_j(y,\cdot)]
+   =[Z_j(x,\cdot),\av{y,Y}^j]=j!\, Z_j(x,y),
+\]
+since the discarded terms are multiples of \(Q\).
+This proves positivity. On \(Q=1\), the polynomial
+\(Z_j/\prod_{i<j}a_i\) depends only on \(t=L\) and satisfies
+\eqref{spherical:recurrence}. Take it for \(P_j\). Its value at one
+follows inductively from \(a_j+b_j=1\).
+
+\paragraph{A finite bound.}
+Suppose nonnegative weights \(w_j\), supported on \(1\le j\le k\)
+and of sum \(S>0\), satisfy for some \(\gamma>0\)
+\begin{equation}\label{spherical:weights}
+ a_{j-1}w_{j-1}+b_{j+1}w_{j+1}\ge(c+\gamma)w_j
+ \qquad (j\ge1).
+\end{equation}
+For \(t_{i\ell}=\av{x_i,x_\ell}\) let
+\(F_{i\ell}=\sum_j w_jP_j(t_{i\ell})\) and
+\(G_{i\ell}=(t_{i\ell}-c-\gamma)F_{i\ell}\).
+Both matrices are positive semidefinite, the second by
+\eqref{spherical:recurrence} and \eqref{spherical:weights}, with
+constant coefficient \(b_1 w_1\ge0\).
+Consequently
+\[
+ \gamma\tr(F^2)\le\gamma\tr(F^2)+\tr(GF)
+   =\sum_{i,\ell}(t_{i\ell}-c)F_{i\ell}^2\le MS^2 .
+\]
+Also \((MS)^2=(\tr F)^2\le\rank(F)\tr(F^2)\) by Cauchy--Schwarz.
+Each row is the evaluation of a polynomial of degree at most \(k\)
+in \(n\) variables. Counting monomials gives
+\(\gamma M\le\rank(F)\le\binom{n+k}{k}\).
+
+\paragraph{Choice of weights.}
+Put \(h(v)=(1+v)\log(1+v)-v\log v\).
+Choose \(v>\tfrac12((1-c^2)^{-1/2}-1)\) close enough to that
+endpoint that \(h(v)<R\). Set
+\[
+ k=\lfloor vn\rfloor,\qquad
+ A=\frac{1+v}{1+2v},\quad B=\frac{v}{1+2v},\quad r=\sqrt{A/B}.
+\]
+Then \(2\sqrt{AB}>c\). Fix \(c/2<u<\sqrt{AB}\) and choose an
+integer \(m\ge3\) and \(\gamma>0\) with
+\(2u(1-1/(m-1))\ge c+\gamma\). Take
+\[
+ W_j=\max\{0,(j-k+m)(k-j)\},\qquad w_j=r^jW_j .
+\]
+For large \(n\), \(k\ge m\), and on the fixed-width block
+\(k-m<j<k\) we have \(a_{j-1}/r\ge u\) and \(rb_{j+1}\ge u\)
+by convergence to \(\sqrt{AB}\). There \(W_j\ge m-1\) and
+\(W_{j-1}+W_{j+1}=2W_j-2\), proving \eqref{spherical:weights}
+after division by \(r^j\). Outside the block the inequality is
+automatic. Finally,
+\[
+ \gamma M\le\binom{n+k}{k}\le(1+v)^{n+k}v^{-k}\le e^{nh(v)}
+\]
+by a single term of the binomial theorem and \(k\le vn\).
+This proves the proposition.
+\end{proof}

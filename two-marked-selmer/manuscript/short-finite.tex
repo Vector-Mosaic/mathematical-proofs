@@ -1,0 +1,137 @@
+\section[A finite count]{Recovering eight by a finite count}\label{s:finite-section}
+
+Keep \(M\) fixed as \(X\) grows.
+For a prime cutoff \(P\) beyond all fixed exceptions, put
+\[
+ W_p(v)=
+ \frac{\ind_{\pi(v)\in U_p}\ind_{v\ \mathrm{soluble\ over}\ \Q_p}}{m_p(v)}
+ \quad(v\in\lat_p\cap\vvr(\Q_p)),\qquad W_P^*(v)=\prod_{p\le P}W_p(v).
+\]
+Use zero elsewhere. For a nonnegative continuous real weight \(w\)
+of compact support on real-soluble vectors over the interior of \(\OO\)
+off \(D\), consider
+\begin{equation}\label{s:count}
+ R_P(X)=\frac1{N_X}\sum_{v\in\lat}w(v/X)W_P^*(v).
+\end{equation}
+The conditions put every contributing label in the specified set.
+Indeed \(\pi\) is integral away from fixed primes, which we include,
+and all nontrivial \(U_p\) are tested. Positive real dilation preserves
+solubility since the soluble locus is open and closed in
+\(\vvr(\R)\) \cite[\S8.5]{Laga}.
+
+\begin{proposition}\label{s:finite}
+For any \(\epsilon>0\) we can fix \(M,w\) with
+\[
+ \sum_{\gamma\in\Gamma} w(\gamma v)\le1,\qquad
+ \lim_{P\to\infty}\lim_{X\to\infty} R_P(X)\ge8-\epsilon .
+\]
+The same lower bound holds with the sum confined to irreducible
+rational orbits.
+\end{proposition}
+
+\begin{proof}
+Write \(V_p=\vol K_p\), \(V_\infty=\vol(\Gamma\backslash G(\R))\)
+and \(W_0\in\Q^\times\) for the Jacobian constant of
+\cite[Lemma~8.4]{Laga}. Three factors account for the answer.
+
+\paragraph{One prime.}
+For \(c\in U_p\) off \(D\) let \(r_p(c,M)\) be the fraction of
+the soluble local orbits meeting \(\lat_p\), and let \(\bar r_p(M)\)
+be its average on \(U_p\). The local change of variables gives
+\begin{equation}\label{s:localint}
+ \int_{\lat_p}W_p(v)\,dv=
+ |W_0|_p V_p\,|2|_p^{-1}\vol(U_p)\,\bar r_p(M).
+\end{equation}
+Indeed in \cite[Lemma~8.5, (8.3.2)]{Laga} the factor \(m_p\)
+cancels. Apply the formula to \(Mv\), changing back by
+\(c\mapsto M\cdot c\). Both Jacobians are \(|M|_p^{16}\).
+Each represented class contributes \(1/\#J_c[2](\Q_p)\), and
+\[
+ \frac{\#(J_c(K)/2J_c(K))}{\#J_c[2](K)}=|2|_K^{-1}
+ \qquad(K=\Q_p,\R)
+\]
+by the Jacobian of doubling on the compact local group.
+
+The weights here are bounded and locally constant off \(D\).
+For multiplicity this is \cite[Lemma~8.5]{Laga}. For solubility,
+the finite étale scheme of transporters from \(\kappa\) and the
+two-torsion can be followed locally with their Galois actions by
+the implicit function theorem over a finite splitting field.
+Continue one point in each local doubling class by smoothness
+and follow its halves in the same way. Their Kummer classes stay
+distinct and exhaustive by the displayed ratio. This proves the
+local assertion, including at the fixed exceptional primes.
+
+For \(p\nmid N\) we have \(r_p=1\) by \cite[Theorem~7.6]{Laga}.
+At each \(p\mid N\), as \(M=N^j\) grows, \(\lat_p\) exhausts
+\(V(\Q_p)\). Every fixed finite set of orbit representatives
+eventually lies in it. Thus \(\bar r_p(M)\to1\) by bounded
+convergence.
+
+\paragraph{The real region.}
+Let \(f_i\) be continuous, nonnegative and compactly supported
+on the real open set used above, increasing to one there.
+For \(\mathcal P f(v)=\sum_{\gamma\in\Gamma} f(\gamma v)\) set
+\[
+ w_i=\frac{f_i}{\max(1,\mathcal P f_i)} .
+\]
+These sums are locally finite. Indeed, over \(\brs\) the map
+\((g,c)\mapsto g\kappa(c)\) is a torsor under \(J[2]\), hence
+finite. A compact set in \(\vvr(\R)\) lifts to a compact set of
+complex points. Every \(\gamma\) moving one of its points back
+into the set is a quotient of two group coordinates of lifts.
+Discreteness of \(\Gamma\) gives finiteness. Thus the \(w_i\)
+extend continuously by zero and \(\mathcal P w_i\uparrow1\)
+on the open set.
+
+On every such orbit,
+\[
+ \int_{G(\R)} w_i(gv)\,dg
+ =\int_{\Gamma\backslash G(\R)}\mathcal P w_i(gv)\,dg
+ \uparrow V_\infty .
+\]
+Using \cite[Lemma~8.7]{Laga} on real orbit sections, the sum over
+soluble orbits divided by the stabilizer has the real ratio \(1/2\)
+above. Monotone convergence of the inner integrals gives
+\begin{equation}\label{s:realint}
+ \int w_i\longrightarrow |W_0|_\infty V_\infty\vol(\OO)/2.
+\end{equation}
+
+\paragraph{Putting the factors together.}
+Fix \(M,w=w_i,P\). Approximate the local weights from above and
+below by constants on successively finer residue classes.
+The integrals agree in the limit since the discontinuity set is null.
+The Chinese remainder theorem and real Riemann sums give
+\[
+ \lim_{X\to\infty} R_P(X)=
+ \frac{\int w}{\vol(\OO)}
+ \prod_{p\le P}\frac{\int_{\lat_p}W_p}{\vol(U_p)} .
+\]
+Indeed \(\lat\) has density \(M^{16}\), cancelled by dividing
+the local integrals by \(\prod_{p\le P}\vol(\lat_p)=M^{16}\).
+Insert \eqref{s:localint} and \eqref{s:realint}. The absolute
+values of \(W_0/2\) cancel by the product formula. The remaining
+group volume is
+\[
+ V_\infty\prod_p V_p=2^3=8
+\]
+by \cite[Proposition~8.2]{Laga}, since there are three points
+at infinity. Thus fixing \(M,i\) large enough proves the first claim.
+
+\paragraph{The second use of the test.}
+Reducible vectors lie in the rational orbits of finitely many
+sections \(\kappa'\) by \cite[Corollaries~3.9--3.10,
+Definition~3.12]{Laga}. Fix one section.
+At good reduction, a rational conjugate integral at \(p\) reduces to
+its \(G(\F_p)\)-orbit since the transporter is finite étale.
+
+For each of the \(\gg p^3\) invariants from \eqref{s:tangent},
+the formulas of Section~\ref{s:weights} identify \(J_c\) with \(E_A\)
+also over \(\F_p\). By \cite[Proposition~7.5]{Laga},
+the origin and \((r,0)\) give distinct \(G(\F_p)\)-orbits.
+At least one misses the section. It has at least
+\(\#G(\F_p)/4\gg p^{12}\) vectors by the stabilizer bound and
+the open Bruhat cell. Thus a proportion \(\gg1/p\) of vectors
+excludes this section. Applying the same product argument to \(Mv\)
+in its box gives \(o_{M,w}(X^{16})\) reducibles, as required.
+\end{proof}

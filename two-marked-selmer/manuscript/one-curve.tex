@@ -1,0 +1,139 @@
+\clearpage
+\def\headtitle{One curve, four Selmer classes}
+\thispagestyle{opening}
+\mast{Worked example \quad / \quad Version 1 \quad / \quad December 2026}
+{\noindent\LARGE\bfseries\color{ink} One curve, four Selmer classes\par}
+\medskip
+\noindent Take the label \((1,4,-1,0)\) from the short proof.
+We will find \emph{every} \(2\)-Selmer class on
+\[
+ E:\quad y^2+(x+4)y=x^3-x,\qquad \Delta=-6691.
+\]
+Here the marks give every class. The extra eight in the mean come from other labels.
+
+\section{Four classes we can see}
+The line \(y=0\) cuts the curve at \(P=(-1,0)\), \(Q=(0,0)\) and
+\(R=(1,0)\). Their sum is the origin \(O\), so modulo doubling
+\(R=P+Q\). Could one of them be a double?
+
+Complete the square with \(Y=y+(x+4)/2\). Then \(Y^2=g(x)\), where
+\[
+ g(x)=x^3+x^2/4+x+4
+      \equiv (x-1)(x-2)(x-3)\pmod 5.
+\]
+If an affine point of abscissa \(x\) is twice \(U\) modulo \(5\),
+the tangent \(Y=L(X)\) at \(U\) gives
+\(g(X)-L(X)^2=(X-x_U)^2(X-x)\).
+For every root \(e\) of \(g\), this forces \(x-e\) to be a square.
+Indeed \(L(e)^2=(e-x_U)^2(x-e)\), and \(x_U=e\) would make
+\(U\) a point of order two. Use one root for each point.
+\[
+ \underbrace{(-1,\ 0,\ 1)}_{\text{abscissas of }P,Q,R}
+  -\underbrace{(1,\ 2,\ 3)}_{\text{chosen roots}}
+  \equiv(3,\ 3,\ 3)\pmod5.
+\]
+The first comparison is test (3.2) of the short proof with
+the roles of \(s,h\) exchanged. The squares modulo \(5\) are \(0,1,4\).
+None of the three points is
+a double, even after reduction. Their classes are distinct since
+the sum of any two is the negative of the third.
+With the origin this gives four. The next page rules out a fifth.
+
+\section{Why use embeddings?}
+The lines \(y=-t(x+1)\) through \(P\) meet \(E\) in two more points
+with abscissas satisfying a quadratic. Its discriminant is
+\[
+ Q_*(t)=t^4-2t^3+7t^2-18t+1 .
+\]
+At each root the two points coincide at \(T\), so \(2T=-P\).
+The double root has abscissa \((1+t^2-t)/2\), and conversely
+the tangent recovers \(t\). Thus one root generates the field
+of one half of \(-P\).
+
+This field has degree four. Modulo \(3\), \(Q_*\) has no root.
+In a product of two monic quadratics the constants would both be
+\(1\) or both \(-1\), so the nonzero cubic coefficient would
+force a nonzero linear coefficient. Yet modulo \(7\) we have
+\((t-2)(t^3-4)\), with distinct factors of degrees one and three
+since \(4\) is not a cube. In a normal field the residue degrees
+over \(7\) would agree.
+
+\key{The four embeddings}
+Each sends \(T\) to a half of \(-P\). Subtract \(T\) to get the
+four elements of \(E[2]\). With the inclusion first, zero is forced.
+The other three elements can occur in at most six orders.
+This is the list in Lemma~3.1 of the short proof.
+
+\clearpage
+\section{Why there is no fifth class}
+Let \(\theta\) be a root of \(g\) over \(\Q\).
+Write \(K=\Q(\theta)\), \(B=\mathcal O_K[1/2]\).
+We first show that \(B\) is a principal ideal domain. This will reduce
+the upper bound to counting units modulo squares.
+
+\subsection{The cubic field}
+Set \(w=-1-4/\theta\). Substitution gives
+\[
+ F(w)=w^3+2w^2+2w-15=0,\qquad 4\theta=-w^2-w-1.
+\]
+There is no root modulo \(7\), so \(F\) and \(g\) are irreducible.
+The discriminant of \(F\) is \(-6691\), the negative of a prime.
+Hence \(\mathcal O_K=\Z[w]\). Also \(B=\Z[1/2,\theta]\) since
+\(N_{K/\Q}(\theta)=-4\), a unit after inverting \(2\).
+
+By Minkowski's bound every ideal class has an integral representative
+of norm at most \(8\sqrt{6691}/(9\pi)<24\). After inverting \(2\)
+we need only prime ideals of odd norm at most \(23\).
+A root \(u\) of \(F\bmod p\) represents the ideal \((p,w-u)\).
+The table lists every such root.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+Prime & Roots & How to remove the ideal classes in \(B\)\\
+\midrule
+\(5\) & \(0,1,2\) & \(|N(w-1)|=10,\ |N(w-2)|=5\). Use \((5)\) for the third.\\
+\(3\) & \(0\) & \(|N(w)|=15\). The norm-nine ideal then follows from \((3)\).\\
+\(11\) & \(7\) & \(|N(w+4)|=55\).\\
+\(17\) & \(5\) & \(|N(w-5)|=170\).\\
+\(19\) & \(6,13,17\) & \(|N(w+2)|=19,\ |N(w+6)|=171\). Use \((19)\) for the third.\\
+\(7,13,23\) & none & No prime ideals of norm at most \(23\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Read from the top. At \(5\) the first two norms make the primes
+at \(1,2\) principal in \(B\). Their product with the prime at \(0\)
+is \((5)\). Now the norm \(15\) takes care of the prime of norm
+\(3\), since its factor over \(5\) is principal. Each later row uses
+only primes already covered. Thus every ideal class becomes trivial.
+
+\subsection{The unit count}
+By \(2\)-descent a Selmer class is a square class in
+\(K^\times\) of square norm. At any odd \(p\) it is locally
+represented by \(x-\theta\) from a point of \(E(\Q_p)\).
+One may avoid the origin and the finitely many points with \(Y=0\)
+by adding doubles in the open subgroup near the origin.
+
+If \(v_p(x)<0\), the equation forces \(v_p(x)\) even since
+\(v_p(g(x))=3v_p(x)\). If \(x\in\Z_p\), at most one prime above
+\(p\) can divide \(x-\theta\), and it has residue degree one.
+Indeed \(\theta\) generates the order locally, so setting
+\(\theta=\bar x\) leaves the residue field \(\F_p\).
+The norm is a square, forcing the remaining valuation even.
+This also works at the ramified prime.
+
+Thus the principal ideal of the class in \(B\) is a square. It
+has a principal square root, so a unit represents the class.
+Modulo \(2\), \(F=(w+1)(w^2+w+1)\). With one real place, one
+complex pair and two primes above \(2\), the unit rank of \(B\) is
+\(1+1-1+2=3\). Including the sign gives \(16\) unit square classes.
+Their norms include the four classes generated by \(-1\) and \(2\)
+since the degree is odd. At most \(16/4=4\) remain. Hence
+\(\#\Sel_2(E)=4\).
+
+\thinbar
+\noindent\small The descent map is recalled by
+D.~Barrera Salazar, A.~Pacetti and G.~Tornaría,
+\href{https://arxiv.org/pdf/2001.02263\#page=3}{\emph{On 2-Selmer groups and quadratic twists of elliptic curves}, \S1}.
+The companion script checks the finite arithmetic. These examples
+are written proofs, independent of the formal proof of the mean.\normalsize

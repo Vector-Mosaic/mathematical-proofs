@@ -1,0 +1,31 @@
+Section invariants, scale -y, characteristic polynomial, Jacobian 48
+Four branch quartics, halving quartic, residual line and cyclic projected pencils
+Translated cubic discriminant and denominator-cleared shears
+Node model and discriminant factorization
+0.27823866 < B(1/2) < 0.27823868
+0.13680776 < B(1/3) < 0.13680778
+0.2784337 < cubic exponent < 0.2784338
+0.05496807 < partner exponent < 0.05496808
+0.05500 < partner exponent with slack < 0.0551
+0.802 < two-mark exponent < 0.803
+0.27843373 < class exponent < 0.27843376
+Bidegree maxima -0.0029898 and -0.016832
+Distinguished vertices pass, endpoint exponents -0.02112 and -0.1075
+Cubic fields, largest unnormalized exponent 7.627925 < 8
+Seed discriminant -6691, spanning marks modulo 5, irreducible cubic modulo 7
+Valuation witness at 7 passes through modulus 7^5
+p= 5  smooth labels    496  spanning    30  nodal labels    24  lifts    48
+p= 7  smooth labels   2052  spanning   132  nodal labels   108  lifts   216
+p=11  smooth labels  13300  spanning   870  nodal labels   660  lifts  1320
+p=13  smooth labels  26352  spanning  1722  nodal labels  1224  lifts  2448
+p=17  smooth labels  78592  spanning  5112  nodal labels  3168  lifts  6336
+Ranks, complementary Hessian, shear determinant and exponents verified.
+Border determinant monomials: 28 eta: 1/17988
+nu tested admitted
+0 1 1
+1 1 1
+2 1513 2
+3 1513 2
+4 1132393 3
+5 1132393 3
+All algebraic identities, exponent comparisons and finite examples passed.

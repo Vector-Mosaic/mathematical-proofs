@@ -1,0 +1,97 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.02in,bottom=1.04in,left=1.01in,right=1.01in,headheight=15pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{173954}
+\definecolor{teal}{HTML}{026666}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\def\pdftitletext{The average size of the 2-Selmer group with two marked points}
+\ifdefined\shortarticle\else\def\pdftitletext{The two-marked Selmer mean | Detailed proof}\fi
+\ifdefined\referee\def\pdftitletext{The two-marked Selmer mean | Detailed proof and supplement}\fi
+\ifdefined\companion\def\pdftitletext{A geometric proof of the weighted square-divisor estimate}\fi
+\hypersetup{pdftitle={\pdftitletext},
+pdfauthor={Justin Sublette with ChatGPT Astra 6.3 (Apeiros framework)},
+pdfsubject={Proposed mathematical proof, Version 1}}
+\urlstyle{same}
+\linespread{1.035}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\def\headtitle{The two-marked Selmer mean}
+\fancyhead[L]{\small\color{ink}\textsc{\headtitle}}
+\fancyhead[R]{\small\color{teal}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Disc}{disc}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setcounter{tocdepth}{1}
+\fancypagestyle{opening}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.2ex \@plus -1ex \@minus -.2ex}{1.65ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.8ex \@plus -.8ex \@minus -.2ex}{1.15ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\newcommand{\key}[1]{\par\medskip\noindent{\color{teal}\sffamily\bfseries #1}\quad}
+\newcommand{\mast}[1]{\noindent{\small\color{teal}\sffamily\bfseries VECTOR MOSAIC}%
+  \hfill{\small\color{ink}\sffamily #1}\par\vskip4pt{\color{teal}\hrule height .85pt}\vskip15pt}
+\newcommand{\authors}{\par\medskip\noindent\textbf{Justin Sublette}
+ \quad{\small with ChatGPT Astra 6.3 (Apeiros framework)}\par}
+\newcommand{\georef}[2]{\ifdefined\referee\hyperref[#1]{#2}\else #2\fi}
+\newcommand{\badt}{\mathcal B}
+\newcommand{\nf}{N_{\mathcal D}}
+\newcommand{\strict}{C_{\mathcal D}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\HH}{\mathcal F(H)}
+\newcommand{\SH}{\mathcal F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sep}{\par\medskip\noindent}
+\newcommand{\cost}[1]{\ll_{\!#1}}
+\newcommand{\adt}[1]{\par\medskip\noindent{\color{ink}\textbf{#1}}\quad}
+\newcommand{\thinbar}{\vspace{.7em}\par\noindent{\color{teal}\rule{2.4em}{1pt}}\par\smallskip}
+\newcommand{\routetag}[1]{{\sffamily\bfseries\color{teal}#1}}
+\ifdefined\companion
+\newcommand{\paperref}[1]{\csname paper@#1\endcsname}
+\newcommand{\papereqref}[1]{\textup{(\paperref{#1})}}
+\else
+\newcommand{\paperref}[1]{\ref{#1}}
+\newcommand{\papereqref}[1]{\eqref{#1}}
+\fi

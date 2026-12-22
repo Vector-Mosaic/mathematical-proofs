@@ -1,0 +1,168 @@
+\thispagestyle{opening}
+\begin{center}
+{\small\sffamily\color{teal} Vector Mosaic \quad\textperiodcentered\quad Arithmetic statistics}\\[14pt]
+{\LARGE\bfseries\color{ink} The 2-Selmer mean for elliptic curves\\[5pt]with two marked points}\\[14pt]
+{\large Justin Sublette}\\[4pt]
+{\small with ChatGPT Astra 6.3 (Apeiros framework)}\\[6pt]
+{\small \color{teal}Proposed proof \quad\textperiodcentered\quad Version 1 \quad\textperiodcentered\quad December 2026}
+\end{center}
+\begin{abstract}
+The 2-Selmer group of an elliptic curve in the two-marked family
+of Bhargava and Ho has average size twelve. This attains their upper
+bound. The same mean holds in every fixed residue class and among
+equations of squarefree discriminant. The difficulty is that a sparse
+set of equations might carry a positive fraction of the Selmer
+elements. We bound this contribution when a large prime square
+divides the discriminant. As the prime grows, we pass from counting
+integral tensors to counting rational classes and finally to counting
+equations. In the middle range we forget one marked point and bound
+the number of ways to recover it. A formal proof of the mean in
+Lean accompanies the paper.
+\end{abstract}
+
+\section{The mean and the large-prime problem}
+For an ordered quadruple \(A=(a,b,r,s)\in\Z^4\), put \(h=-r-s\).
+Consider the equation
+\[
+ E_A:\qquad y^2+(ax+b)y=(x-r)(x-s)(x-h).
+\]
+The origin is the point at infinity. The line \(y=0\) marks the points
+\((r,0)\) and \((s,0)\), and its third intersection is determined by
+the first two. Let \(\mathcal F(H)\) consist of the labels \(A\) with
+nonzero discriminant \(\Delta(A)\) and
+\[
+ |a|\le H,\qquad |b|\le H^3,\qquad
+ \max\{|r|,|s|,|h|\}\le H^2.
+\]
+Count each label once, including nonminimal equations. Write
+\(S(A)=\#\Sel_2(E_A/\Q)\), where the Selmer group is the subgroup of
+\(H^1(\Q,E_A[2])\) cut out at every place by the local Kummer image.
+It contains \(E_A(\Q)/2E_A(\Q)\), so \(2^{\rank E_A(\Q)}\le S(A)\).
+
+\begin{theorem}[Exact mean]\label{main}
+For the ordered family above,
+\[
+ \lim_{H\to\infty}\frac{\displaystyle\sum_{A\in\mathcal F(H)} S(A)}
+                           {\#\mathcal F(H)}=12.
+\]
+The same limit holds on any nonempty union of residue classes modulo
+a fixed positive integer, with the denominator restricted accordingly.
+\end{theorem}
+
+Bhargava and Ho proved that the upper limit is at most twelve
+\cite[Theorem~1.1(g)]{BH}. We allow infinitely many local tests as
+well, including weighted primitivity (Corollary~\ref{assembly:large}).
+\clearpage
+\subsection*{Why twelve?}
+For almost every label there is a prime \(q\) detecting both marks
+(Section~\ref{sec:family}). This means that the four
+sums \(O,P_2,P_3,P_2+P_3\), with \(P_2=(r,0)\) and \(P_3=(s,0)\),
+give the four distinct classes in \(E_A(\Q_q)/2E_A(\Q_q)\).
+Every Selmer class therefore has a unique translate by the marks
+that vanishes at \(q\). If the kernel of localization has size \(k\), then
+\[
+ S=4k=\underbrace{\quad 4\quad}_{\text{marks}}+
+          \underbrace{4(k-1)}_{\text{other elements}} .
+\]
+For instance, a Selmer group of order eight contributes one nonzero
+kernel class. We will show that the mean number of such classes is two.
+
+Here is where two comes from. Each nonzero kernel class can be
+represented by a rational orbit of \(2\times2\times2\times2\) arrays.
+By Proposition~\ref{local:mass} the local volumes for soluble orbits give
+\[
+ \zeta(2)^4\cdot8\prod_p(1-p^{-2})^4=8.
+\]
+The condition at \(q\) keeps one of four equal shares, giving two.
+The challenge is to prove that this volume really counts the classes.
+
+\subsection*{What a finite sieve misses}
+A rational orbit can split into several integral orbits. We weight
+them so that together they count once. If we test solubility and
+correct multiplicities only at primes up to \(P\), we can compute
+the limiting count. But an orbit may fail a later test, and even a
+soluble orbit may still have too much weight.
+
+The main estimate bounds the contribution of all Selmer elements
+on the exceptional labels. Work on a fixed set of residue classes
+\(\mathcal D\) where \(q\) detects the marks and a second prime
+rules out rational two-torsion, as in Section~\ref{sec:family}.
+For every \(\beta>0\) there is a \(c>0\) such that
+\begin{equation}\label{main:tail}
+ \av{S\,{\bf1}_{\{\exists p>H^\beta:\ p^2\mid\Delta\}}}_{\mathcal D}
+       \ll_{\beta,\mathcal D} H^{-c}.
+\end{equation}
+Brackets divide by the number of \emph{all} labels of \(\mathcal D\)
+in the height range. For the mean, convergence to zero at \(\beta=1/7\)
+suffices.
+
+\subsection*{Why the count changes with the prime}
+Write \(p=H^t\), decreasing \(\beta\) below \(1/6\) if necessary.
+For small \(t\) we can afford to count several representatives of
+one class. For large \(t\) we can charge a whole Selmer group to
+one label. In between, both overcounts are too costly.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Range of \(t\) & Objects counted & Source of the saving & Sections\\
+\midrule
+\(\beta\) to \(1.499\) & Integral tensors & Lattices and singular flags & \ref{sec:endpoints}--\ref{sec:dual}\\
+\(1.499\) to \(2.16\) & Rational classes & Projections and integral points & \ref{sec:bidegree}--\ref{sec:packing}\\
+\(2.16\) to \(3.5\) & Ordered labels & A distinguished tensor slice & \ref{sec:distinguished}--\ref{sec:fields}\\
+Above \(3.5\) & Cubic fields & Index and first moment & \ref{sec:fields}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The cutoffs are chosen where successive estimates overlap.
+
+\clearpage
+\begingroup
+\makeatletter
+\renewcommand*{\l@section}[2]{\addvspace{.32em}\@dottedtocline{1}{0em}{2em}{#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\medskip
+\noindent\textbf{Reading guide.}
+For the deduction of the mean, read Sections~\ref{sec:family}
+and~\ref{sec:deduction} first. For the weighted estimate, start with the
+proof of Proposition~\ref{assembly:weighted}, which identifies where
+each prime range enters. The formal statements are described in
+Appendix~\ref{sec:lean}.
+
+\paragraph{Relation to earlier work.}
+Bhargava and Ho prove the upper bound also for large subfamilies
+\cite[Theorem~1.2]{BH}. After Proposition~8.5 they describe an
+estimate that would give equality. It concerns \emph{all} irreducible
+integral orbits with a large prime square in the discriminant.
+We need only the contribution of genuine Selmer classes in
+\eqref{main:tail}, together with the comparison in
+Proposition~\ref{assembly:limit}. This lets us choose a convenient
+representative of each class.
+
+For the related \(D_4\) representation Laga counts three marked
+points, including the origin. His equality depends on a uniform
+orbit estimate \cite[Conjecture~8.19 and Theorem~9.5]{Laga}.
+Thorne treats the function field case \cite{Thorne}.
+Squarefree-value estimates for parameters, such as \cite{Oller},
+count a different quantity. A vanishing fraction of labels could
+still carry a positive share of all Selmer elements.
+
+Each \(S(A)\) is a power of two, so no individual group has order
+twelve. Equal frequencies of \(8\) and \(16\), for example, would
+give this mean. The mean alone does not determine the distribution
+of ranks. We use no conjecture about elliptic \(L\)-functions.
+
+\paragraph{Notation.}
+We write $r_2=r,r_3=s,r_4=h$, $P_i=(r_i,0)$, and $O$ for the origin.
+The letters $q,\ell$ designate fixed witnessing primes and $p$ usually
+a varying prime. We use $T\le p<2T$, $T=H^t$, and $R=H^{1/2}$.
+All fractional decimal exponents denote the exact terminating rationals.
+The notation $O_\eps(H^\eps)$ allows any fixed $\eps>0$.
+We use $D$ for an absolute cubic field discriminant where a field is
+under discussion. The real height parameter $H$ may tend to infinity
+through positive reals. All references to rational classes use the full
+group of Section~\ref{sec:orbits}.
+
+\clearpage

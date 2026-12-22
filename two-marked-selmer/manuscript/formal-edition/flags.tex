@@ -1,0 +1,751 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1in,bottom=1in,left=1.04in,right=1.04in,headheight=15pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173954}
+\definecolor{teal}{HTML}{026666}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered=true,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Counting balanced singular flags in a short box},
+  pdfauthor={Justin Sublette with ChatGPT Astra 6.3 (Apeiros framework)},
+  pdfsubject={Technical companion to The 2-Selmer mean for elliptic curves with two marked points, Version 1}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[2]
+\widowpenalty=10000
+\clubpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The two-marked Selmer mean}}
+\fancyhead[R]{\small\color{teal}Balanced singular flags}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\rank}{rank}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.2ex \@plus -1ex \@minus -.2ex}{1.65ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.8ex \@plus -.8ex \@minus -.2ex}{1.15ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{ink}}}
+\makeatother
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\small\sffamily\color{teal} Vector Mosaic \quad\textperiodcentered\quad Companion proof \quad\textperiodcentered\quad Version 1}\\[10pt]
+  {\LARGE\bfseries\color{ink} Counting balanced singular flags in a short box}\\[10pt]
+  {\small Justin Sublette \quad with ChatGPT Astra 6.3 (Apeiros framework)}
+\end{center}
+
+\begin{abstract}
+A singular flag imposes five congruences modulo a prime \(p\).
+We bound the sum over flags when the sixteen integer coefficients
+range in a box only slightly larger than \(p^{1/3}\).
+The key point is that two singular flags give either a decomposable
+kernel vector or a repeated eigenvalue with two independent eigenvectors.
+Both conditions admit direct integer counts. The argument gives
+an elementary proof of the saving in the section
+\emph{Counting singular flags by lattice packing} of the accompanying article.
+\end{abstract}
+
+\section{The estimate and the counting problem}
+
+Regard \(B\in\Z^{16}\) as a multilinear form in four binary variables.
+Over a field \(k\), a \emph{flag} \(x=(x_1,x_2,x_3,x_4)\) consists of four
+lines in \(k^2\). Use the same symbols for nonzero representatives.
+A flag is \emph{singular} if replacing any one representative by an
+arbitrary vector always gives value zero. Equivalently, in bases
+whose first vectors represent the lines, the constant coefficient
+and the four singleton coefficients vanish. For an integral tensor
+a \emph{geometric} flag will mean a flag over \(\overline{\Q}\).
+
+Over \(\F_p\) call \(x\) \emph{balanced} if every nonzero integral vector
+reducing into any of its lines has Euclidean length at least \(p^{0.49}\).
+Let \(A_x\) be the lattice of tensors for which \(x\) is singular modulo
+\(p\). Write \(N(L,u)=\#(L\cap[-u,u]^{16})\).
+
+\begin{theorem}\label{flags:main}
+Let \(0<\sigma\le 1/80\), \(T\ge 1\) and \(r=T^{1/3+\sigma}\).
+Let \(P\) be any set of primes in \([T,2T)\), and for \(p\in P\)
+let \(X_p\) be any set of balanced flags. Then
+\[
+  \sum_{p\in P}\sum_{x\in X_p} N(A_x,r) \ll_\sigma r^{16}.
+\]
+\end{theorem}
+
+This is the smaller of the two boxes in the article's packing argument.
+Section~\ref{flags:finish} recovers the saving for the extra congruence
+modulo \(p^2\).
+Throughout we may take \(T\) sufficiently large. Bounded \(T\) follows
+by counting the whole box.
+
+Reverse the two counts. For every integral \(B\) with
+\(\|B\|_\infty\le r\) put
+\[
+  m_p(B)=\#\{x\in X_p:B\in A_x\}.
+\]
+The zero tensor costs \(O(T^5)\), since there are \((p+1)^4\)
+flags at each prime. For nonzero \(B\) we shall prove the
+following bounds. Each row covers the indicated pairs \((B,p)\) by a
+set of tensors, for which we allow every prime, and a set of additional
+pairs.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Condition & Tensors & Additional pairs\\
+\midrule
+\(m_p(B)>0\)         & \(O_\sigma(r^{13+\sigma})\) & \(O(r^{16})\)\\
+\(m_p(B)>16\)        & \(O_\sigma(r^{10+\sigma})\) & \(O(r^{13})\)\\
+\(m_p(B)>16(p+1)\)   & \(O(r^7)\)              & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+The local bound \(m_p(B)\ll p^2\) will suffice for the last row.
+Since \(p\ll r^3\), an extra factor of \(p\) in the number of flags
+costs three powers of \(r\). This explains the progression \(13,10,7\).
+
+For the first row we ask why a tensor could have a singular flag
+at many primes. Section~\ref{flags:tools} lets us ask the question
+over \(\overline{\Q}\). Two different flags force constraints on a
+matrix, counted in Sections~\ref{flags:multiple} and~\ref{flags:gram}.
+A single flag usually has a short lift, which rules out balance
+(Section~\ref{flags:unique}). For the other two rows we need many
+flags at the \emph{same} prime. Section~\ref{curve:section} counts
+these configurations directly over \(\F_p\).
+
+\section{Three ways to use the size of the box}\label{flags:tools}
+
+In intermediate estimates \(\eps\) denotes any positive real number.
+A nonzero polynomial of bounded degree in \(m\) variables has
+\(O(R^{m-1})\) zeros on a product of integer intervals of length
+\(O(R)\) in characteristic zero. Indeed count roots in the last
+variable, applying induction to a nonzero coefficient where the whole
+polynomial in that variable vanishes. We shall also use that a nonzero
+integer of size \(T^{O(1)}\) has only \(O(1)\) distinct prime divisors
+at least \(T\).
+
+\begin{lemma}[Projection]\label{flags:projection}
+Fix finitely many rational maps over \(\Q\) into affine \(m\)-space,
+each using at most \(d<m\) scalar parameters. Use each map only where
+its denominators are nonzero.
+\begin{enumerate}
+\item Their images over \(\overline{\Q}\) contain \(O(R^d)\) integral
+points of sup norm at most \(R\), for \(R\ge 1\).
+\item Consider pairs \((B,p)\) with \(\|B\|_\infty\le r\), \(p\in P\),
+and \(B\bmod p\) in one of the images over \(\overline{\F}_p\).
+Any collection of such pairs with \(O(1)\) primes per \(B\) has size
+\(O(r^{d+1})\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For each map the monomials of degree at most \(n\) in the \(m\) outputs
+number \(\gg n^m\). After clearing the \(n\)-th power of a common
+denominator they span a space of dimension \(O(n^d)\) in the parameters.
+Multiply one nonzero polynomial relation for each map to get a common
+one. Take its leading homogeneous part and choose a primitive integral
+vector where this part is nonzero. Make this the last vector of a
+unimodular basis. The relation now has constant nonzero leading
+coefficient in the last coordinate.
+
+Repeat on the first \(m-1\) coordinates and continue down to \(d\).
+After clearing denominators we have relations
+\(f_j(y_1,\ldots,y_j)=0\) for \(d<j\le m\) in the new coordinates.
+Each leading coefficient in \(y_j\) is a nonzero integer. These fixed
+identities remain valid for all large primes. Each coordinate has size
+\(O(R)\) in the first claim, so after choosing \(y_1,\ldots,y_d\)
+there are boundedly many choices at every subsequent step.
+
+For the second claim this also treats the points satisfying all the
+relations over \(\Z\), by the bound on primes per point. Otherwise let
+\(j\) be the first failed relation. The earlier coordinates have only
+\(O(r^d)\) choices. Choose also \(y_j\), in \(O(r)\) ways. The nonzero
+integer \(f_j(y_1,\ldots,y_j)\) now restricts \(p\) to boundedly many
+choices. For each such prime the remaining coordinates have boundedly
+many choices in succession modulo \(p\), hence also over \(\Z\) since
+\(r=o(T)\).
+\end{proof}
+
+\begin{lemma}[New solutions modulo a prime]\label{flags:transfer}
+Fix a system of polynomial equalities and nonvanishing conditions with
+integral coefficients. Specialize its parameters to integers of size
+\(T^{O(1)}\). If it has no solution over \(\overline{\Q}\), it has
+solutions over \(\overline{\F}_p\) for only \(O(1)\) primes \(p\in P\).
+\end{lemma}
+\begin{proof}
+Eliminate one variable at a time over an algebraically closed field.
+In each alternative, separate the cases according to the degrees in
+that variable, including identically zero polynomials. Write \(g\) for
+the product of the polynomials required to be nonzero. If all the
+equalities are identities, a solution exists exactly when \(g\) is not
+the zero polynomial. Otherwise form the greatest common divisor \(f\)
+of the nonzero equality polynomials. A root avoiding \(g=0\) exists
+exactly when \(\deg f>0\) and \(f\nmid g^{\deg f}\). Euclidean division,
+branching on vanishing leading coefficients, gives a finite list of
+tests in the remaining variables. Denominators are cleared on the branches
+where they are nonzero.
+
+Thus the same finite Boolean combination of polynomial tests in the
+parameters decides existence in both fields. If the answers differ,
+some test has a nonzero integral value divisible by \(p\). Apply the
+prime divisor bound above.
+\end{proof}
+
+\begin{lemma}[Short vectors]\label{flags:balance}
+A balanced line cannot be killed modulo \(p\) by a nonzero integral
+linear form of size \(O(r)\). If a binary quadratic
+\(aX^2+2bXY+cY^2\), with \(a,b,c\in\Z\) of size \(O(r^2)\),
+has nonzero reduction and a balanced double root, then \(ac-b^2\ne0\)
+in \(\Z\). We may double the quadratic to make its mixed coefficient
+even, since \(p\) is odd.
+\end{lemma}
+\begin{proof}
+Rotate the coefficient vector of the linear form by a right angle.
+This gives a nonzero lift of length \(O(r)<p^{0.49}\). For the second
+claim, if \(ac=b^2\) the quadratic is \(m(uX+vY)^2\) with \((u,v)\)
+primitive and \(0\ne m\in\Z\), by clearing the content. Since
+\(|m|(u^2+v^2)=|a|+|c|\), the first claim applies.
+\end{proof}
+
+In particular, at a balanced flag of a nonzero tensor of size \(O(r)\)
+no contraction in a single slot can be the zero trilinear form. Some
+nonzero coefficient pair in that slot would kill the corresponding line.
+
+\section{Two singular flags and one eigenvalue}\label{flags:multiple}
+
+Put any two slots first and flatten \(B\) to a \(4\times4\) matrix
+\(X\), in the order \(00,01,10,11\) on both sides.
+Identify a four-vector with a \(2\times2\) matrix in this order. Write
+\[
+ J=\begin{pmatrix}
+  0&0&0&1\\
+  0&0&-1&0\\
+  0&-1&0&0\\
+  1&0&0&0
+ \end{pmatrix},
+ \qquad \langle u,v\rangle=u^{\mathsf T}Jv,\qquad
+ u^2=\langle u,u\rangle=2\det u .
+\]
+A nonzero vector is decomposable if it has the form \(x\otimes y\),
+equivalently if its determinant vanishes. We call a vector of square
+zero isotropic. We view row vectors as columns
+when pairing them. Write \(G_\lambda=XJX^{\mathsf T}-\lambda J\).
+
+\begin{lemma}\label{flags:two}
+If \(B\) has two different singular flags over \(\overline{\Q}\), then
+in some slot order either \(X\) has a decomposable kernel vector or
+\(\rank G_\lambda\le 2\) for some \(0\ne\lambda\in\overline{\Q}\).
+\end{lemma}
+\begin{proof}
+Let \(a=x_1\otimes x_2\) and \(b=x_3\otimes x_4\) represent a singular
+flag. Its first two contractions imply that \(Xb\) kills the
+three-dimensional space
+\[
+ x_1\otimes\overline{\Q}^{\,2}+\overline{\Q}^{\,2}\otimes x_2
+\]
+under the ordinary dot product. This space has normal \(Ja\), since
+\[
+ \langle x_1\otimes x_2,y_1\otimes y_2\rangle
+   =\det(x_1,y_1)\det(x_2,y_2).
+\]
+Applying the same argument to the other side gives
+\[
+ Xb=dJa,\qquad X^{\mathsf T}a=eJb.
+\]
+If any slot order gives a zero scalar we are done, since transposition
+also comes from a slot permutation. Otherwise the column pair determines
+the row pair projectively. In particular the flags must differ in at
+least two slots.
+
+Put two differing slots first. The row vectors \(a,a'\) obtained from
+the two flags satisfy \(\langle a,a'\rangle\ne0\), so they are independent
+as each is isotropic. From \(J^2=I\) we have
+\(XJX^{\mathsf T}a=deJa\), and similarly for \(a'\).
+By symmetry,
+\((de-d'e')\langle a,a'\rangle=0\). Thus one nonzero shift kills
+both vectors.
+\end{proof}
+
+\begin{lemma}\label{flags:pure}
+There are \(O(R^{13})\) integral \(X\) of sup norm at most \(R\ge2\)
+with a decomposable kernel vector over \(\overline{\Q}\).
+\end{lemma}
+\begin{proof}
+Rank at most two costs \(O(R^{12})\). Choose a basis among the rows
+and use at most two coordinates to specify each remaining row in
+their span. At rank three choose three independent rows and write
+\(n\) for a primitive integral normal, \(K=\|n\|_\infty\).
+The number of possible rows perpendicular to \(n\) is
+\[
+ O(R^2+R^3/K).
+\]
+Indeed solve for a coordinate with coefficient of absolute value \(K\).
+The other three satisfy one congruence modulo \(K\), whose kernel has
+index \(K\) by primitivity. In a triangular lattice basis with diagonal
+\(d_1,d_2,d_3>0\) the count is at most
+\(\prod_i(1+2R/d_i)\), and \(\prod_i d_i=K\).
+
+For \(K<R\) count \(O(K^3)\) possible normals of height exactly \(K\).
+Summing \(O(K^3(R^3/K)^4)\) gives \(O(R^{12}\log R)\).
+For \(K\ge R\), the signed maximal minors of the three chosen
+rows give a multiple of \(n\). Their \(2\times2\) determinant vanishes
+by decomposability. This is a nontrivial polynomial equation in the
+twelve entries, since one can instead take a basis of the hyperplane
+normal to \((1,0,0,1)\). Hence these rows cost \(O(R^{11})\), and
+the fourth costs \(O(R^2)\).
+\end{proof}
+
+\section{Counting the shifted Gram matrices}\label{flags:gram}
+
+We now count the second possibility in Lemma~\ref{flags:two}. In this
+section \(X\) is integral of sup norm at most \(R\ge2\), its rows are
+\(u,v,w,z\), and \(\lambda\) is any nonzero element of
+\(\overline{\Q}\). All counts are of matrices, regardless of how many
+shifts work.
+
+\subsection{Rank at most one}
+
+\begin{lemma}\label{flags:defect}
+The number of \(X\) admitting a shift of rank at most one is
+\(O_\eps(R^{10+\eps})\).
+\end{lemma}
+\begin{proof}
+First note that \(O(H^2\log(2H))\) integral \(2\times2\) matrices of
+size at most \(H\ge1\) have determinant zero. For a nonzero matrix,
+write its rows as multiples of a common primitive vector. At dyadic
+height \(D\le H\) there are \(O(D^2)\) possible vectors and
+\(O((H/D)^2)\) choices of multiples. If all four rows of \(X\)
+are isotropic, applying this bound to each costs \(O(R^8\log^4 R)\).
+
+Otherwise put a nonisotropic row first by interchanging the binary
+basis vectors as necessary. This preserves \(J\) up to sign, absorbed
+into the shift. Use \(a=u^2\ne0\) as pivot and write
+\[
+  v=cu+h,\qquad w=du+k,\qquad h,k\perp u .
+\]
+The rank-one condition says that each entry of \(G_\lambda\) is
+the product of the corresponding first-column and first-row entries
+divided by \(a\). Thus
+\begin{align}
+ h^2=k^2&=0,\qquad \langle h,k\rangle=-\lambda\ne0,
+ \label{flags:repeat}\\
+ \langle h,z\rangle&=-c\lambda,\qquad
+ \langle k,z\rangle=-d\lambda,\qquad
+ a z^2=(\langle u,z\rangle-\lambda)^2 .
+ \label{flags:last}
+\end{align}
+
+\paragraph{The first two rows.}
+The binary form \((s u+t v)^2=a(s+ct)^2\) has an integral primitive
+root \((b_1,b_2)\) of height \(O(R)\), by the content argument of
+Lemma~\ref{flags:balance}. The matrix \(Y=b_1u+b_2v\) has determinant
+zero, is nonzero by \eqref{flags:repeat}, and is perpendicular to both
+\(u\) and \(v\).
+
+For \(H\le\max |b_i|<2H\), choose the root in \(O(H^2)\) ways
+and \(Y\) in \(O((HR)^2\log R)\) ways. For fixed data the four entry
+pairs of \(u,v\) each run along a progression of step \((b_2,-b_1)\),
+giving \(O(R/H)\) choices apiece by primitivity of the root. The equation
+\(\langle Y,u\rangle=0\) is a nontrivial linear constraint on these
+four progression variables, since \(Y\ne0\) and \(b_2\ne0\).
+Thus the cost at this height is
+\[
+ O\big(H^2(HR)^2\log R\,(R/H)^3\big)=O(HR^5\log R).
+\]
+Summing over dyadic \(H\ll R\) costs \(O(R^6\log R)\).
+
+\paragraph{The last two rows.}
+The nonzero quadratic equation
+\(a w^2-\langle u,w\rangle^2=0\) gives \(O(R^3)\) choices of \(w\).
+It is nonzero because \(u^\perp\) is nondegenerate.
+Now \(\lambda=-\langle h,k\rangle\) is fixed. The two linear
+equations of \eqref{flags:last} cut out an affine plane, since \(h,k\)
+pair nontrivially and are isotropic. The last equation is nontrivial
+there. Translating \(z\) by \(tu\) stays in the plane and adds
+\(2a\lambda t\) to the difference of its two sides.
+Projecting injectively to two coordinate positions gives \(O(R)\)
+choices by the polynomial bound. Multiplication proves the lemma.
+\end{proof}
+
+\subsection{An elementary conic bound}
+
+\begin{lemma}\label{flags:conic}
+Let \(q\) be an affine quadratic in two variables with integral
+coefficients of size \(R^{O(1)}\), nonsingular quadratic part and
+nonzero value at the critical point. Then \(q=0\) has
+\(O_\eps(R^\eps)\) integral solutions in a box of radius \(R\)
+about the origin. The constant is uniform for a fixed coefficient bound.
+\end{lemma}
+\begin{proof}
+By an integral shear using slope \(0,1\) or \(-1\), write
+\(q=a s^2+2bst+ct^2+ds+et+f\) with \(a\ne0\), doubling if necessary.
+Put \(\Delta=ac-b^2\ne0\). Completing squares embeds the solutions in
+\[
+ x^2-Dy^2=N,\quad
+ x=2\Delta t+ae-bd,\quad y=2as+2bt+d,\quad D=-\Delta,
+\]
+where \(N=-4a\Delta\) times the critical value. Thus \(DN\ne0\)
+and all four integers have size \(R^{O(1)}\).
+
+Absorb the square part of \(D\) into \(y\). Take absolute values
+and divide both coordinates by their gcd \(g\), where \(g^2\mid N\).
+The axes cost at most four solutions before these operations.
+For a fixed \(g\), write \(x,y>0\) for the primitive coordinates
+and \(n=N/g^2\) for their norm. Now \(y\) is invertible modulo
+\(|n|\), so \(x/y\) gives a square root of \(D\) there.
+There are at most \(4\cdot2^{\omega(|n|)}\) such residues,
+where \(\omega\) counts distinct prime factors.
+Indeed a prime dividing squarefree \(D\) admits only the root zero
+and no lift to its square. For units any two roots agree up to sign modulo an odd prime
+power, by factoring the difference of their squares. Modulo \(2^k\)
+this gives agreement up to sign modulo \(2^{k-1}\), hence at most
+four roots.
+
+For two solutions \(x,y\) and \(u,v\) with the same residue,
+\((xu-Dyv)/n\) is an integer. For \(D<0\) it lies in \((0,1]\) by
+Cauchy--Schwarz, so equality forces identical solutions.
+For \(D>0\) put \(\alpha=x+y\sqrt D,\ \beta=u+v\sqrt D\).
+Then
+\[
+  \frac{\alpha}{\beta}+\frac{\beta}{\alpha}
+      =2\,\frac{xu-Dyv}{n}.
+\]
+The left side is at least four for distinct solutions, since it is an
+even integer and \(\alpha,n/\alpha\) recover \(x,y\).
+The positive values are therefore separated by a factor of at least
+\(2+\sqrt3\), leaving \(O(\log R)\) choices. The choices of residue and \(g\) cost at most \(4\tau(|N|)^2\),
+where \(\tau\) counts positive divisors. The elementary bound
+\(\tau(m)\ll_\eta m^\eta\) for every \(\eta>0\) finishes the proof.
+Indeed \(j+1\le p^{\eta j}\) at all sufficiently large primes, and
+at each smaller prime the ratio is bounded independently of \(j\).
+\end{proof}
+
+\subsection{Rank two}
+
+\begin{lemma}\label{flags:ranktwo}
+There are \(O_\eps(R^{13+\eps})\) matrices \(X\) admitting a shift
+of rank two.
+\end{lemma}
+\begin{proof}
+We shall fix the first three rows and use the conic bound to leave
+only \(O_\eps(R^{1+\eps})\) choices for the last.
+
+\paragraph{Choosing the first two rows.}
+In the space indexing the rows consider the following pairs of
+standard basis vectors and their sums.
+\[
+\begin{array}{ccc}
+ (e_1,e_2)&(e_3,e_4)&(e_1+e_3,e_2+e_4)\\
+ (e_1,e_3)&(e_2,e_4)&(e_1+e_2,e_3+e_4)
+\end{array}
+\]
+Their exterior products span the second exterior power. The first
+two columns supply four coordinate wedges and the last column
+supplies the sum and difference of the missing two, modulo those four.
+Consequently some pair stays independent modulo the radical of
+\(G_\lambda\), since the quotient is two-dimensional.
+The restriction of \(G_\lambda\) to its span is then nonsingular.
+
+Each pair shares a binary factor. Hence \(J\) vanishes on that plane,
+and by a binary basis change and possibly interchanging the first two
+slots we may make the pair the first two coordinate vectors.
+One of the two vectors or their sum has nonzero square for
+\(G_\lambda\). Use it first. All changes belong to a fixed finite
+list of unimodular matrices preserving \(J\) up to sign.
+After this change the rows of \(X\) still have size \(O(R)\),
+and the ordinary Gram matrix \(P_0\) of \(u,v\) is nonsingular with
+\(u^2\ne0\).
+
+\paragraph{Fixing three rows.}
+Decompose
+\[
+ w=cu+dv+W,\qquad z=eu+fv+Z,\qquad
+ W,Z\in\operatorname{span}(u,v)^\perp,
+ \qquad H=P_0^{-1}.
+\]
+The Schur complement of \(P_0\) in \(G_\lambda\) is zero.
+In the two cross columns, shifting adds \((0,\lambda)^{\mathsf T}\)
+and \((-\lambda,0)^{\mathsf T}\), respectively. Thus its three
+entries give
+\begin{align*}
+ W^2-2d\lambda-H_{22}\lambda^2&=0,\\
+ \langle W,Z\rangle&=\lambda(f-c)-H_{21}\lambda^2,\\
+ Z^2+2e\lambda-H_{11}\lambda^2&=0 .
+\end{align*}
+Since \(H_{22}=u^2/\det P_0\ne0\), the first equation gives at most
+two possible shifts before \(z\) is chosen.
+
+For rational \(\lambda\) put \(\ell=\lambda,\ m=\lambda^2\).
+Otherwise \(\lambda\) has degree two. Apply the \(\Q\)-linear map
+\(a+b\lambda\mapsto a+b\) to the last two equations.
+Take \(\ell=1\) and let \(m\) be the image of \(\lambda^2\).
+Thus every integral solution satisfies the last two equations with
+\(\lambda,\lambda^2\) replaced by \(\ell,m\), where \(\ell\ne0\).
+These rationals have numerators and denominators of size \(R^{O(1)}\)
+by the first equation and the rational root theorem.
+
+\paragraph{Slicing the last row.}
+Choose \(i\) with \(u_i\ne0\) and fix \(z_i=t\).
+The mixed equation determines \(f\) as an affine function of \(Z\)
+independent of \(t\). Now
+\[
+ e=(t-fv_i-Z_i)/u_i,\qquad
+ Z^2+\frac{2\ell}{u_i}(t-fv_i-Z_i)-H_{11}m=0 .
+\]
+This is a conic in the two-dimensional orthogonal complement.
+Its quadratic part is nonsingular, and its critical value is affine
+in \(t\) with nonzero slope \(2\ell/u_i\).
+For fixed \(t\), the map \(Z\mapsto z\) is an affine isomorphism
+onto a plane. Choose two ordinary coordinates of \(z\) giving
+coordinates on this plane. Clearing denominators there gives an
+integral conic of height \(R^{O(1)}\), since every substitution uses
+only fixed-size rational linear systems with coefficients of polynomial
+height. Thus Lemma~\ref{flags:conic} bounds the count by
+\(O_\eps(R^\eps)\) for each of \(O(R)\) slices except at most one.
+The exceptional slice costs \(O(R)\) by the polynomial bound.
+This gives \(O_\eps(R^{1+\eps})\) choices for \(z\) after the
+\(O(R^{12})\) choices for the first three rows.
+\end{proof}
+
+There are only finitely many slot orders. Lemmas~\ref{flags:two},
+\ref{flags:pure}, \ref{flags:defect} and~\ref{flags:ranktwo} therefore
+bound the tensors in the box of radius \(r\) with at least two geometric
+singular flags by \(O_\eps(r^{13+\eps})\).
+
+\section{A unique singular flag}\label{flags:unique}
+
+Suppose \(B\) has just one singular flag over \(\overline{\Q}\).
+Galois invariance makes its lines rational. Take primitive integral
+representatives \(v_i\), and choose integral companions \(w_i\)
+with \(\det(v_i,w_i)=1\). The polynomial
+\[
+ Q(s)=B(w_1+s_1v_1,\ldots,w_4+s_4v_4)
+      =t+n^{\mathsf T}s+\tfrac12 s^{\mathsf T}M s
+\]
+is quadratic or lower, since singularity kills every term with at
+least three \(v_i\). The symmetric matrix \(M\) has zero diagonal.
+Consider the integer
+\[
+ L=\det\begin{pmatrix}M&n\\ n^{\mathsf T}&2t\end{pmatrix}.
+\]
+Changing the companions by multiples of \(v_i\) translates \(s\),
+so the bordered matrix of \(2Q\) changes by a unipotent congruence.
+In particular \(L\) is unchanged. Whether \(L\) vanishes is independent
+even of rescaling the two vectors in each slot, since these rescalings
+multiply \(Q\) by a nonzero constant and rescale its arguments.
+
+\begin{lemma}\label{flags:border}
+Only \(O(r^{13})\) such tensors have \(L=0\).
+\end{lemma}
+\begin{proof}
+If \(M\) were invertible, \(s=-M^{-1}n\) would give
+\(2Q(s)=L/\det M=0\) and \(\nabla Q(s)=0\). The four lines
+\(w_i+s_iv_i\) would then be a second singular flag.
+Hence \(M\) is singular.
+
+Each flag costs four parameters, since each line has two standard
+affine charts. Choose the complementary vector on each chart to be a
+coordinate vector. Then the coefficients \(M,n,t\) specify \(B\)
+by rational maps. We claim they need at most nine further parameters.
+
+At rank three choose a projective null vector \(b\) of \(M\) with
+support size \(s\). This costs \(s-1\) parameters.
+The linear conditions \(Mb=0\) on the six off-diagonal entries have
+rank at least three. Indeed, for \(b_i\ne0\) the three columns
+corresponding to entries \(M_{ij}\), \(j\ne i\), are independent.
+If \(s\ge3\) the rank is four. A row relation \(a\) would require
+\(a_i b_j+a_j b_i=0\) on all pairs, forcing all \(a_i/b_i\) on the
+support to vanish by considering triples, and then all \(a_i=0\).
+This leaves at most five parameters in total for \(M\).
+Since the adjugate of \(M\) is a nonzero multiple of \(bb^{\mathsf T}\),
+the equation \(L=0\) forces \(b^{\mathsf T}n=0\). We have three more
+parameters for \(n\) and one for \(t\).
+
+At rank at most two, if \(M\ne0\) use any nonzero off-diagonal entry
+to obtain an invertible principal block
+\(\left(\begin{smallmatrix}0&a\\a&0\end{smallmatrix}\right)\).
+The Schur complement vanishes. For each of the two remaining rows the
+product of its two entries against this block must be zero, and the
+last off-diagonal entry is determined. This gives at most three
+parameters for \(M\), including the zero case, and five for \(n,t\).
+In both counts the linear systems can be solved on finitely many
+charts by choosing nonzero minors. Lemma~\ref{flags:projection}
+now proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{flags:first}
+Outside a set of \(O_\eps(r^{13+\eps})\) tensors, each tensor in
+the box has \(m_p(B)>0\) for only \(O(1)\) primes \(p\in P\).
+\end{lemma}
+\begin{proof}
+Remove the multiple-flag tensors and those in Lemma~\ref{flags:border}.
+If \(B\) has no geometric singular flag, apply Lemma~\ref{flags:transfer}
+to the singularity equations on the fixed affine charts of the four
+lines.
+
+Otherwise \(L\ne0\). Put \(h_i=\|v_i\|_2,\ h=\prod_i h_i\).
+By real translations make \(w_i\perp v_i\), so
+\(\|w_i\|_2=1/h_i\). In these bases the entries of \(M,n,t\) are
+respectively bounded by constant multiples of
+\[
+ \frac{r h_i^2 h_j^2}{h},\qquad \frac{r h_i^2}{h},\qquad \frac{r}{h}.
+\]
+The translated determinant is still the nonzero integer \(L\).
+Factoring \(h_i^2\) from row \(i\) and column \(i\) for \(1\le i\le4\)
+leaves entries of size \(O(r/h)\), giving
+\[
+ 1\le |L|\ll h^4(r/h)^5=r^5/h .
+\]
+Thus the flag has product height \(h\ll r^5\), even when \(M\) is
+singular. By primitivity a balanced reduction would require
+\(h\ge p^{4\cdot0.49}\), impossible since \(5(1/3+\sigma)<4\cdot0.49\).
+
+Any balanced singular flag must consequently differ from this one in
+at least one slot. Append that nonvanishing determinant condition to
+the singularity equations, taking the four possible slots in turn.
+The parameters \(B,v_i\) all have size \(T^{O(1)}\), and by uniqueness
+each system has no solution over \(\overline{\Q}\). Lemma~\ref{flags:transfer} gives the required bound.
+\end{proof}
+
+\input{curve}
+
+\section{Summation and the extra congruence}\label{flags:finish}
+
+\begin{proof}[Proof of Theorem~\ref{flags:main}]
+Use Lemma~\ref{flags:first} with \(\eps=\sigma\) and
+Proposition~\ref{curve:main}. The first sixteen flags of any nonzero
+tensor cost \(O(1)\) per pair. The next \(16p\) cost \(O(T)\) per
+pair in the second row of the table, and any remaining flags cost
+\(O(T^2)\) per pair in the last row. Including the zero tensor gives
+\[
+ \sum_{p\in P}\sum_{\|B\|_\infty\le r} m_p(B)
+ \ll_\sigma
+ T^5+r^{16}+T r^{13+\sigma}
+ +T\big(r^{13}+T r^{10+\sigma}\big)+T^3r^7 .
+\]
+All terms are \(O(r^{16})\) since \(T r^\sigma\le r^3\).
+\end{proof}
+
+For \(x\) over \(\F_p\) let \(\Lambda_x\subset A_x\) require also
+\(B(x)\equiv0\bmod p^2\) at integral lifts of the four representatives.
+Changing a lift does not affect this condition since the first
+contractions vanish modulo \(p\). The index of \(\Lambda_x\) in
+\(\Z^{16}\) is \(p^6\). Indeed take primitive representatives and
+complete them to unimodular bases. In these coordinates one coefficient
+is a multiple of \(p^2\) and four others are multiples of \(p\).
+
+\begin{corollary}[The extra congruence]\label{flags:power}
+Given \(\delta_0>0\), put \(\delta=\min(\delta_0,1/10)\).
+For \(U\ge T^{1/3+\delta_0}\) and \(T\ge1\),
+\[
+ \sum_{p\in P}\sum_{x\in X_p} N(\Lambda_x,U)
+      \ll_{\delta_0} U^{16}T^{-\delta/4}.
+\]
+\end{corollary}
+
+\begin{proof}
+We give the comparison of two boxes used in the article.
+Write \(\Lambda=\Lambda_x\)
+and take \(1\le m\le p\) integral with \(2mr\le U\).
+If all cosets of \(\Lambda\) meet the box of radius \(U\), translate
+the lattice points there by one representative of each coset.
+The translates are disjoint in the box of radius \(2U\), giving
+\(p^6 N(\Lambda,U)\le (5U)^{16}\).
+
+Otherwise an integral vector has sup distance greater than \(U\)
+from \(\Lambda\). Walk to it from zero by unit coordinate steps.
+The distance is integer-valued and changes by at most one per step.
+Put \(a=\lfloor r\rfloor\). For \(0\le j<m\) choose a vector on this
+walk at distance \(j(a+1)\) and subtract a closest lattice point,
+obtaining \(z_j\) of sup norm and distance both equal to \(j(a+1)\).
+Count sums
+\[
+ v+z_j+y,\qquad v\in\Lambda\cap[-U,U]^{16},
+ \qquad y\in\{0,\ldots,a\}^{16}.
+\]
+The output determines \(j\), since two representations would give
+distances differing by at most \(\|y-y'\|_\infty\le a\).
+For a fixed output choose one representative \(v_0\).
+Every other representation is determined by \(v-v_0\), since \(v\)
+determines \(y\) once \(j\) is known. All the differences, including
+zero, belong to \(A_x\cap[-r,r]^{16}\). The sums lie in the box of radius \(3U\),
+so \(m r^{16} N(\Lambda,U)\le(7U)^{16} N(A_x,r)\).
+Together the two cases give
+\[
+ m\,N(\Lambda_x,U)\le (7U)^{16}
+       \big(p^{-5}+r^{-16}N(A_x,r)\big).
+\]
+Choose \(\sigma=\delta/8\), \(m=\lfloor T^{\delta/4}\rfloor\).
+For large \(T\) both scale conditions hold. Sum using
+Theorem~\ref{flags:main} and
+\(\sum_{p\in P}(p+1)^4p^{-5}\ll1\).
+For bounded \(T\) the full box bound suffices.
+\end{proof}
+
+\clearpage
+\section*{Guide to the formal proof}
+
+Theorem~\ref{flags:main} proves~(7.2) of the article
+\emph{The 2-Selmer mean for elliptic curves with two marked points}.
+Lemma~7.2 there then gives Proposition~7.1, which is
+Corollary~\ref{flags:power} here with all balanced flags included. The application at \(T\le H^{1.499}\) uses
+\(\delta_0=1/4497\), hence \(\sigma=1/35976\) and saving \(1/17988\).
+The formal proof specializes the incidence estimate to this value of
+\(\sigma\). The table lists Lean source files and the names of the
+relevant declarations within them.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Argument & File & Declaration\\
+\midrule
+Projection for pairs & \texttt{GeometricSieveChartPairs.lean} & \texttt{chart\_sum}\\
+Transfer & \texttt{IncidenceLift.lean} & \texttt{transfer}\\
+Two flags & \texttt{IncidenceMultiple.lean} & \texttt{multiple}\\
+Pure kernel & \texttt{IncidenceDecomposable.lean} & \texttt{decomposable\_count}\\
+Rank one & \texttt{TransferencePencilTotal.lean} & \texttt{defect\_count}\\
+Conics & \texttt{TransferenceConic.lean} & \texttt{count}\\
+Rank two & \texttt{IncidenceGramCount.lean} & \texttt{nice\_count}\\
+Choice of rows & \texttt{IncidenceGramSelect.lean} & \texttt{rank\_two\_count}\\
+Multiple flags & \texttt{IncidenceMultipleCount.lean} & \texttt{multiple\_count}\\
+Vanishing border & \texttt{IncidenceDegenerate.lean} & \texttt{degenerate\_count}\\
+Product height & \texttt{IncidenceBorder.lean} & \texttt{small\_primitive}\\
+New flags & \texttt{IncidenceAccidental.lean} & \texttt{accidental\_bound}\\
+Curves & \texttt{IncidenceShifted.lean} & \texttt{shifted\_cover}\\
+Surfaces & \texttt{IncidenceSurface.lean} & \texttt{surface\_contains}\\
+All three counts & \texttt{IncidenceConclusion.lean} & \texttt{flag\_supports}\\
+Summation & \texttt{Incidence.lean} & \texttt{sum\_strata}\\
+Packing & \texttt{Transference.lean} & \texttt{packing}\\
+Dyadic saving & \texttt{TransferenceFlags.lean} & \texttt{dyadic\_flags}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The arguments agree on the counting estimates. The formal proof
+obtains the finite tests in Lemma~\ref{flags:transfer} by constructibility
+and bounds the vanishing-border locus by transcendence degree.
+Here Euclidean division and explicit rational charts give these steps.
+For the conic bound, \texttt{IncidencePellGap.lean} proves separation
+directly for the sum of absolute coordinates.
+
+\end{document}
+

@@ -1,0 +1,137 @@
+\ifdefined\shortarticle\else\clearpage\fi
+\ifdefined\extension\bigskip\fi
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\small\linespread{1.01}\selectfont
+\begin{thebibliography}{BSTTTZ}
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+\setlength{\parsep}{0pt}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\bibitem[AAC]{AAC} L. Alpöge, Anonymous and Claude.
+\emph{ClassGroupsAndFields}. Lean statement of 7 December 2026,
+solution in Project~11, \texttt{w193900.w765667}.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/logs/ClassGroupsAndFields.lean}{Statement and definitions}.
+See \cite{AS} for the solution comparison.
+
+\bibitem[AS]{AS} A. Sutherland.
+\emph{Verification of the Alpöge--Anonymous--Claude Lean proofs}.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-11/index.html}{Project~11, ClassGroupsAndFieldsProved},
+December 2026.
+
+\ifdefined\withtechnical
+\bibitem[Bha]{Bha} M. Bhargava.
+The geometric sieve and the density of squarefree values of invariant polynomials.
+Preprint (2014). \arxiv{1402.0031v1}.
+\paperdoi{10.48550/arXiv.1402.0031}.
+
+\fi
+\ifdefined\extension
+\bibitem[ABS]{ABS} L. Alpöge, M. Bhargava and A. Shnidman.
+Integers expressible as the sum of two rational cubes.
+With an appendix by A. Burungale and C. Skinner.
+\arxiv{2210.10730v3}.
+\fi
+\ifdefined\shortarticle\else\def\corebib{1}\fi
+\ifdefined\extension\def\corebib{1}\fi
+\ifdefined\corebib
+\bibitem[BH1]{BHcore} M. Bhargava and W. Ho.
+Coregular spaces and genus one curves.
+\emph{Camb. J. Math.} \textbf{4} (2016), no.~1, 1--119.
+\paperdoi{10.4310/CJM.2016.v4.n1.a1}.
+Cited version \arxiv{1306.4424v1}.
+
+\fi
+\bibitem[BH2]{BH} M. Bhargava and W. Ho.
+On average sizes of Selmer groups and ranks in families of elliptic curves
+having marked points.
+Preprint (2022). \arxiv{2207.03309v2}.
+\paperdoi{10.48550/arXiv.2207.03309}.
+
+\ifdefined\shortarticle\else
+\bibitem[BSTTTZ]{BST} M. Bhargava, A. Shankar, T. Taniguchi, F. Thorne,
+J. Tsimerman and Y. Zhao.
+Bounds on 2-torsion in class groups of number fields and integral points
+on elliptic curves.
+\emph{J. Amer. Math. Soc.} \textbf{33} (2020), no.~4, 1087--1099.
+\paperdoi{10.1090/jams/945}.
+Cited version \arxiv{1701.02458v1}.
+
+\bibitem[BST]{DHS} M. Bhargava, A. Shankar and J. Tsimerman.
+On the Davenport--Heilbronn theorems and second order terms.
+\emph{Invent. Math.} \textbf{193} (2013), no.~2, 439--499.
+\paperdoi{10.1007/s00222-012-0433-0}.
+\arxiv{1005.0672v3}.
+
+\ifdefined\withtechnical
+\bibitem[BV]{BV} M. Bhargava and I. Varma.
+On the mean number of 2-torsion elements in the class groups, narrow
+class groups, and ideal groups of cubic orders and fields.
+\emph{Duke Math. J.} \textbf{164} (2015), no.~10, 1911--1933.
+\paperdoi{10.1215/00127094-3120636}.
+Cited version \arxiv{1402.5738v1}.
+
+\fi
+\bibitem[HV]{HV} H. A. Helfgott and A. Venkatesh.
+Integral points on elliptic curves and 3-torsion in class groups.
+\emph{J. Amer. Math. Soc.} \textbf{19} (2006), no.~3, 527--550.
+\paperdoi{10.1090/S0894-0347-06-00515-7}.
+Cited version \arxiv{math/0405180v2}.
+
+\fi
+\bibitem[Lag]{Laga} J. Laga.
+Graded Lie algebras, compactified Jacobians and arithmetic statistics.
+\emph{J. Eur. Math. Soc.} \textbf{28} (2026), no.~8, 3295--3383.
+\paperdoi{10.4171/JEMS/1526}.
+References follow \arxiv{2204.02048v2}.
+
+\ifdefined\shortarticle
+\bibitem[Oll]{OllerQ} M. Oller.
+The density of ADE families of curves having squarefree discriminant.
+\emph{J. Théor. Nombres Bordeaux} \textbf{37} (2025), 989--1029.
+\paperdoi{10.5802/jtnb.1349}.
+\href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1349.pdf\#page=5}{Theorem~1.2}.
+Table numbers follow \arxiv{2306.05961v3}.
+
+\ifdefined\extension
+\bibitem[Ser]{Serre} J.-P. Serre.
+\emph{Topics in Galois Theory}. Notes by H. Darmon.
+Research Notes in Mathematics, vol.~1, Jones and Bartlett, 1992.
+\href{https://www.math.mcgill.ca/~darmon/pub/Articles/Serre/c.pdf\#page=42}{Theorem~3.4.4 (S.\,D. Cohen)}.
+\fi
+\else
+\bibitem[Oll]{Oller} M. Oller.
+Geometry-of-numbers over number fields and the density of ADE
+families of curves having squarefree discriminant.
+\emph{J. Number Theory} \textbf{281} (2026), 492--532.
+\paperdoi{10.1016/j.jnt.2025.10.003}.
+\arxiv{2505.11301v1}.
+
+\bibitem[Poo]{Poonen} B. Poonen.
+\emph{Rational Points on Varieties}.
+Graduate Studies in Mathematics, vol.~186, American Mathematical Society,
+Providence, RI, 2017.
+\href{https://math.mit.edu/~poonen/papers/Qpoints.pdf}{Author's version}.
+
+\ifdefined\withtechnical
+\bibitem[Sal]{Sal} P. Salberger.
+Counting rational points on projective varieties.
+\emph{Proc. Lond. Math. Soc.} (3) \textbf{126} (2023), no.~4, 1092--1133.
+\paperdoi{10.1112/plms.12508}.
+
+\fi
+\bibitem[Sta]{Stacks} The Stacks Project Authors.
+\emph{The Stacks Project}.
+Picard groups, \href{https://stacks.math.columbia.edu/tag/03P7}{Tag~03P7}
+(\href{https://stacks.math.columbia.edu/tag/03P8}{Theorem~59.24.1}).
+
+\fi
+\bibitem[Tho]{Thorne} J. A. Thorne.
+On the average number of 2-Selmer elements of elliptic curves over
+$\F_q(X)$ with two marked points.
+\emph{Doc. Math.} \textbf{24} (2019), 1179--1223.
+\paperdoi{10.4171/DM/702}.
+\arxiv{1607.00997v1}.
+\end{thebibliography}
+\endgroup

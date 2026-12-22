@@ -1,8 +1,27 @@
 # Mathematical proofs
 
-Research papers, Lean formalizations and reproducible calculations from [Vector Mosaic](https://vmosaic.com). Each project documents the mathematical statement, what its formal proof establishes, and the assumptions that remain outside the formalization.
+Research papers, Lean 4 formalizations and reproducible calculations from [Vector Mosaic](https://vmosaic.com). Each project documents the mathematical statement, what its formal proof establishes, and which assumptions (if any) remain outside the formalization.
 
 [MITNC-1.0 for new work and licensing for version 3](#licensing)
+
+## The average size of the 2-Selmer group of elliptic curves with two marked points
+
+**Version 1 · Unconditional Lean 4 + Nanoda verified · December 2026**
+
+Justin Sublette with ChatGPT Astra 6.3 (Apeiros framework)
+
+[Bhargava and Ho, Theorem 1.1(g)](https://arxiv.org/pdf/2207.03309v2#page=2) proved that the upper limit of the average size of the 2-Selmer group in their two-marked family $y^2+(ax+b)y=(x-r)(x-s)(x+r+s)$ over $\mathbb{Q}$ is at most 12. We prove that the limit exists and equals **12**—over the full ordered integral family, over every nonempty fixed union of residue classes, and over squarefree discriminants.
+
+**The Lean 4 formalization is completely unconditional.** The theorem `MarkedMean.solution : MarkedMean.Conclusion` is checked across **733 Lean modules** and **126,849 kernel declarations** by both Lean 4.36.0 (`lake check`) and the independent Rust kernel Nanoda 0.4.17, using only `propext`, `Quot.sound`, and `Classical.choice` with **no external arithmetic, orbit-counting, or sieve hypotheses**.
+
+[Read the paper (19 pp.)](https://github.com/Vector-Mosaic/mathematical-proofs/releases/download/two-marked-selmer-v1/two-marked.pdf) · [Geometric supplement (15 pp.)](https://github.com/Vector-Mosaic/mathematical-proofs/releases/download/two-marked-selmer-v1/geometric-supplement.pdf) · [Combined referee edition (33 pp.)](https://github.com/Vector-Mosaic/mathematical-proofs/releases/download/two-marked-selmer-v1/referee.pdf) · [Illustrated intro (5 pp.)](https://github.com/Vector-Mosaic/mathematical-proofs/releases/download/two-marked-selmer-v1/why-twelve.pdf) · [All release files](https://github.com/Vector-Mosaic/mathematical-proofs/releases/tag/two-marked-selmer-v1) · [Research page](https://vmosaic.com/research/two-marked-selmer)
+
+| To examine | Start here |
+| --- | --- |
+| The standalone Mathlib-only Lean statement | [two-marked-selmer/lean/Statement.lean](two-marked-selmer/lean/Statement.lean) and [Solution.lean](two-marked-selmer/lean/Solution.lean) |
+| Dual-kernel Lean + Nanoda transcripts (126,849 decls) | [two-marked-selmer/VERIFICATION.md](two-marked-selmer/VERIFICATION.md) and [kernels.txt](two-marked-selmer/verification/kernels.txt) |
+| Exact Python polynomial, finite-field, and margin checks | [two-marked-selmer/computations/formal/verify.py](two-marked-selmer/computations/formal/verify.py) |
+| Project guide, dependencies, and prior-art comparison | [two-marked-selmer/](two-marked-selmer/) and [DEPENDENCIES.md](two-marked-selmer/DEPENDENCIES.md) |
 
 ## Prime quadratic twists of minimal rank in prescribed local square classes
 
@@ -27,7 +46,7 @@ For an elliptic curve over the rationals with root number $e$, we propose that a
 
 We welcome counterexamples, missing hypotheses, prior references and reproducibility reports. Please [open an issue](https://github.com/Vector-Mosaic/mathematical-proofs/issues) identifying the release and the first step you would challenge. The [contribution guide](CONTRIBUTING.md) explains how to make a report easy to check.
 
-Each release has its own tag. Please cite the version you examined. [Citation for the prime-twist preprint](prime-quadratic-twists/CITATION.cff).
+Each release has its own tag. Please cite the version you examined: [two-marked-selmer/CITATION.cff](two-marked-selmer/CITATION.cff) or [prime-quadratic-twists/CITATION.cff](prime-quadratic-twists/CITATION.cff).
 
 ## Licensing
 

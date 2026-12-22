@@ -1,0 +1,106 @@
+\subsection{Why keep the point of greatest height?}
+
+In the real Mordell--Weil space modulo torsion, write
+\(\|P\|^2=\widehat h(P)\) for the canonical height, normalized as
+half the limiting abscissa height under duplication.
+Write \(P,Q,W\) for the three marks in decreasing order of height,
+breaking ties by index. All are nontorsion by Lemma~\paperref{family:strict},
+since odd torsion is divisible by two. Retain \(P\).
+The identity \(P+Q+W=0\) gives
+\begin{equation}\label{packing:centre}
+ \|Q+P/2\|^2
+ =\tfrac12(\|Q\|^2+\|W\|^2)-\tfrac14\|P\|^2
+ \le\tfrac34\|Q\|^2 .
+\end{equation}
+Thus for fixed \(P\), translating the possible partners by \(P/2\)
+shrinks their squared radius by a quarter and leaves their mutual
+distances unchanged. Here \(P/2\) is a vector in a real space.
+No rational half of a marked point is required.
+
+\begin{lemma}\label{packing:repulsion}
+For one short equation arising from our good cylinder, suppose
+\(D\ll H^{9.1}\). For each fixed \(P\) there are \(O(H^{0.43})\)
+choices of \(Q\). In all, \(O(H^{1.4})\) ordered labels give the
+equation.
+\end{lemma}
+\begin{proof}
+By Lemma~\paperref{fields:bound} and \(h_2\ll D^{0.28}\), the rank \(d\)
+satisfies
+\[
+ d+1\le (0.28\cdot9.1/\log2+o(1))\log H
+       \le \tfrac{15}4\log H
+\]
+for large \(H\). Logarithms in this proof are natural.
+
+\paragraph{Separation in a height interval.}
+The marked points have \(\widehat h\le\log H+O(1)\) uniformly.
+Indeed choose \(K=C H^2\) with
+\(|A_4|\le K^2,\ |A_6|\le K^3,\ |Z_i|\le K\). For an abscissa
+\([u:v]\) put \(M_0=\max(|u|,K|v|)\) in primitive coordinates.
+Duplication sends these coordinates to
+\[
+ \big[(u^2-A_4v^2)^2-8A_6uv^3:
+             4v(u^3+A_4uv^2+A_6v^3)\big].
+\]
+The new maximum is at most \(12M_0^4\). Iterate, divide the logarithm
+by \(2\cdot4^j\) after \(j\) steps and let \(j\to\infty\).
+
+We use the partition in the proof of Helfgott--Venkatesh
+\cite[Theorem~3.8, (3.30)--(3.33)]{HV}, before their application
+of a spherical code bound. Its use here is as follows. Work
+over \(\Q\), taking the infinite place and all primes dividing the
+discriminant of the displayed equation, and write \(s\) for the
+number of these places. We have \(s=o(\log H)\).
+Take \(t=1/4\), fix a sufficiently small \(0<\delta\le 1/250\)
+and use the upper height \(h_0=\log H+O(1)\ge1\).
+Choose the reduction prime in (3.30) once with \(\log p\ge t h_0\)
+and use the same upper height in (3.32). This covers even the
+intervals below height one, as (3.33) needs only \(\log p\ge tL\)
+for an interval with upper endpoint \(L\le h_0\).
+Their height intervals, reduction classes, local partitions and
+balls cost at most
+\[
+ C_\delta^{s+1}(s+1)^{O(1)}(1+\log h_0)^2 e^{t h_0}
+      =H^{1/4+o(1)}
+\]
+sets. In each set the heights are in \([(1-\delta)L,L]\) for some
+\(L>0\). For distinct points \(V,V'\), their (3.33) gives
+\begin{equation}\label{packing:gap}
+ \|V-V'\|^2\ge(1+t-\delta)(1-\delta)L\ge1.24 L .
+\end{equation}
+The height and integrality conventions are those of
+\cite[\S2.2]{HV}. This partition applies to nontorsion integral
+points of the displayed equation.
+
+\paragraph{Two radii, one packing estimate.}
+For \(P\) use the ball of squared radius \(L\) about zero.
+For \(Q\) with \(P\) fixed, use the ball of squared radius \(3L/4\)
+about \(-P/2\), by \eqref{packing:centre} applied in the set for
+\(Q\). After translation to the origin, send a vector \(v\) in a
+ball of squared radius \(B\) to
+\[
+ \frac{(v,\sqrt{B-\|v\|^2})}{\sqrt B}.
+\]
+This gives unit vectors in dimension \(d+1\), with inner products
+at most \(1-1.24L/(2B)\) by \eqref{packing:gap}. This is \(0.38\)
+for \(P\) and \(13/75<0.175\) for \(Q\). Separation also rules out
+collisions modulo torsion.
+
+For inner products bounded above by \(c\) the Kabatiansky--Levenshtein
+bound \cite[Proposition~3.7, (3.26)]{HV}, in natural logarithms,
+bounds the number in dimension \(n\) by
+\(\exp(n(\mathcal B(c)+o(1)))\), where
+\[
+ v=\tfrac12((1-c^2)^{-1/2}-1),\qquad
+ \mathcal B(c)=\log(1+v)+v\log(1+1/v).
+\]
+We may pad to \(n=\lfloor(15/4)\log H\rfloor\).
+For \(c=0.38,0.175\) respectively, \(v<1/24,1/125\).
+Thus \(\mathcal B(c)<0.18,0.048\), using monotonicity and
+\(\log25<3.25,\ \log126<5\).
+Including the sets costs a total exponent strictly below
+\(1/4+(15/4)\cdot0.18=0.925\) for \(P\), and strictly below
+\(1/4+(15/4)\cdot0.048=0.43\) for \(Q\).
+The third mark is fixed. Multiplying the two bounds, allowing all
+six orders, gives the claim.
+\end{proof}

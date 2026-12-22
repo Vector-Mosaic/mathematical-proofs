@@ -12,6 +12,17 @@ abstract: "Lean formalizations and reproducible mathematical computations. Proje
 references:
   - type: unpublished
     status: preprint
+    title: "The average size of the 2-Selmer group of elliptic curves with two marked points"
+    authors:
+      - family-names: Sublette
+        given-names: Justin
+    notes: "With ChatGPT Astra 6.3 (Apeiros framework). Unconditional Lean 4 + Nanoda formalization and manuscripts, version 1."
+    year: 2026
+    month: 12
+    url: "https://github.com/Vector-Mosaic/mathematical-proofs/releases/tag/two-marked-selmer-v1"
+    license-url: "https://github.com/Vector-Mosaic/mathematical-proofs/blob/main/LICENSE"
+  - type: unpublished
+    status: preprint
     title: "Prime quadratic twists of minimal rank in prescribed local square classes"
     authors:
       - family-names: Sublette

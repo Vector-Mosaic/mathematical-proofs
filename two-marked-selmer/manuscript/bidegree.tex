@@ -1,0 +1,144 @@
+\clearpage
+\section[The determinant projection]{A determinant projection for the middle range}\label{sec:bidegree}
+
+Keep two slots of a tensor and take the determinant in the other two.
+This gives a form \(f\) of bidegree \((2,2)\) with nine coefficients
+of size at most \(8\|B\|_\infty^2\), by expansion. For a balanced
+pair of lines (every nonzero integral vector reducing into either
+line has length at least \(p^{0.49}\)), write the affine coordinates
+as \(x,y\). The line at infinity has a lift of length one. Let \(\Lambda_{xy}\) impose
+\[
+ f(x,y)=0\bmod p^2,\qquad f_x(x,y)=f_y(x,y)=0\bmod p .
+\]
+The derivative conditions make the first independent of the lifts.
+Translation gives index \(p^4\). The projected tensor of
+Proposition~\ref{endpoints:pair} meets these tests. In bases adapted
+to the complementary lines the matrix at \(x,y\) has entries divisible
+by \(\left(\begin{smallmatrix}p^2&p\\p&1\end{smallmatrix}\right)\)
+respectively, and the derivatives of its first entry vanish modulo \(p\).
+Changing the complementary bases back scales the determinant by a unit.
+
+\begin{proposition}\label{bidegree:poisson}
+For all real centres \(a_{xy}\in\R^9\) and \(U\ge0\),
+\begin{equation}\label{bidegree:bound}
+ \sum_{x,y\ {\rm balanced}}
+ \#\{f\in\Lambda_{xy}:\|f-a_{xy}\|_\infty\le U\}
+ \ll U^9/p^2+p^{5/2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Cover by \(O((1+U/\sqrt p)^9)\) boxes of radius \(\sqrt p\). Thus
+it suffices to take \(U=\sqrt p\), where the two terms agree. We count directly in a lattice of rank four. Its shortest
+basis vector will control the ambiguity in writing \(f\) as a
+quadratic form on the Segre surface.
+
+\paragraph{Lifting off the quadric.}
+Use coordinates \(z=(z_0,z_1,z_2,z_3)^t\) and put
+\(q(z)=z_0z_3-z_1z_2=\tfrac12 z^tJz\). Write
+\(2f=z^t A z\) on \(z=(1,y,x,xy)^t\), using an integral symmetric
+matrix \(A\) linear in the coefficients, with \(A_{03}=0\).
+Fix integral lifts and denote this vector by \(L\).
+The three congruences make \(AL\) orthogonal modulo \(p\) to
+\(L,L_x,L_y\). These are independent and \(JL\) spans their
+orthogonal complement. Its last coordinate is \(1\), so
+\(t\equiv-(AL)_3\bmod p\) is the unique shift in \([0,p)\) giving
+\[
+ D=A+tJ,\qquad DL=0\bmod p,\qquad L^tDL=0\bmod p^2.
+\]
+The last condition follows from \(q(L)=0\). Equivalently for our
+count, \(v^tDw\in p^2\Z\) for \(v,w\) in
+\(N=\Z L+p\Z^4\), of covolume \(p^3\).
+
+Take a basis \(v_1,\dots,v_4\) of \(N\) with ordered Euclidean lengths
+\(r_i\) and \(m=(\prod r_i)^{1/4}\asymp p^{3/4}\).
+Such a basis exists in any fixed dimension. Project off a shortest
+vector and lift a basis obtained inductively, reducing the parallel
+components to at most half the shortest length. This costs a factor
+at most \(2/\sqrt3\) in each lifted length, and projection divides
+the covolume by the shortest length.
+
+\paragraph{An example of the lift.}
+Take \(p=5,\ x=2,\ y=-2\) and \(f=(1+X^2)(1+Y^2)\).
+Here \((f,f_X,f_Y)(x,y)=(25,20,-20)\) and \(A=2I\).
+We have \(L=(1,-2,2,-4)^t\) and \(JL\equiv L\bmod5\), so \(t=3\).
+A shortest vector is \(v=(1,-2,2,1)^t\), by taking the nearest
+representatives of all four nonzero multiples of \(L\bmod5\).
+The value \(v^t(2I+3J)v=50\) is divisible by \(25\).
+This reducible example illustrates the lattice calculation alone.
+
+\paragraph{Counting the shifts.}
+There are at most \(O(r_1^2/p)\) intervals of length \(\sqrt p\)
+needed to cover the possible \(t\). Indeed \(v_1\bmod p\) spans
+\(L\) for large \(p\), since \(r_1\le m<p\).
+If \(q(v_1)=0\), the vector factors as the tensor product of two
+integral vectors, by taking a primitive generator of the column
+line of its rank-one array. Their lengths multiply to \(r_1\)
+and each is at least \(p^{0.49}\) by balance. This contradicts
+\(r_1\ll p^{3/4}\) for large \(p\).
+
+Thus \(d=|v_1^tJv_1|\) is a nonzero multiple of \(p\).
+As \(f,t\) vary, \(v_1^tDv_1\) ranges over an interval of length
+\(O(\sqrt p\,r_1^2+pd)\), giving \(O(d/p)\) possible multiples
+of \(p^2\) since \(r_1^2\ll p^{3/2}\). For each multiple the interval
+for \(t\) has length \(O(\sqrt p\,r_1^2/d)\). This proves the
+assertion since \(d\le r_1^2\).
+
+Within one interval each integer \(v_i^t D v_j/p^2\) varies by
+\(O(r_i r_j/m^2)\), and these integers determine \(D\), hence \(f\).
+Write \(s_i=r_i/m\), so \(s_1\le\cdots\le s_4\) and \(\prod s_i=1\).
+The count at this flag is \(O(\sqrt p\,\mathcal E)\), where
+\[
+ \mathcal E=s_1^2\prod_{i\le j}\max(1,s_i s_j),\qquad
+ \tau=\max(s_4,s_3s_4).
+\]
+Pair each off-diagonal product with its reciprocal.
+Since \(s_1s_2,s_1s_3\le1\), the off-diagonal part is
+\[
+ \frac{1}{s_1s_2}\,\frac{1}{s_1s_3}
+       \max\{s_1s_4,1/(s_1s_4)\}=\max(s_4,1/s_1)^2.
+\]
+For the diagonal take just the \(s_i>1\). Their product before
+squaring is \(\max(s_4,s_3s_4,s_2s_3s_4)=\max(\tau,1/s_1)\).
+Hence
+\[
+ \sqrt{\mathcal E}
+ =\max(s_4,1/s_1)\max(1,s_1\tau)
+ =\max(1/s_1,\tau,s_1s_4\tau)\le\tau^{5/3}.
+\]
+Indeed \(1/s_1=s_2s_3s_4\le(s_3s_4)^{3/2}\)
+and \(s_1^3s_4\le1\).
+
+\paragraph{Incidences.}
+For \(X\ge1\) we claim
+\begin{equation}\label{bidegree:short}
+ \#\{(x,y):\tau\ge X\}\ll p^2/X^4
+\end{equation}
+among the balanced flags. This finishes the proof by dyadic summation,
+since \(10/3<4\). We may take \(X\) larger than an absolute constant.
+
+If \(s_4\ge X\), the signed triple minors of \(v_1,v_2,v_3\)
+divided by \(p^2\) give a nonzero integral normal of length
+\(\ll p^{1/4}/X\). Divisibility follows from \(v_i\in N\).
+Each such normal gives a nontrivial bilinear equation on \(L\)
+modulo \(p\), hence \(O(p)\) flags. This costs \(O(p^2/X^4)\).
+
+If \(s_3s_4\ge X\), put \(B=\sqrt p/X\). The plane spanned by
+\(v_1,v_2\) has a pair of independent integral vectors of area at
+most \(r_1r_2/p\ll B\). Indeed replace \(v_2\) by
+\((v_2-kv_1)/p\) with suitable integral \(k\). Reducing the resulting
+lattice as above gives basis lengths with product \(O(B)\).
+There are \(O(B^4)\) possible planes. To see this, if the shorter
+length is dyadically \(A_0\ll\sqrt B\), there are
+\(O(A_0^4(B/A_0)^4)\) pairs in the two length bounds. Each plane
+supplies \(\gg B/A_0^2\) such pairs, allowing a fixed enlargement
+of the second bound, by adding multiples of the shorter vector
+to the longer. Summing \(O(B^3 A_0^2)\) gives the assertion.
+
+Each such reduced basis remains independent modulo \(p\), since its area
+is \(O(B)<p\), and the reduced line in projective space contains \(L\).
+The restriction of \(q\) to this basis has coefficients \(O(B^2)<p\).
+It is nonzero over \(\Z\) since \(q(v_1)\ne0\), hence also modulo \(p\). Thus the line meets the quadric in at most
+two points modulo \(p\). Each gives at most one flag, proving
+\eqref{bidegree:short}. The finitely many small primes are harmless.
+\end{proof}

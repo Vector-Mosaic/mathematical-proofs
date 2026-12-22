@@ -1,0 +1,334 @@
+\section{Large nodal primes via distinguished tensors}\label{sec:distinguished}
+
+Here we count ordered labels. Section~\ref{sec:fields} will bound the
+Selmer weight of each label using the saving in the field discriminant
+at a nodal prime. The key to the count is a slice of an integral
+tensor. One small weighted entry confines a reduced fraction to an interval
+comparable in length to the spacing between possible fractions.
+
+\begin{proposition}\label{distinguished:bound}
+Fix a good cylinder as in Section~\ref{sec:family}. For \(T=H^t\),
+\(2.16\le t\le3.5\), let \(\mathcal A(T)\) consist of the labels in
+\(\mathcal F(H)\) in this cylinder admitting a prime \(T\le p<2T\)
+with \(p^2\mid\Delta\) for which \(g\bmod p\) has a double and a
+simple root. Then uniformly
+\begin{equation}\label{distinguished:eq1}
+ \#\mathcal A(T)\ll \frac{H^8}{T}
+     \max\{1,T^2/H^5\}(\log(2H))^7.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose one such prime for each label. We first construct an integral
+tensor from which we can recover the label without knowing the prime.
+Reduction will give many distinct records for each label, all with
+controlled entries. We count the possible slices of these records
+and then their lifts to tensors.
+
+\paragraph{The integral tensor.}
+Use column vectors \(e_1,e_2\) in four ordered slots, indexing a
+coefficient by the set of slots occupied by \(e_2\). Interchange
+\(e_1,e_2\) in the first slot of \(B_0\) in \eqref{orbits:arrays} to
+obtain the distinguished tensor \(C\) of \cite[\S9.1, (57)]{BH}.
+Its only possibly nonzero coefficients are
+\[
+ C_1=1,\quad C_{jk}=1,\quad C_{234}=a,\quad
+ C_{1jk}=-r_i,\quad C_{1234}=b,\qquad \{i,j,k\}=\{2,3,4\}.
+\]
+The interchange has determinant \(-1\). By \eqref{orbits:invariants}
+the invariant map takes the value \(\pi(C)=(-a,-b,r,s)\)
+throughout the \(\SL_2(\R)^4\)-orbit of \(C\).
+In particular the orbits for distinct ordered labels are disjoint.
+
+We may assume \(H\) large enough that \(p>2H^2\) and \(p>3\).
+For clarity, under \(p\mid\Delta\) the root condition is equivalent
+to \(p\nmid c_4(E_A)\). Indeed, writing
+\(4g(X)=4X^3+c_2X^2+c_1X+c_0\), we have
+\(c_4(E_A)=c_2^2-12c_1\). For roots \(u,u,v\) modulo \(p\) this is
+\(16(u-v)^2\). The repeated root is fixed by Frobenius.
+Lift it to an integer, again called \(u\). In
+\(g(u+X)=X^3+cX^2+dX+e\) we have \(p\nmid c\), \(p\mid d,e\)
+in \(\Z_{(p)}\). The discriminant is congruent to \(-4c^3e\)
+modulo \(p^2\), so \(p^2\mid e\). The \(r_i\) are distinct by
+Lemma~\ref{family:strict}. Each nonzero difference has absolute
+value at most \(2H^2<p\), so they remain distinct modulo \(p\).
+If \(u\equiv r_i\bmod p\), then \(au+b\equiv0\bmod p\) and
+\(g'(u)\equiv(r_i-r_j)(r_i-r_k)\not\equiv0\bmod p\), a contradiction.
+
+Put \(z=(au+b)/2\). Then
+\(\prod_{i>1}(r_i-u)\equiv z^2\bmod p^2\), so \(z\) is a unit at \(p\).
+Choose integers \(v_1=u\) and \(v_i\equiv z/(r_i-u)\bmod p^2\) for
+\(i>1\). Write
+\[
+ D(d)=\operatorname{diag}(d,d^{-1}),\qquad
+ U(v)=\begin{pmatrix}1&0\\v&1\end{pmatrix}.
+\]
+For \(C'=(\bigotimes_i U(v_i))C\), expansion gives
+\[
+ \begin{aligned}
+ C'_{1jk}&=-r_i+u+v_jv_k\equiv0 &&\pmod{p^2},\\
+ C'_{234}&=a+\sum_{i>1}v_i\equiv g'(u)/z\equiv0 &&\pmod p,\\
+ C'_{1234}&=b+au+\sum_{i>1}(u-r_i)v_i+v_2v_3v_4
+            \equiv 2z-3z+z=0 &&\pmod{p^2}.
+ \end{aligned}
+\]
+For the middle congruence the derivative of the product in \(g\)
+at \(u\) is congruent to \(z\sum_{i>1}v_i\) modulo \(p\).
+Set \(\rho=\sqrt p\). The diagonal action \(\bigotimes_iD(\rho)\)
+multiplies a coefficient indexed by \(I\) by \(p^{2-|I|}\).
+The congruences therefore make \(B=(\bigotimes_iD(\rho))C'\)
+integral. Its first \(e_1\)-slice is
+\begin{equation}\label{distinguished:eq2}
+ T_0=\sum_{i=2}^4 e_1^{(i)}\otimes e_2^{(j)}\otimes e_2^{(k)}
+       +m_0\,e_2\otimes e_2\otimes e_2,\qquad m_0=C'_{234}/p,
+\end{equation}
+where superscripts indicate placement in the original slot order.
+
+\paragraph{Row reduction.}
+Set
+\[
+ R=\sqrt H,\qquad h_0=\sqrt T/H,\qquad L=Rh_0,\qquad
+ d_1=H,\quad d_2=d_3=d_4=R.
+\]
+The tensor \(C_0=(\bigotimes_iD(d_i))C\) has entries bounded by \(R\).
+Indeed the listed entries become \(R,R,a/R,-r_i/R^3,b/R^5\).
+With \(g_i=D(\rho)U(v_i)D(d_i)^{-1}\) we have
+\begin{equation}\label{distinguished:eq3}
+ B=(\bigotimes_i g_i)C_0,\qquad
+ \|g_1^\top e_1\|=\rho/H,\qquad
+ \|g_i^{-1}e_2\|=\rho/R\quad(i>1).
+\end{equation}
+We use Euclidean lengths in reducing the rows and the maximum
+absolute entry for the subsequent bounds.
+
+Choose \(\gamma_i\in\SL_2(\Z)\) and dyadic \(s_i\ge1\) such that
+\(M_i=D(s_i)\gamma_i g_i\) and \(M_i^{-1}\) have bounded entries.
+Indeed, a shortest nonzero row of the lattice \(\Z^2g_i\), of length
+\(\lambda\), is primitive. Complete it to a positively oriented basis
+and subtract an integral multiple of it from the second row to make
+the parallel component of that row at most \(\lambda/2\) in length.
+The perpendicular component has length \(1/\lambda\), since the
+covolume is one. Thus \(\lambda^2\le\lambda^2/4+1/\lambda^2\),
+so \(\lambda\ll1\). Taking \(s_i\asymp1/\lambda\) bounds both
+rescaled rows. The determinant is one, giving the inverse bound.
+
+\paragraph{Bounding the last three scales.}
+Write the first row of \(\gamma_i\) as \((\ell_i,a_i)\).
+For \(i>1\) put \(X=p\ell_i+v_i a_i\) and \(Y=a_i\). These integers
+are not both zero, and the first row of \(M_i\) is
+\[
+ \left(\frac{s_iX}{\rho R},\frac{s_i RY}{\rho}\right).
+\]
+Consider the homogeneous discriminant of the residual quadratic
+following Lemma~\ref{family:strict},
+\[
+ Q_i(X,Y)=(X^2+aXY-r_iY^2)^2
+          -4Y^2(r_jr_kY^2+r_iX^2-bXY).
+\]
+It has no rational projective zero. We show that \(p^2\mid Q_i(X,Y)\)
+for our pair. Translating the residual quadratic by \(u\) gives
+\[
+ \begin{aligned}
+ Q_i(X,Y)&=\big((2u+r_i)Y^2-X^2-aXY\big)^2-4Y^2 E_i(X,Y),\\
+ E_i(X,Y)&=(u-r_j)(u-r_k)Y^2-2zXY+(r_i-u)X^2.
+ \end{aligned}
+\]
+Modulo \(p^2\) we have
+\(E_i(X,Y)\equiv(r_i-u)(X-v_iY)^2\equiv0\).
+The expression being squared in the first line is divisible by \(p\),
+since \(X\equiv v_iY\bmod p\) and
+\[
+ v_i^2+av_i\equiv-v_i(v_j+v_k)
+ \equiv 2u-r_j-r_k=2u+r_i\pmod p .
+\]
+This proves the divisibility, including when \(Y=0\).
+Now \(|X|\ll \rho R/s_i\), \(|Y|\ll\rho/(R s_i)\).
+Substituting into the quartic and using
+\(|a|\le R^2,\ |b|\le R^6,\ |r_i|\le R^4\) gives
+\[
+ p^2\le |Q_i(X,Y)|\ll \rho^4 R^4/s_i^4.
+\]
+Thus \(s_i\ll R\). Replacing \(s_i\) by the largest dyadic number
+at most \(\min(s_i,R)\) changes it by a bounded factor, so we may
+assume \(1\le s_i\le R\) for \(i>1\).
+
+\paragraph{Multiplicity of records.}
+Record the integral tensor \(V_*=(\bigotimes_i\gamma_i)B\) and
+the primitive columns \(x=\gamma_1^{-\top}e_1\),
+\(y_i=\gamma_i e_2=(a_i,b_i)^\top\) for \(i>1\). Then
+\begin{equation}\label{distinguished:eq4}
+ \|(\bigotimes_iD(s_i))V_*\|\ll R,\qquad
+ \|D(1/s_1)x\|\asymp h_0,\qquad
+ \|D(s_i)y_i\|\asymp L .
+\end{equation}
+Indeed the weighted tensor is \((\bigotimes_i M_i)C_0\).
+Applying \(M_1^\top\) and \(M_i^{-1}\) to the respective weighted
+vectors gives \(g_1^\top e_1\) and \(g_i^{-1}e_2\) in
+\eqref{distinguished:eq3}. Both \(h_0\ge H^{0.08}\) and \(L\)
+tend to infinity uniformly. Thus \(x_2\ne0\) and each \(a_i\ne0\),
+since otherwise the corresponding primitive vector would have
+weighted length at most one. In particular \(s_1\ll h_0\).
+
+Fix one such reduction per label. In each of the last three slots,
+replace \(\gamma_i\) by \(U(n_i)\gamma_i\) for any integer
+\(0\le n_i\le s_i^2\). The bounds \eqref{distinguished:eq4} persist
+up to absolute factors since
+\(D(s_i)U(n_i)D(s_i)^{-1}=U(n_i/s_i^2)\).
+The replacement sends \(b_i\) to \(b_i+n_i a_i\), keeping \(a_i\)
+fixed. As \(a_i\ne0\), this gives at least \(s_2^2s_3^2s_4^2\)
+distinct records \((x,y_2,y_3,y_4,V_*)\) per label at the same shape.
+All changes from \(C\) have determinant one in every slot, so \(V_*\)
+recovers the original ordered label. Hence these records are disjoint
+across labels.
+
+\paragraph{One short slice.}
+At fixed shape the bounds on \(x\) allow
+\(O((1+h_0s_1)(1+h_0/s_1))=O(h_0^2)\) choices.
+Contract \(V_*\) in the first slot with \(x^\top\). As
+\(x^\top\gamma_1=e_1^\top\), equation~\eqref{distinguished:eq2}
+gives the slice
+\[
+ T'=\sum_{i=2}^4 w_i^{(i)}\otimes y_j^{(j)}\otimes y_k^{(k)}
+         +m_0\,y_2\otimes y_3\otimes y_4,\qquad
+ w_i=\gamma_i e_1,\quad \det(w_i,y_i)=1 .
+\]
+Here and below the columns are those after the shears. Write
+\(\widehat y_i=D(s_i)y_i\) and similarly for \(w_i\).
+The weighted slice \(\widehat T'=(\bigotimes_{i>1}D(s_i))T'\)
+is the contraction of the weighted tensor in
+\eqref{distinguished:eq4} with \(D(1/s_1)x\), so
+\(\|\widehat T'\|\ll Rh_0=L\).
+
+Choose dyadic \(A_i\) with \(1\le A_i\le |a_i|<2A_i\).
+Then \(A_i\ll L/s_i\) and \(|b_i|\ll Ls_i\). Let \(\lambda\)
+index a largest \(A_i\), breaking ties by slot order. In the other
+two slots fix once and for all an integral completion \(w_i\) for
+each \(y_i\). Changing a completion adds an integral multiple of
+\(y_i\), since \((w_i,y_i)\) is a unimodular basis. Absorb both
+changes and the term with \(m_0\) into the completion \(w_\lambda\).
+Thus the slice is the sum of the three displayed tensor products
+with these new columns and no extra term.
+
+In each slot select a coordinate of \(\widehat y_i\) of largest
+absolute value, breaking ties in favour of the first. Write
+\(w_i=(m_i,f_i)^\top\) for the new completions, and put
+\[
+ \tau_i=
+ \begin{cases}
+ m_i/a_i & \text{if the first coordinate is selected},\\
+ f_i/b_i & \text{if the second is selected}.
+ \end{cases}
+\]
+The selected entry of \(\widehat T'\) is the product of the three
+selected coordinates times \(\tau_2+\tau_3+\tau_4\).
+Each selected coordinate has absolute value \(\asymp L\). Consequently
+\[
+ |\tau_2+\tau_3+\tau_4|\ll L^{-2}.
+\]
+The denominator in either selected ratio is nonzero. In the
+second case \(|b_i|\gg Ls_i\) and \(m_i b_i-a_i f_i=1\), so
+\[
+ \left|\frac{m_i}{a_i}-\tau_i\right|
+ =\frac{1}{|a_i b_i|}\ll\frac{1}{A_i Ls_i}.
+\]
+
+\paragraph{Spacing of the remaining fraction.}
+Fix the two \(y_i\) with \(i\ne\lambda\). Their completions, hence
+their selected ratios, are now fixed. With \(A=A_\lambda\), the
+actual fraction \(m_\lambda/a_\lambda\) lies in an interval centred at
+\(-\sum_{i\ne\lambda,\,i>1}\tau_i\) of length
+\[
+ O\big(L^{-2}+1/(A Ls_\lambda)\big)=O(A^{-2}).
+\]
+Two distinct such fractions differ by at least \(1/(4A^2)\) by
+cross multiplication. Thus only \(O(1)\) fractions are possible.
+The determinant condition makes each fraction reduced, so each
+gives at most two signed pairs \((m_\lambda,a_\lambda)\).
+For a fixed pair the equation
+\(m_\lambda b_\lambda-a_\lambda f_\lambda=1\) confines
+\(b_\lambda\) to a single residue class modulo \(|a_\lambda|\)
+and determines \(f_\lambda\) from \(b_\lambda\). This leaves
+\(O(1+Ls_\lambda/A)=O(Ls_\lambda/A)\) choices even when
+\(|a_\lambda|=1\). In particular this bound includes the freedom
+in the completion that absorbed \(m_0\).
+
+Each of the other two vectors has \(O(A_iLs_i)\) choices.
+The columns determine \(T'\), so for this triple of dyadic bins
+the number of possibilities for \((y_2,y_3,y_4,T')\) is
+\[
+ \ll L^3s_2s_3s_4\,\frac{A_2A_3A_4}{(\max_{i>1} A_i)^2}.
+\]
+The fraction is at most \(\min_{i>1} A_i\ll L/\max_{i>1}s_i\).
+There are \(O(\log(2H))\) bins per slot. Summing gives, for each \(x\),
+\begin{equation}\label{distinguished:eq5}
+ \#\{(y_2,y_3,y_4,T')\}
+ \ll L^4\frac{s_2s_3s_4}{\max_{i>1}s_i}(\log(2H))^3 .
+\end{equation}
+
+\paragraph{Lifting the slice.}
+The entries of \(V_*\) form eight integral pairs \(v\), one for
+each choice of coordinates in the last three slots.
+Each pair satisfies \(x^\top v=t'\) for the corresponding entry
+\(t'\) of \(T'\). Since \(x\) is primitive, the difference of any
+two solutions is an integral multiple of \((x_2,-x_1)^\top\).
+Indeed if \(x^\top w=1\) and \(x^\top\delta=0\), the multiplier
+for \(\delta\) is \(w_2\delta_1-w_1\delta_2\).
+The larger coordinate in absolute value of
+\(D(s_1)(x_2,-x_1)^\top\) has size \(\asymp h_0\)
+by \eqref{distinguished:eq4}. Distinct solutions are therefore
+separated by \(\gg h_0\) in that weighted coordinate.
+
+If the last three coordinates have combined weight
+\(\prod_{i=2}^4 s_i^{-\sigma_i}\), the two entries of \(D(s_1)v\)
+are both \(O(R\prod_{i=2}^4 s_i^{\sigma_i})\).
+The eight sign choices occur once each. Multiplying the eight
+interval counts gives at most a constant times
+\[
+ \prod_{\sigma\in\{\pm1\}^3}
+   \left(1+\frac{R}{h_0}\prod_{i=2}^4 s_i^{\sigma_i}\right)
+\]
+lifts, including intervals shorter than the spacing.
+Multiply by \eqref{distinguished:eq5} and the count of \(x\), then
+divide by \(s_2^2s_3^2s_4^2\), the lower bound on records per label.
+Factoring out \((R/h_0)^8\) from the product and pairing opposite
+signs uses \(\prod_\sigma\prod_{i=2}^4 s_i^{\sigma_i}=1\).
+Since \(h_0^2L^4(R/h_0)^8=H^8/T\), the number of labels in one
+shape is
+\[
+ \ll\frac{H^8}{T}\frac{(\log(2H))^3}{s_2s_3s_4\max_{i>1}s_i}
+ \prod_{\sigma}\max\left(1,\frac{h_0}{R}\prod_{i=2}^4s_i^{\sigma_i}\right).
+\]
+
+\paragraph{Summation over shapes.}
+Let \(\alpha\ge\beta\ge\gamma\) be the three numbers
+\(\log_H s_i\) for \(i>1\) in decreasing order. Each lies in
+\([0,1/2]\). Put \(b_0=(3-t)/2\), so \(h_0/R=H^{-b_0}\).
+With \(v_+=\max(v,0)\) and \(P_b(v)=(v-b)_++(-v-b)_+\),
+the product divided by the shape denominator is \(H^\Phi\), where
+\[
+ \Phi=\sum_{\eta,\theta=\pm1}
+ P_{b_0}(\alpha+\eta\beta+\theta\gamma)-2\alpha-\beta-\gamma.
+\]
+At \(b=1/4\) we have
+\[
+ \begin{aligned}
+ P_b(\alpha+\beta\pm\gamma)&\le\alpha/2+\beta\pm\gamma,\\
+ P_b(\alpha-\beta\pm\gamma)&\le(\alpha-\beta+\gamma)/2 .
+ \end{aligned}
+\]
+The first bound follows from \(\alpha\le1/2\) and
+\(\beta\ge\gamma\). For the second, use
+\(|\alpha-\beta\pm\gamma|\le\alpha-\beta+\gamma\le1/2\)
+and \(P_{1/4}(v)\le |v|/2\) on this interval.
+The four bounds sum to \(2\alpha+\beta+\gamma\).
+
+For \(b\ge-1/4\) we have
+\(P_b(v)\le P_{1/4}(v)+(1/4-b)_+\).
+Indeed, if both positive parts contribute, their sum is
+\(-2b\le1/4-b\). Otherwise the bound follows from
+\(P_b(v)=(|v|-b)_+\).
+Since \(t\le 3.5\), this applies at \(b_0\), yielding
+\(\Phi\le (1-4b_0)_+=(2t-5)_+\).
+Finally \(s_1\ll h_0\) and \(s_i\le R\) for \(i>1\), so there are
+\(O((\log(2H))^4)\) shapes. This proves \eqref{distinguished:eq1}.
+\end{proof}

@@ -1,0 +1,201 @@
+\clearpage
+\section[Two representatives]{Two small representatives of one rational class}\label{sec:endpoints}
+
+A prime square in the discriminant usually gives a second integral
+representative. Making \emph{both} representatives small will force
+four lines modulo $p$ to have no short integral lifts. This is the
+restriction we need for the lattice count.
+
+Write $\Delta_V=\Disc F_i=256\Delta(\pi(B))$ for the common quartic
+discriminant, of degree $24$ in $B$. For our scaled labels it is
+$256M^{12}\Delta$. Write $c_I$ for the coefficient obtained by taking
+the second basis vector in just the slots of $I$. A \emph{singular
+flag} is a point of $(\PP^1)^4$ where the form and its four first
+derivatives vanish. Centring the bases there sets the constant and
+the four singleton coefficients to zero.
+
+\subsection{The local change of basis}
+
+\begin{lemma}\label{endpoints:open}
+In characteristic zero or sufficiently large characteristic,
+the hypersurface $\Delta_V=0$ consists of tensors with a geometric
+singular flag. Off its singular locus $Z$ on the hypersurface each quartic has one double root and
+two simple roots. The double roots form the unique singular flag,
+with nonsingular Hessian. In bases centred there, all six pair
+coefficients are nonzero and $d\Delta_V$ is a nonzero multiple of
+$dc_\varnothing$.
+\end{lemma}
+
+\begin{proof}
+Work over an algebraic closure. A trilinear slice has zero Cayley
+discriminant exactly when it has a tangency. Indeed, at a repeated
+root of the determinant of its matrix pencil, the left and right
+null vectors kill the transverse pairing by the adjugate formula
+in rank one. In rank zero choose two nonzero vectors killing the
+transverse pairing. The converse follows by the same determinant
+derivative test, which also covers the identically zero determinant.
+
+At a tangency the cube discriminant formula gives differential
+$4c_{23}c_{24}c_{34}\,dc_\varnothing$ for the slice in slots $2,3,4$.
+Hence a singular flag gives a repeated root of every quartic.
+Conversely, slice at a repeated root of $F_1$ and centre at a
+tangency of that cube. If the displayed product is nonzero, the
+repeated-root condition says the transverse slice vanishes there.
+If, say, $c_{23}=0$, fixing slot four at the first vector annihilates
+the cube. The derivatives in slots one and four are now two bilinear
+forms in slots two and three. They have a common projective zero
+since the determinant of their rows is a binary quadratic. Either
+way we have a singular flag.
+
+Section~\paperref{sec:compare} proves that $Z$ has codimension at
+least two. Off $Z$ no quartic can have a triple root or two double roots.
+After moving a nonroot to infinity, the Sylvester matrix with the
+derivative would have corank at least two, killing the discriminant
+differential. The zero quartic is excluded by homogeneity. Thus the
+double roots determine the flag. With the root at zero, the quartic
+discriminant has differential proportional to variation of the
+constant term, by its formula. Composing with the cube differential
+above in every slot gives the assertions about $dc_\varnothing$
+and the six pairs. Finally the
+Hessian $(c_{ij})$, with zero diagonal, has determinant equal to the
+$x^2$ coefficient in $F_1(1,x)$. Both expand to
+$a^2+b^2+c^2-2ab-2ac-2bc$ for
+$(a,b,c)=(c_{12}c_{34},c_{13}c_{24},c_{14}c_{23})$. It is nonzero
+since the root is exactly double.
+\end{proof}
+
+\begin{lemma}\label{endpoints:nodal}
+Let $B$ be a regular integral tensor over $\Z_p$ and take $p$
+sufficiently large with $\bar B\notin Z(\F_p)$ and
+$p^2\mid\Delta_V(B)$. Then the cubic $g$ has a double and a simple
+root modulo $p$, and $B$ vanishes modulo $p^2$ on any lifts of
+the singular flag.
+\end{lemma}
+\begin{proof}
+A triple root of the cubic would kill the discriminant
+differential even after composition with $\pi$, by the formula
+$-4a^3-27b^2$ for $X^3+aX+b$. The unique singular flag is rational
+over $\F_p$. Complete any lifts to unimodular bases. Setting the constant
+and singletons to zero gives a tensor of discriminant zero. The
+first-order expansion back to $B$ thus gives
+$\Delta_V(B)\equiv u c_\varnothing\bmod p^2$ with $u$ a unit,
+by Lemma~\ref{endpoints:open}. This proves the last assertion.
+\end{proof}
+
+\subsection{Uniform bounds for the discarded orbits}
+
+Work with real-soluble tensors in our height range with
+$\Delta\ne0$ and distinct marked abscissas. An integral orbit
+means a $G(\Z)$-orbit, irreducible when none of its
+quartics has a rational root. We count these orbits without weights
+and divide by $R^{16}=H^8$, where $R=\sqrt H$.
+
+\begin{lemma}\label{endpoints:body}
+For $1\le L\le R$ we can select representatives of norm $\ll RL$
+for all irreducible orbits except a set of normalized size
+$O(L^{-1}+R^{-1}\log^4(2R))$. 
+\end{lemma}
+\begin{proof}
+Write a representative as $Rgv$ with $v$ bounded by
+Lemma~\paperref{local:lift}. Normalize the four matrices of $g$ to
+absolute determinant one by scalars of product one. In each row
+lattice take a shortest vector of length $\ell$ and complete to
+a basis of the original orientation, reducing the parallel component
+of the second vector to at most $\ell/2$. Since
+$\ell^2\le\ell^2/4+\ell^{-2}$, the lengths are $O(s_i^{-1}),O(s_i)$
+for dyadic $s_i\asymp1/\ell$, $s_i\ge1$. These are integral basis
+changes on the left. Put
+\[
+ D=\prod_i s_i,\qquad
+ |c_I|\ll U_I=\frac R D\prod_{i\in I}s_i^2,\qquad
+ \prod_I U_I=R^{16}.
+\]
+Adding $0,\ldots,s_i^2-1$ times the first row to the second in
+each slot preserves these bounds. The resulting $D^2$ tensors are
+distinct since a nontrivial shear has infinite order and the
+stabilizer is finite. Thus divide box counts in each block by $D^2$.
+
+When $c_\varnothing\ne0$ all widths are $\gg1$. Blocks with $D>L$
+cost $\ll\sum_{D>L}D^{-2}\ll L^{-1}$ after normalization, since
+$\sum D^{-1}<\infty$ over dyadic tuples. For $D\le L$ all entries are $O(RL)$.
+
+Discard the cusp $c_\varnothing=0$. Here if $c_i=c_j=0$, the
+quartic in either remaining slot at its first vector equals
+$(c_{ij}c_k)^2$, with $k$ the unused slot, by the cube formula.
+It is nonzero by irreducibility. Thus at most two singletons vanish,
+and their pair is nonzero if two do. The shears preserve these
+conditions. Every width except those deleted for the forced zeros
+is $\gg1$ by inclusion of indices. For zero, one or two vanishing
+singletons, deleting those widths and $U_\varnothing$, then
+dividing by $D^2$, bounds the orbit count up to constants by
+\[
+ R^{15}/D,\qquad R^{14}/s_i^2,\qquad
+ R^{13}D/(s_i^2s_j^2)\ll R^{14},
+\]
+the last bound using $U_{\{i,j\}}\gg1$. There are
+$O(\log^4(2R))$ blocks since the leading quartic values are
+nonzero integers of size $O((R/s_i)^4)$ by covariance.
+\end{proof}
+
+We use Bhargava's geometric sieve \cite[Thm.~3.3]{Bha}. For a fixed
+closed locus $X\subset\mathbb A^{16}_\Q$ of codimension at least
+$k\ge2$, take its closure over $\Z$. For $Y\ge2$, $U\ge1$ it gives
+\begin{equation}\label{endpoints:sieve}
+ \#\{B\in V(\Z):\|B\|_\infty\le U,\,
+       \bar B\in X(\F_p)\text{ for some prime }p>Y\}
+ \ll_X U^{16}Y^{1-k}+U^{17-k}.
+\end{equation}
+Changing the model affects only finitely many fixed primes.
+
+\subsection{Balance}
+
+\begin{proposition}\label{endpoints:pair}
+Fix $0<\beta\le1/7$ and $0<\rho\le\beta/10^5$. Discard
+irreducible rational classes of normalized count $O(H^{-\rho})$.
+Every remaining class admitting an integral representative has one
+$B$ of size $O(RH^\rho)$ with the following property for every
+$p>H^\beta$ with $p^2\mid\Delta_V(B)$. There is a singular flag
+modulo $p$ on whose lifts $B$ vanishes modulo $p^2$. Each nonzero
+integral vector reducing into any of its four lines has Euclidean
+length at least $p^{0.49}$.
+\end{proposition}
+\begin{proof}
+Use Lemma~\ref{endpoints:body} with $L=H^\rho$. Discard
+representatives reducing into $Z$ at any $p>H^\beta$. In the box
+of radius $O(RH^\rho)$ the additional normalized cost, by
+\eqref{endpoints:sieve} with $k=2$, is
+$O(H^{16\rho-\beta}+H^{15\rho-1/2})=O(H^{-\rho})$.
+Discard also those with $|\Delta_V|<H^{12-480\rho}$. On each lattice
+line parallel to a fixed primitive direction with nonzero discriminant
+the polynomial has degree $24$ and fixed nonzero leading coefficient.
+A point discarded lies within $O(H^{1/2-20\rho})$ of a complex root
+in the line parameter. Completing the direction to a basis gives
+$O((RH^\rho)^{15})$ lines, so the normalized cost is $O(H^{-5\rho})$.
+
+Discard a rational class if \emph{any} of its integral orbits was
+discarded. This costs at most the number of discarded integral
+orbits. Take any selected $B$ in a surviving class. For each prime
+as above use Lemma~\ref{endpoints:nodal} and take a matrix $M_i$
+whose rows form a basis of the inverse image of the corresponding
+line in $\Z^2$, oriented to have determinant $p$. Then
+\[
+ B'=p^{-2}(M_1\otimes M_2\otimes M_3\otimes M_4)B
+\]
+is integral. Indeed, each row is a multiple of a fixed lift plus
+$p$ times another vector. The value on the lifts is divisible by
+$p^2$, and terms with just one factor $p$ gain another by singularity.
+Absorbing $p^{-2}$ into one matrix gives determinant product one,
+so $B'$ belongs to the same rational class. Make $B'$ its selected
+representative by composing on the left with integral basis changes,
+using the lift from $G(\Z)$ to $G'(\Z)$. This preserves the row
+lattices and $|\det M_i|=p$.
+
+Divide both tensors by $R$. Their quartics have size
+$O(H^{4\rho})$ and discriminant of absolute value at least
+$H^{-480\rho}$. By covariance and Lemma~\paperref{endpoints:quartic},
+$\|M_i\|\ll\sqrt p\,H^{126\rho}$. Any nonzero row combination $v$
+has $vM_i^{-1}$ integral and nonzero, hence
+$\|v\|_2\gg p/\|M_i\|\gg\sqrt p\,H^{-126\rho}$. This exceeds
+$p^{0.49}$ uniformly for large $H$, since $p>H^\beta$ and
+$126\rho<\beta/100$.
+\end{proof}

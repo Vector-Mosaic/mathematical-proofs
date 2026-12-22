@@ -1,0 +1,79 @@
+\clearpage
+\section[Primes omitted by the sieve]{What happens at an omitted prime?}\label{s:late}
+
+Call a vector \emph{regular} if \(d\pi\) is onto.
+Write \(B^1=B\setminus D_{\rm sing}\), allowing one ordinary node.
+For \(p>P\) keep only regular reductions with invariant in \(B^1\).
+
+\begin{lemma}[Regular representatives]\label{s:regular}
+Let \(p\nmid N\), \(R=\Z_p\), \(K=\Q_p\) and \(k=\F_p\).
+Let \(c\in B^1(R)\) with generic point in \(\brs(K)\), and put
+\(L_p=V_c^{\mathrm{reg}}(R)\).
+For \(v\in V_c(K)\) we have
+\(m_p(v,L_p)\le\#J_c[2](K)\le4\).
+If \(p^2\nmid\Delta\), every integral representative is soluble
+and the multiplicity is at most one.
+\end{lemma}
+\begin{proof}
+The last assertion is \cite[Theorem~7.17]{Laga}. For the first use
+the étale surjection \cite[\S7.2]{Laga}
+\[
+ G_R\longrightarrow V_c^{\mathrm{reg}},\qquad
+ g\longmapsto g\kappa(c)
+\]
+with commutative étale stabilizer \(\mathcal H\), the two-torsion
+of the relative generalized Jacobian. At a node the number of its
+geometric points may drop. We use only \(h=\#\mathcal H(k)\).
+
+There are at most \(h\) orbits over \(k\). Indeed their transporter
+classes inject into \(H^1(k,\mathcal H_k)\), the cokernel
+of Frobenius minus one on \(\mathcal H(\bar k)\), of the same
+size \(h\) as the kernel. Each such orbit lifts to at most one
+integral orbit by Hensel on the étale scheme of transporters.
+
+Each stabilizer is isomorphic to \(\mathcal H\), since conjugation
+by \(\mathcal H\) is trivial. It has \(h\) integral points by Hensel
+and separatedness. Each integral orbit inside \(G(K)v\) therefore
+contributes \(\#J_c[2](K)/h\) cosets, proving the bound.
+\end{proof}
+
+\subsection{The cost of discarding representatives}
+
+Let \(Z\subset V\) be the closed set where \(d\pi\) is not onto
+or the invariant lies in \(D_{\rm sing}\). It has codimension at
+least two. To see this, a divisorial component of the rank failure
+locus would be fixed by the connected group \(G\).
+Its irreducible equation is invariant, since \(G\) has no
+characters. It would therefore be a nonconstant polynomial in
+the invariants, vanishing somewhere on the Kostant section.
+But \(\pi\kappa=1_B\) forces full rank along the section.
+On the remaining smooth locus of \(\pi\), the inverse image of
+\(D_{\rm sing}\) has codimension at least two since \(D\) is reduced.
+
+\begin{lemma}\label{s:waste}
+Among \(v\in\lat\) with \(\|v\|\ll_w X\), discard
+those reducing into \(Z\) at any \(p>P\) or with \(p^2\)
+dividing the discriminant at any \(P<p\le \sqrt X\).
+This costs \(O_{M,w}(X^{16}/P+X^{15}\sqrt X)\) vectors.
+\end{lemma}
+\begin{proof}
+In the box of \(Mv\) choose two coprime integral polynomials
+vanishing on \(MZ\). This is possible by avoiding the factors of
+the first in choosing the second. In a generic integral basis their
+leading coefficients in the last variable are nonzero constants,
+and their resultant in the other variables is nonzero.
+It vanishes at \(O(X^{14})\) bases by induction on the variables.
+At all other bases its size is \(O(X^C)\) for some fixed \(C\),
+so only boundedly many primes above \(\sqrt X\) divide it.
+Each leaves \(O(1+X/p)=O(\sqrt X)\) last coordinates,
+so these primes cost \(O(X^{15}\sqrt X)\) in all.
+
+For smaller primes the same resultant argument modulo \(p\) bounds
+the bad proportion by \(O(p^{-2})\). Outside \(Z\), the pullback
+of the discriminant has nonzero differential at every zero, so
+exactly a fraction \(1/p\) of the lifts of each zero vanish modulo
+\(p^2\). The zeros themselves have proportion \(O(1/p)\).
+All statements hold outside fixed primes by clearing denominators.
+Since \(p^2\le X\), covering the box by complete residue blocks
+costs a bounded factor. Sum \(O(p^{-2})\) over \(p>P\).
+\end{proof}

@@ -1,0 +1,148 @@
+\clearpage
+\section{Two estimates for cubic class groups}\label{sec:classgroups}
+
+The proof of the mean needs two facts about \(h_2=\#\Cl(\mathcal O_F)[2]\)
+for cubic fields. The estimates in Section~\ref{sec:fields} follow from
+published results. Here are short direct proofs of the versions we use,
+to explain how the formalization handles these inputs.
+
+\subsection{A common choice of basis}
+
+Keep the notation \(D=|\Disc F|\), \(O=\mathcal O_F\) and
+\(M(x)=\max_\sigma|\sigma x|\) of Section~\ref{sec:fields}.
+For a nonzero integral ideal \(I\) with \(I^2=\delta O\) use the
+scaled norm
+\[
+ M_\delta(x)=\max_\sigma\frac{|\sigma x|}{\sqrt{|\sigma\delta|}}.
+\]
+In particular \(M_1=M\). For \(x\ne0\) in \(I\) the element
+\(x^2/\delta\) is a nonzero algebraic integer, giving
+\(M_\delta(x)\ge1\). We will use a basis \(x_1,x_2,x_3\) of \(I\)
+with lengths \(c\le d\le e\) satisfying
+\begin{equation}\label{fields:basis}
+ 1\le c,\qquad cde\asymp\sqrt D .
+\end{equation}
+Indeed, take the Euclidean norm in the three complex coordinates,
+counting conjugate embeddings separately. In their real span
+the scaled lattice has covolume
+\(\sqrt D\, [O:I]/\sqrt{|N_{F/\Q}\delta|}=\sqrt D\)
+by the embedding determinant. This norm and \(M_\delta\) differ by
+at most a factor \(\sqrt3\). A Euclidean lattice in fixed dimension
+has a basis with product of lengths comparable to its covolume.
+To see this, choose a shortest vector of length \(\lambda\),
+necessarily primitive, and project orthogonally off it.
+The projected covolume is the original one divided by \(\lambda\).
+Lift a basis obtained inductively, reducing parallel components to at
+most \(\lambda/2\). Each lift has length at least \(\lambda\), hence
+at most \(2/\sqrt3\) times its projected length. The reverse bound
+follows from Hadamard's inequality.
+
+\subsection{The pointwise bound}
+
+We prove \(h_2\ll D^{0.2785}\) by the norm argument
+of \cite[\S5.1]{BST}. The bound for integral points in the proof
+of Lemma~\ref{fields:bound} used only descent and repulsion. In
+particular it is available before we estimate \(h_2\).
+\begin{proof}
+Set \(R=D^{1/6}\). For each class killed by two choose
+\(I^2=\delta O\) as above. By \eqref{fields:basis} there is a
+nonzero \(x\in I\) with \(M_\delta(x)\ll R\).
+Put \(z=\pm x^2/\delta\), choosing the sign for positive norm.
+Then \((z)=((x)I^{-1})^2\), so
+\(N_{F/\Q}(z)=n^2\) for a positive integer \(n\), and \(z\)
+recovers the class by unique factorization of ideals. Also
+\(M(z)\ll R^2\).
+
+Write \(t=3\tr z\) and \(w=9z-t\).
+Then \(\tr w=0\) and \(M(w)\ll R^2\), giving \(O(R)\)
+possibilities for \(w\) by Lemma~\ref{fields:trace}.
+If \(w=0\), the rational integer \(z\) is itself a square
+since its cube is, so the class is trivial. For each remaining
+\(w\) the irreducible cubic \(N_{F/\Q}(X+w)\) is monic with
+vanishing quadratic term and root field \(F\).
+Its coefficients are \(O(R^4), O(R^6)\), and
+\[
+ (27n)^2=N_{F/\Q}(t+w),\qquad |t|\ll R^2,\quad n\ll R^3.
+\]
+Since \(t,w\) recover \(z\), the same integral-point estimate
+at scale \(R\) gives
+\[
+ h_2\ll_\eta R^{1+\eta} h_2^{0.4015}.
+\]
+Taking \(\eta=1/20000\) and using
+\((1+\eta)/(6(1-0.4015))<0.2785\) proves the last bound.
+\end{proof}
+
+\subsection{The first moment}
+
+The multiplication pencil of \cite[\S2, (3)--(4)]{BV} records an ideal
+in two symmetric matrices. Counting several bases of the same ideal
+will offset the loss from rounding small entries.
+
+\begin{proof}[Direct proof of Lemma~\ref{fields:moment}]
+Work up to field isomorphism and take one ideal \(I\) per orbit
+of two-torsion classes under \(\operatorname{Aut} F\), of order at
+most three. Choose \(I^2=\delta O\) and bases of \(I,O\) as in
+\eqref{fields:basis}. From the latter choose \(u,v\) independent
+modulo \(\Q\), with \(a=M(u)\le b=M(v)\). The third length is at
+least one, so \eqref{fields:det} gives \(ab\asymp\sqrt D\).
+
+The map \(P(z)=([v,z/\delta],[u,z/\delta])\) has kernel \(\Q\delta\).
+Set \((A_{ij},B_{ij})=P(x_i x_j)\), an integral pair since
+\(x_i x_j/\delta\in O\). For \(t=(c,d,e)\) we have
+\(M(x_i x_j/\delta)\le t_i t_j\), so \eqref{fields:det} gives
+\[
+ |A_{ij}|\ll t_i t_j/a,\qquad |B_{ij}|\ll t_i t_j/b.
+\]
+Every nonzero linear combination of the forms is nonsingular over
+\(\Q\). It is \((x,y)\mapsto\ell(xy)\) for a nonzero functional
+\(\ell\), and multiplication by any nonzero \(x\) is surjective.
+
+\par\smallskip\noindent\emph{What the matrices recover.}
+The simultaneous self-adjoint rational endomorphisms for the pair are
+exactly multiplication by elements of \(F\). Indeed if
+\(P((Tx)y)=P(x(Ty))\) for all \(x,y\), then \(y=1\) gives
+\(Tx=xT1+q(x)\delta\) with \(q(x)\in\Q\).
+Consequently \(q(x)y-q(y)x\in\Q\). If \(q(x)\ne0\), this puts
+every \(y\) in the span of \(1,x\), a contradiction.
+
+For equal pairs the basis change \(\phi\) conjugates the multiplication
+algebras. Hence \(\phi(x)=\phi(1)\sigma(x)\) for a field isomorphism
+\(\sigma\). As \(\phi\) takes one ideal onto the other, both represent
+the same orbit.
+
+\par\smallskip\noindent\emph{Thin boxes.}
+Group the lengths in \(O(\log^5(2Y))\) dyadic bins, rounding
+\(a,b\) down and \(c,d,e\) up. For every ideal in a bin use all bases
+\[
+ x_1,\quad x_2+n x_1,\quad x_3+m x_1+l x_2,\qquad
+ 0\le n\le d/c,\quad 0\le m\le e/c,\quad 0\le l\le e/d
+\]
+with integral parameters. There are at least \((e/c)^2\) choices.
+They give distinct matrix pairs. Otherwise the change \(\phi\)
+above is unipotent and fixes \(x_1\). Raising it to the order of
+\(\sigma\) gives scalar multiplication fixing \(x_1\), hence the identity.
+A unipotent map of finite order in characteristic zero is the identity.
+
+The three new lengths are at most \(3c,3d,3e\), respectively.
+Dividing \(a,b\) by a sufficiently large absolute constant, we may
+use the entry bounds with constant one, and still have
+\(ab\le cde\ll ab\), \((cde)^2\ll Y\). Nonsingularity of the
+second form forces \(b\le ce\) and \(b\le d^2\). Otherwise either
+its first row or its top left \(2\times2\) block vanishes.
+
+The product of the twelve upper-triangular entry bounds is
+\((cde)^8/(ab)^6\ll Y\). For a bound \(w>0\) there are at most
+\(3w\max(1,1/w)\) integers of absolute value at most \(w\).
+Only positions \(11,12\) in either matrix can require rounding up.
+Pair position \(11\) of one matrix with position \(12\) of the other.
+The extra factor satisfies
+\[
+ \max(1,a/c^2)\max(1,b/(cd))
+ =\max\{1,a/c^2,b/(cd),ab/(c^3d)\}\le e/c,
+\]
+using \(a,b\le ce\), \(1\le c\le d\le e\) and \(ab\le cde\).
+Interchanging \(a,b\) gives the same bound for the remaining pair.
+Thus there are \(O(Y(e/c)^2)\) possibilities. The basis multiplicity
+cancels this loss and gives \(O(Y)\) classes per bin, proving the lemma.
+\end{proof}

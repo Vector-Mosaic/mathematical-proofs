@@ -1,0 +1,364 @@
+\section{The weighted sieve and the finite count}\label{sec:assembly}
+
+We first keep one fixed nonempty good cylinder $\mathcal D$.
+By subdivision we can take it to be a single residue class, with
+the two witnessing primes included in its modulus. Denote its size
+up to height $H^{12}$ by $N_{\mathcal D}$ and its height average by
+$\av{\cdot}_{\mathcal D}$. By \eqref{family:volume},
+$N_{\mathcal D}\asymp_{\mathcal D} H^8$.
+Here we count Selmer elements. Each label contributes \(S\).
+The inverse multiplicities in the finite sieve serve a different
+purpose. They make the integral orbits representing a single
+rational class count once in total.
+
+\subsection{The weighted estimate on a good cylinder}
+
+\begin{proposition}\label{assembly:weighted}
+For each fixed $\beta>0$, the estimate \eqref{main:tail}
+holds on $\mathcal D$.
+\end{proposition}
+
+\begin{proof}
+Decreasing $\beta$ if necessary, assume $0<\beta<1/6$. By
+Lemma~\ref{family:strict}, $S=4+4(k-1)$. We treat these two terms
+separately until the ordinary label estimates are strong enough to
+absorb the whole weight.
+
+\paragraph{Ordinary labels at small and intermediate primes.}
+As a polynomial in $b$, $\Delta$ has leading coefficient $-27$ in
+degree four. Its resultant $L(a,r,s)$ with $\partial_b\Delta$
+is nonzero as a polynomial, since at $(a,r,s)=(0,-1,0)$ the
+polynomial is $64-27b^4$. The triples with $L=0$ cost
+$O(H^4)$ by the polynomial zero bound on a product of intervals
+of sizes $\asymp H,H^2,H^2$. Indeed, induction on the variables,
+separating the vanishing leading coefficient, bounds the proportion by
+a constant times the reciprocal of the shortest side.
+They give $O(H^7)$ labels. If $L\ne0$ then $|L|\ll H^{O(1)}$,
+so only $O_\beta(1)$ primes $p>H^\beta$ divide it.
+At each such prime there are at most four possible residues of $b$
+modulo $p$, costing $O_\beta(H^{-\beta}+H^{-3})$ in proportion.
+This includes all triple roots of $g$ modulo $p$, even above $H^{2.16}$,
+since all first derivatives of the cubic discriminant vanish at a
+triple root. At all other primes each root in $b$ lifts uniquely
+to modulus $p^2$. Up to $H^{2.16}$ the total proportion is thus
+\[
+ \ll\sum_{H^\beta<p\le H^{2.16}}(p^{-2}+H^{-3})
+ \ll H^{-\beta}+H^{-0.84}.
+\]
+The exceptional triples have only been discarded for this ordinary
+count. They have not been discarded at unit cost in a Selmer-weighted sum.
+
+\paragraph{The nonzero strict classes.}
+By Proposition~\ref{orbits:strict} and Lemma~\ref{local:lift},
+with the gluing of Proposition~\ref{orbits:weights}, select one integral
+orbit per nonzero strict class. This is an injection of label--class
+pairs, since the scaled invariant determines the label. The orbit is
+irreducible and soluble. At all sufficiently large $p$ the tensor
+and label discriminant valuations agree. A triple root of $g$ forces
+$c_4=c_6=0$ modulo $p$. The relation
+$1728\Delta=c_4^3-c_6^2$ in label coordinates shows that the differential
+of the tensor discriminant then vanishes too. Indeed the label coordinates
+are polynomials on tensors with only fixed denominators by
+\eqref{orbits:invariants}. This is among the exceptions in
+Lemma~\ref{endpoints:finite}. We can therefore assume nodal cubic
+reduction when $p$ divides $\Delta$ in the ranges below.
+
+Discard the exceptional rational classes of Proposition~\ref{endpoints:pair}
+once. Each remaining class has a representative of size at most
+$C H^{1/2+4\tau}$. A prime square supplies four balanced lines
+in those same coordinates. For $p$ up to $H^{1.499}$
+count integral representatives together with their flags. Distinct
+chosen orbits give distinct representatives. Proposition~\ref{dual:flags}
+and Remark~\ref{dual:budget} bound the normalized count by
+$O_\beta(H^{64\tau-\beta/17988})$.
+Between $H^{1.499}$ and $H^{2.16}$ use Proposition~\ref{packing:count}
+with $\rho=4\tau$. The resulting normalized count is
+\[
+ \ll_\eps H^{-0.0029898+72\tau+\eps}.
+\]
+Here an interval can be shortened at a boundary without increasing the
+upper bound. We may first choose the small-discriminant parameter $z$
+in Proposition~\ref{endpoints:pair}, then $\tau>0$ sufficiently small
+for that proposition and for
+$64\tau<\beta/35976$ and $72\tau<0.001$, then $\eps<0.001$.
+All losses leave a power saving. No Selmer factor multiplies either
+of these counts, since each class is already an object being counted.
+
+\paragraph{Remaining primes.}
+For $H^{2.16}\le p\le H^{3.5}$ and nodal reduction, use
+Proposition~\ref{distinguished:bound} with the field-index and
+pointwise estimates of Section~\ref{sec:fields}. The normalized
+$S$-mass is $O_\eps(H^{-0.02112+\eps})$. Above $H^{3.5}$ use
+Proposition~\ref{fields:cutoff}, which gives
+$O_\eps(H^{-0.372075+\eps})$. These two estimates count the entire
+weight. The ordinary and the strict-class arguments have already
+removed all triple-root reductions. Adding the bounds proves the result.
+\end{proof}
+
+\subsection{A finite sieve and the order of limits}
+
+Let $P$ exceed the fixed exceptional primes and all primes dividing
+the modulus of $\mathcal D$. On every irreducible integral orbit with
+the required invariants, real height and real solubility, retain only
+those locally soluble through $P$ with zero class at $q$. Give these
+orbits weight $\prod_{p\le P}m_p^{-1}$. Let $R_P(H)$ be the sum
+divided by $N_{\mathcal D}$. The label restriction is a finite local
+test together with the real inequalities. In fact recovering $A$ from
+an integral tensor involves rational polynomials with fixed denominators,
+including the fixed dilation $M$. Integrality need only be tested at
+primes of these denominators. A rational number integral at every finite
+prime is an integer. The singular and equal-abscissa loci are omitted
+throughout.
+
+\begin{lemma}\label{assembly:finite}
+For every sufficiently large fixed $P$ we have
+$\lim_{H\to\infty}R_P(H)=v_P$, where $v_P\to 2$ as $P\to\infty$.
+\end{lemma}
+\begin{proof}
+Take $v_P$ to be the real and finite volume product of
+Proposition~\ref{local:mass}, using just primes through $P$ and the
+label normalization \eqref{family:volume}. Its limit is two.
+Use the expanding boxes \(L=L(R)\) of
+\eqref{endpoints:diagonal}. In each box include reducible orbits
+and weight by the reciprocal of the integral stabilizer.
+For fixed \(P\) the finite weight is bounded by one and continuous
+away from a null set by Lemma~\ref{local:distance}. On each cell of
+a refining residue partition take its infimum and supremum. Their
+difference tends to zero at every point of continuity, so their
+integrals approach the same value by dominated convergence.
+
+For each fixed partition, apply \eqref{endpoints:diagonal} to these
+two step functions. Only the original weight must be invariant for
+the sum in \eqref{endpoints:packet} to count orbits. Taking the
+height limit and then refining the partition gives \(v_P\) for
+the enlarged count inside the boxes. Outside we need only irreducible
+orbits, whose normalized contribution tends to zero by
+Lemma~\ref{endpoints:body}(1)--(2). This proves the upper bound.
+
+For the lower bound fix a list of $n$ distinct sufficiently large
+auxiliary primes $w>P$. Impose solubility and multiply by $m_w^{-1}$
+at each of them, requiring the witness of Lemma~\ref{local:witness}
+at least once. These additional factors are at most one. Together with
+the strict test this excludes rational roots in every slot. The same
+fixed-modulus approximation counts this weighted subset inside the
+expanding boxes. Discarding the exterior is harmless for a lower
+bound. By the local volume calculation of
+Proposition~\ref{local:mass}, each added prime contributes
+$(1-w^{-2})^4$ before the witness condition. Thus
+\[
+ \liminf_{H\to\infty} R_P(H)\ \ge\
+ v_P\big(1-(1-c)^n\big)\prod_w (1-w^{-2})^4.
+\]
+For each fixed $n$ take the primes arbitrarily large after the
+height limit. The finite product approaches one. Then send $n$ to
+infinity, still keeping $P$ fixed.
+\end{proof}
+
+\begin{proposition}\label{assembly:limit}
+On a fixed good cylinder and for \(0<\beta<1/6\),
+\[
+ 0\le R_P(H)-\av{k-1}_{\mathcal D}
+ \le \frac{C_{\mathcal D}}{P}+o_{H\to\infty}(1)
+ + C_\beta\av{S{\bf1}_{\{\exists p>H^\beta:\ p^2\mid\Delta\}}}_{\mathcal D}.
+\]
+\end{proposition}
+\begin{proof}
+On the same integral orbits replace the truncated weight by the full
+weight, imposing solubility everywhere. The sum after normalization is
+exactly $A(H)=\av{k-1}_{\mathcal D}$ by Propositions~\ref{orbits:strict}
+and~\ref{orbits:weights}. The full weight is at most the truncated one.
+
+Fix $0<\beta<1/6$. The normalized raw mass of reductions in the
+exceptional locus at some $p>P$ or of square divisibility at some
+$P<p\le H^\beta$ is $O_{\mathcal D}(P^{-1})+o_{H\to\infty}(1)$
+by Lemma~\ref{endpoints:finite}. On the complement every remaining
+local condition is soluble and the missing multiplier of the full
+weight is
+\[
+ L(B)=\prod_{p>H^\beta}\big(1+\lfloor v_p(\Delta)/2\rfloor\big)
+ \le 2^{\sum_{p>H^\beta}v_p(\Delta)/2}\le C_\beta.
+\]
+Here the truncated weight equals $L(B)$ times the full weight.
+We used Lemma~\ref{endpoints:nodal}, the equality of valuations
+outside the fixed primes, $0<|\Delta|\ll H^{12}$ and the elementary
+inequality $1+n\le 2^n$ for integral $n\ge0$.
+The loss is zero unless $p^2\mid\Delta$ for some $p>H^\beta$.
+Summing over the remaining orbits, then enlarging their full-weight
+sum to \emph{all} integral representatives of each eligible rational
+class, gives
+\begin{align*}
+ 0\le R_P(H)-A(H)
+ &\le O_{\mathcal D}(P^{-1})+o_{H\to\infty}(1)\\
+ &\quad+C_\beta
+ \av{(k-1){\bf1}_{\{\exists p>H^\beta:\,p^2\mid\Delta\}}}_{\mathcal D}.
+\end{align*}
+This last enlargement is valid even if a class has other representatives
+with exceptional reductions. Each complete fibre has full weight one.
+The result follows from \(k-1\le S\).
+\end{proof}
+
+\subsection{The full-family upper bound}\label{sec:upper}
+
+We include this argument so that the deduction in
+Section~\ref{sec:deduction} is independent of the published upper
+bound.
+Take first the labels with irreducible $g$
+and distinct marked abscissas. At most four Selmer classes have a
+rational root in any branch quartic, since the corresponding classes
+are zero and the three Kummer images of the marks, by
+Section~\ref{sec:orbits}. All other classes have trivial rational
+stabilizer and carry integral orbits of total weight one. Bound their
+number from above by the finite sieve through $P$ without a strict
+test. Its upper bound in Lemma~\ref{assembly:finite} did not require
+the auxiliary witness. It applies to these labels by dropping the
+irreducibility restriction on $g$ for the main-body upper count and
+using the full local integrals without congruence restrictions. For clarity,
+summing the weights of \eqref{endpoints:packet} gives the weight
+$1/\#\operatorname{Stab}_{G(\Z)}(B)$ on each orbit in this enlarged
+count, which is exactly one on our selected orbits. By
+Proposition~\ref{local:mass} this contributes at most eight in the
+limit, besides the four marked classes.
+
+We give the negligible-mass details for the two exclusions, since a
+density-zero statement alone would not suffice.
+
+\begin{itemize}
+\item If $g$ is reducible, a rational root has denominator dividing
+four and size $O(H^2)$ by rescaling. Given $a,r,s$ and the root
+there are at most two choices of $b$. This gives $O(H^7)$ labels.
+The rational point of order two gives $E[2]$ a filtration with two
+trivial one-dimensional quotients. All Selmer classes are unramified
+away from the infinite place and the primes dividing $2\Delta$ by
+good reduction and the finite \'etale multiplication map there.
+On this restricted Galois group the cohomology sequence bounds
+$\dim_{\F_2}H^1(E[2])$ by twice the dimension for the trivial module
+$\F_2$. By square classes the latter is at most
+$1+\omega(|2\Delta|)$. Consequently $S\ll_\eps H^\eps$ uniformly.
+
+\item For irreducible $g$ and two equal abscissas, permute them so
+$r=s$. Put $d=ar+b\ne0$, $c=12r+a^2$. If $d=0$ then $g$ has a
+multiple root. Writing $t=4(x-r)$ for a root of $g$ gives
+$t^3+ct^2+8adt+16d^2=0$. Now put \(u=-16d/t\). Then
+\[
+ u^3-8au^2+16cu-256d=0,\qquad t=-16d/u .
+\]
+Thus \(u\) is an integral generator of the same cubic field. Its
+polynomial has successive coefficient bounds \(O(H),O(H^2),O(H^3)\),
+so its discriminant is \(O(H^6)\). The field discriminant divides
+it. There are \(O(H^6)\) labels, by counting \(a,b,r\), and the
+pointwise bound in Lemma~\ref{fields:bound} gives total weight
+\[
+ \ll_\eps H^{6+6\cdot0.2785+\eps}=H^{7.671+\eps}.
+\]
+\end{itemize}
+Both contributions are $o(H^8)$, proving the needed upper bound.
+
+\subsection{A fixed threshold and further restrictions}
+
+How much of the mean comes from labels whose discriminant is
+divisible by the square of a prime above a fixed threshold?
+The answer is exactly twelve times the proportion of such labels.
+The main point is to control the primes beyond any finite list.
+
+\begin{corollary}\label{assembly:fulltail}
+Write \(\rho_p\) for the fraction of all quadruples modulo \(p^2\)
+for which \(p^2\mid\Delta\). Put
+\[
+ T(Y,H)=\frac{1}{\#\mathcal F(H)}
+ \sum_{\substack{A\in\mathcal F(H)\\ \exists p>Y:\ p^2\mid\Delta(A)}}S(A).
+\]
+For every fixed \(Y\ge 0\),
+\[
+ \lim_{H\to\infty} T(Y,H)
+ =12\left(1-\prod_{p>Y}(1-\rho_p)\right).
+\]
+For \(Y\ge3\) this limit is \(O(1/(Y\log Y))\).
+\end{corollary}
+
+\begin{proof}
+\emph{The local fraction.}
+We have \(\rho_p\ll p^{-2}\). Indeed, as in the proof of
+Proposition~\ref{assembly:weighted}, the quartic in \(b\) has at
+most four roots modulo \(p>3\). Only \(O(p^2)\) of the \(p^3\)
+triples \((a,r,s)\) modulo \(p\) can give a repeated root, by the
+nonzero resultant. For each lift of such a triple, allow all \(p\)
+lifts of each root. Elsewhere every root lifts uniquely for each
+lift of the triple.
+
+\emph{The weighted tail.}
+We claim that \(T(Y,H)\to0\) as \(Y,H\to\infty\) independently.
+First restrict to a fixed good cylinder \(\mathcal D\). Take
+\(\beta=1/7\). Proposition~\ref{assembly:weighted} handles \(p>H^\beta\).
+For \(Y<p\le H^\beta\) use \(S=4+4(k-1)\).
+The constant term contributes \(O_{\mathcal D}(\sum_{p>Y}\rho_p)\).
+Indeed \(p^2\le H\), so covering the four coordinate intervals by
+complete blocks modulo \(p^2\) gives \(O(H^8\rho_p)\) labels per prime.
+
+For the term \(k-1\), fix a sufficiently large sieve bound \(P\).
+Once \(Y\ge P\), every integral representative of a nonzero strict
+class of an affected label satisfies the prime-square condition of
+Lemma~\ref{endpoints:finite}. The tensor discriminant and the label
+discriminant differ by a fixed factor, and the tensor invariants
+recover the label. Choosing one irreducible integral orbit per such
+class therefore bounds this contribution by
+\(O_{\mathcal D}(P^{-1})+o(1)\). Let \(H,Y\) tend to infinity
+and then let \(P\) tend to infinity.
+
+By Proposition~\ref{family:exhaust}, finitely many disjoint good
+cylinders cover a limiting proportion at least \(1-\eta\), for
+any \(\eta>0\). The omitted labels have limiting \(S\)-mass at most
+\(12\eta\) after division by \(\#\mathcal F(H)\), by
+Theorem~\ref{main}. Letting \(\eta\) tend to zero proves the claim.
+
+\emph{The limit at fixed \(Y\).}
+Restrict the sum to \(Y<p\le L\). The Chinese remainder theorem
+and Theorem~\ref{main} give limiting mass
+\(12(1-\prod_{Y<p\le L}(1-\rho_p))\). The error from the omitted
+primes is at most \(T(L,H)\), so the claim permits us to let
+\(L\to\infty\) after the height limit. Finally,
+\[
+ 1-\prod_{p>Y}(1-\rho_p)
+ \le\sum_{p>Y}\rho_p
+ \ll\sum_{p>Y}p^{-2}\ll\frac{1}{Y\log Y}.
+\]
+The last bound follows by summing Chebyshev's estimate
+\(\sum_{p\le X}\log p\ll X\) over dyadic intervals.
+\end{proof}
+
+\begin{corollary}\label{assembly:large}
+At each prime \(p\), prescribe a nonempty set of allowed residue
+classes modulo a fixed power of \(p\). Suppose that for all sufficiently
+large \(p\) every label with \(p^2\nmid\Delta\) passes the test.
+The resulting family has positive density, and the mean of \(S\)
+on it, with its own denominator, is twelve.
+\end{corollary}
+\begin{proof}
+Let \(\delta_p\) be the allowed fraction at \(p\). The product
+\(\delta=\prod_p\delta_p\) is positive since \(1-\delta_p\le\rho_p\)
+for all sufficiently large \(p\). With just the tests at \(p\le L\),
+the count and the Selmer sum, both divided by \(\#\mathcal F(H)\),
+have limits \(\prod_{p\le L}\delta_p\) and
+\(12\prod_{p\le L}\delta_p\) by the Chinese remainder theorem and
+Theorem~\ref{main}. For large \(L\) the omitted tests cost at most
+\(T(L,H)\) in each quantity since \(S\ge 1\). Corollary~\ref{assembly:fulltail} therefore gives the limits
+\(\delta\) and \(12\delta\) for the full intersection. Divide the
+second by the first.
+\end{proof}
+
+\paragraph{Squarefree discriminant.}
+The equation \(y^2+y=x^3-x\), with label \((0,1,-1,0)\), has
+discriminant \(37\). Thus every local test \(p^2\nmid\Delta\)
+has at least one allowed residue, even at \(2\) and \(3\). The
+labels with squarefree discriminant have density
+\(\prod_p(1-\rho_p)>0\) and mean Selmer size twelve.
+
+\paragraph{Weighted primitivity.}
+A label is weighted primitive if no prime satisfies
+\(p\mid a,\ p^3\mid b,\ p^2\mid r,\ p^2\mid s\) simultaneously.
+Such divisibilities imply \(p^{12}\mid\Delta\) by homogeneity,
+so Corollary~\ref{assembly:large} applies. The marks retain their
+order and multiplicities.
+
+No estimate here counts every irreducible integral orbit in the
+large-prime range of \cite[Proposition 8.5]{BH} or proves the general
+uniformity conjecture of \cite{Laga}.

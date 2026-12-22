@@ -1,0 +1,11 @@
+TwoMarked.exact_average
+TwoMarked.weighted_prime_tail
+TwoMarked.article_results
+TwoMarked.kummer_average
+TwoMarked.manuscript_box
+TwoMarked.Selmer.mem_canonicalSelmer
+TwoMarked.Selmer.everywhere_iff_all_embeddings
+TwoMarked.Selmer.everywhere_iff_kummer_images
+TwoMarked.Selmer.canonicalEquiv_mk
+TwoMarked.selmer_results
+MarkedMean.solution

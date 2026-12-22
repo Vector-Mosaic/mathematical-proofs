@@ -1,0 +1,377 @@
+\section{Counting singular flags by lattice packing}\label{sec:dual}
+
+A retained representative in Proposition~\ref{endpoints:pair} comes
+with four lines, one in each binary slot. We now count all tensors in
+a box that meet the resulting congruences. We can forget their heights,
+orbit weights and solubility. The one geometric restriction on the
+lines that we keep is balance.
+
+For a prime \(p\), call \(x=(x_1,\ldots,x_4)\in(\PP^1(\F_p))^4\) a
+\emph{flag}. It is balanced if each nonzero integer vector reducing into
+any \(x_i\) has Euclidean length at least \(p^{0.49}\).
+For this flag we need two lattices in the 16 tensor coefficients.
+\begin{itemize}
+\item \(A_x\) requires the value and four affine first derivatives of
+the multilinear form \(B\) to vanish at \(x\) modulo \(p\). We then
+call \(x\) a singular flag of \(B\bmod p\).
+\item \(\Lambda_x\subset A_x\) requires in addition that the value of
+\(B\) at a lift of \(x\) vanish modulo \(p^2\). Changing the lift does
+not affect this test, by the four derivative conditions and homogeneity.
+\end{itemize}
+In bases adapted to \(x\) these conditions simply concern the constant
+and the four singleton coefficients. Thus \(A_x,\Lambda_x\) have
+indices \(p^5,p^6\) respectively in \(\Z^{16}\). Write
+\(N(L,u)=\#(L\cap[-u,u]^{16})\).
+
+\begin{proposition}\label{dual:flags}
+Given \(\delta_0>0\), put \(\delta=\min(\delta_0,1/10)\) and
+\(\eta=\delta/4\). If \(U\ge T^{1/3+\delta_0}\) and \(T\ge 1\), then
+\begin{equation}\label{dual:eq1}
+ \sum_{T\le p<2T}\ \sum_{x\ \mathrm{balanced}} N(\Lambda_x,U)
+ \ll_{\delta_0} U^{16}T^{-\eta}.
+\end{equation}
+\end{proposition}
+
+There are about \(p^4\) flags and at most \(T\) primes to consider.
+A bound of order \(U^{16}/p^5\) per flag would therefore leave no
+power saving. The extra condition modulo \(p^2\) raises the index
+to \(p^6\), but a box of side comparable to \(p^{1/3}\) need not
+sample the cosets evenly. We first show how to extract a saving
+despite this difficulty.
+
+\subsection{A comparison of two boxes}
+
+\begin{lemma}\label{dual:packing}
+Suppose \(\Lambda\subseteq A\subseteq\Z^{16}\) are sublattices and
+\([\Z^{16}:\Lambda]=p^6\). If \(r\ge1\), \(1\le m\le p\) is an
+integer and \(2mr\le U\), then
+\[
+ m\,\frac{N(\Lambda,U)}{U^{16}}
+ \le 7^{16}\left(p^{-5}+\frac{N(A,r)}{r^{16}}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+If every coset of \(\Lambda\) meets the box of radius \(U\), translate
+the lattice points in that box by one such representative per coset.
+The resulting sets are disjoint in the box of radius \(2U\). Hence
+\(p^6N(\Lambda,U)\le(5U)^{16}\), which suffices since \(m\le p\).
+
+Otherwise there is a coset at distance \(D>U\) from the origin in
+the sup norm. Choose a representative \(w\) of minimal norm \(D\).
+On the way to \(w\) we can place \(m\) translates separated modulo
+\(\Lambda\) by more than \(r\). To see this, put \(a=\lfloor r\rfloor\)
+and \(t_j=j(a+1)\) for \(0\le j<m\). Clip each coordinate of \(w\)
+to \([-t_j,t_j]\), obtaining \(z_j\). Since \(t_j\le 2mr\le U<D\),
+\[
+ \|z_j\|_\infty=t_j,\qquad \|w-z_j\|_\infty=D-t_j .
+\]
+Thus the distance of \(z_j\) to \(\Lambda\) is exactly \(t_j\).
+Any closer lattice point would be closer than \(D\) to \(w\).
+
+Count the sums
+\[
+ v+z_j+y,\qquad
+ v\in\Lambda\cap[-U,U]^{16},\qquad
+ 0\le j<m,\qquad y\in\{0,\ldots,a\}^{16}.
+\]
+An output determines \(j\). Indeed two representations would give
+\(|t_j-t_{j'}|\le\|y-y'\|_\infty\le a\), by the triangle inequality
+for distance to a lattice and invariance under lattice translations.
+For this \(j\), choose one representation with lattice point \(v_0\).
+The others inject by \(v\mapsto v-v_0\) into
+\(\Lambda\cap[-r,r]^{16}\), since \(v\) determines \(y\).
+Each output therefore has at most \(N(A,r)\) preimages. The sums
+lie in \([-3U,3U]^{16}\), so
+\[
+ m\,N(\Lambda,U)r^{16}\le (7U)^{16} N(A,r).
+\]
+This proves the second case.
+\end{proof}
+
+We apply this with
+\[
+ \sigma=\delta/8,\qquad r=T^{1/3+\sigma},\qquad m=\lfloor T^\eta\rfloor .
+\]
+For large \(T\) the scale conditions hold because
+\(\sigma+\eta<\delta_0\). Since
+\(\sum_{T\le p<2T}(p+1)^4p^{-5}=O(1)\), the lemma reduces
+Proposition~\ref{dual:flags} to proving
+\begin{equation}\label{dual:eq2}
+ \sum_{T\le p<2T}\ \sum_{x\ \mathrm{balanced}} N(A_x,r)
+ \ll_{\delta_0} r^{16}.
+\end{equation}
+Bounded \(T\) can be absorbed into the implied constant by the
+trivial box count. For \eqref{dual:eq2} we reverse the order of
+counting. Fix \(B\) with integer coefficients of absolute value at most
+\(r\), then ask for which primes it can have a balanced singular flag,
+and how many flags can occur.
+
+\subsection{The exceptional tensors}
+
+Let \(Z_B\subset(\PP^1)^4\) be the singular locus of \(B=0\) over
+the field in question. For \(B\ne0\) the divisor is reduced, since a
+repeated nonconstant factor would have degree at least two in some
+slot. Thus \(\dim Z_B\le 2\). Dimensions and components in what follows
+are geometric. We say a component varies in a slot if its projection
+to that factor is nonconstant. A curve of singular flags may contribute
+on the order of \(p\) flags and a surface on the order of \(p^2\).
+The two extra dimension drops in the next lemma pay for those factors.
+
+\begin{lemma}\label{dual:cones}
+There are fixed closed cones in the affine space of tensors with the
+following inclusions over \(\Q\) and, after reduction, over all
+sufficiently large prime fields.
+\begin{center}
+\small
+\begin{tabular}{@{}llc@{}}
+\toprule
+Cone & Tensors included & Dimension at most\\
+\midrule
+\(C_0\) & Two distinct singular flags or one with singular Hessian & 14\\
+\(C_1\) & A positive-dimensional component of \(Z_B\) & 11\\
+\(C_2\) & A surface in \(Z_B\) varying in all four slots & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+The cones may be taken invariant under \(\GL_2^4\), with no nonzero
+linear components in characteristic zero.
+\end{lemma}
+
+\begin{proof}
+\emph{One or two flags.}
+At a fixed flag the five singularity equations are independent.
+A singular Hessian costs one further dimension, since the six pair
+coefficients are free and the resulting zero-diagonal Hessian can
+be invertible. Adding four dimensions for the flag gives at most
+\(16-5-1+4=14\).
+
+For two flags differing in \(d\) slots, adapt bases so each flag is
+a vertex of the binary four-cube. At each vertex the singularity
+conditions kill the coefficient there and the four at neighbouring
+vertices. The two neighbourhoods overlap in two vertices for
+\(d=1,2\), and are disjoint for \(d=3,4\). The pair of flags varies
+in \(4+d\) dimensions. Thus the dimensions of the spaces of tensors
+with the two flags specified as part of the data are
+\[
+\begin{array}{c|rrrr}
+ d&1&2&3&4\\ \hline
+ \text{coefficients set to zero}&8&8&10&10\\
+ \text{incidence dimension}&13&14&13&14 .
+\end{array}
+\]
+Take \(C_0\) to be the union of the closures of the resulting images
+and the Hessian case.
+
+\emph{Positive-dimensional components.}
+If a component varies in one or three slots, two general points on
+it differ in exactly these slots. Such pairs have at least two
+dimensions of freedom for each tensor. The table gives image
+dimension at most \(13-2=11\).
+
+If two slots vary, fix the other two coordinates. In bases adapted to
+them the tensor consists of four bilinear forms in the varying slots.
+The first form vanishes identically, since a nonzero bilinear form
+on \((\PP^1)^2\) has at most isolated singularities. The next two
+forms are the transverse derivatives. They are linearly dependent,
+since both vanish along the component. Indeed a curve projecting
+onto both factors already has bidegree at least \((1,1)\), leaving
+no room for any residual factor in a nonzero bilinear equation.
+If the component is a surface both forms vanish identically.
+Dependent pairs form a variety of dimension five by the rank-one
+matrix parametrization. With the two fixed coordinates free to
+vary and the fourth form arbitrary we get \(2+5+4=11\).
+
+If all four slots vary, take three general flags on the component.
+Normalize their coordinates to \(0,\infty,1\) in each factor.
+The first two leave only the six pair coefficients. At the third
+the four row sums of their symmetric zero-diagonal matrix must
+vanish. These conditions are independent since \(a_i+a_j=0\) for
+every pair forces all \(a_i=0\) in characteristic different from
+two. The value equation follows by summing the rows. This gives a
+triple incidence of dimension \(12+2=14\). The triples on a curve
+vary in at least three dimensions, and those on a surface in six.
+Hence the respective image bounds are \(11\) and \(8\).
+
+For \(C_1\) take the union of image closures just obtained. More
+precisely, in the pair and triple incidences restrict to fibres of
+dimension at least two and three, respectively, and in the bilinear
+case use the explicit rank condition. For \(C_2\) use the triple
+incidence with fibre dimension at least six. These are constructible
+conditions on finite-type spaces. The inclusions persist after
+clearing finitely many denominators. Indeed the primes where a point
+of one of the indicated incidences lies outside the corresponding
+closure form a constructible subset of \(\operatorname{Spec}\Z\)
+missing the generic point, hence a finite set. See
+\cite[Tags~05F6 and~054K]{Stacks}.
+
+The constructions are \(\GL_2^4\)-invariant. Connectedness implies
+that each geometric irreducible component is invariant. Any nonzero
+linear component would then be the whole representation, since the
+diagonal action separates the 16 coordinate lines and the slotwise
+coordinate swaps act transitively on them. The dimension bounds
+rule this out.
+\end{proof}
+
+\begin{lemma}\label{dual:reductions}
+For any of the three cones, with \(d=14,11,8\) respectively, the
+number of pairs \((B,p)\) with \(\|B\|_\infty\le r\), \(T\le p<2T\)
+and \(\bar B\) in the cone modulo \(p\) is
+\begin{equation}\label{dual:eq3}
+ \ll_\eps T r^{d-1+\eps}+r^{d+1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First count \(B\) on the cone in characteristic zero. Projectivizing
+gives fixed varieties of dimension at most \(d-1\), whose integral
+components have degree at least two by Lemma~\ref{dual:cones}.
+Salberger's dimension growth theorem \cite[Thm.~0.1]{Sal} gives
+\(O_\eps(r^{d-1+\eps})\) rational points of height at most \(r\).
+The same bound holds for the integer vectors. Sum over multiples
+of primitive representatives using \(d-1>1\), then include the
+origin. Every prime in the interval is possible here.
+
+For every remaining \(B\) at least one of the finitely many fixed
+defining polynomials of the cone takes a nonzero value of size
+\(O(r^{O(1)})\). Thus only \(O(1)\)
+primes of size \(T\) can occur for this \(B\). It suffices to count
+the union of the congruence conditions. Apply the geometric
+sieve \eqref{endpoints:sieve} with codimension at least \(16-d\)
+and prime cutoff \(T/2\). Thus
+the number of such \(B\) is
+\[
+ \ll r^{16}T^{-(15-d)}+r^{d+1}\ll r^{d+1},
+\]
+since \(r<T\). This proves the second term.
+\end{proof}
+
+\subsection{A tensor with a unique singular flag}
+
+There is still a case in which a singular flag can survive at every
+prime. A tensor outside \(C_0\) may have a unique nondegenerate
+singular flag in characteristic zero. We will show that its reduction
+has a short lift in at least one slot.
+
+\begin{lemma}\label{dual:height}
+Suppose \(B\) has such a flag. The four lines are rational. If
+\(v_i\) are primitive integral representatives and \(h_i=\|v_i\|_2\),
+then
+\[
+ h=\prod_i h_i\ll r^5 .
+\]
+\end{lemma}
+
+\begin{proof}
+Rationality follows from uniqueness and Galois invariance.
+Complete each \(v_i\) to an integral basis \((v_i,w_i)\) of
+determinant one. Write \(b_I\) for the value with \(w_i\) in just
+the slots in \(I\), and \(v_i\) elsewhere. The constant and singles
+are zero. Put \(J=\{1,2,3,4\}\) and define
+\[
+ M_{ii}=0,\qquad M_{ij}=b_{J\setminus\{i,j\}}\quad(i\ne j),\qquad
+ n_i=b_{J\setminus\{i\}},\qquad t=b_J .
+\]
+The matrix \(M\) is obtained from the Hessian by exchanging opposite
+edges. The determinant is unchanged, since for either matrix it is
+\(a^2+b^2+c^2-2ab-2bc-2ca\), with \(a,b,c\) the three products of
+opposite edge entries. In particular \(M\) is invertible.
+
+The evaluation of \(B\) on the four vectors \(w_i+s_iv_i\) is the
+quadratic polynomial
+\[
+ Q(s)=t+s^{\mathsf T}n+\tfrac12 s^{\mathsf T}Ms .
+\]
+All higher terms vanish by singularity at the original flag. The
+critical value of \(Q\) therefore supplies an integer independent of
+how we complete the four bases,
+\[
+ L=2\det(M)\, Q(-M^{-1}n)
+   =\det\begin{pmatrix}M&n\\ n^{\mathsf T}&2t\end{pmatrix}.
+\]
+Indeed replacing any \(w_i\) by \(w_i+s_i v_i\) translates the
+polynomial. If \(L=0\), its critical point gives a second singular
+flag, with every coordinate different from the original one.
+
+We may now make each completion perpendicular to \(v_i\) by a real
+translation. Its length becomes \(1/h_i\). Set
+\(D_*=\operatorname{diag}(h_1^2,h_2^2,h_3^2,h_4^2,1)\).
+By multilinearity the entries of the bordered matrix in these
+bases, after multiplication on both sides by \(D_*^{-1}\), are
+\(O(r/h)\). For instance \(|M_{ij}|\ll rh_i^2h_j^2/h\).
+It follows that
+\[
+ 1\le |L|\ll(\det D_*)^2(r/h)^5=r^5/h .
+\]
+\end{proof}
+
+\subsection{Summing the incidences}
+
+We finish the proof of Proposition~\ref{dual:flags} by establishing
+\eqref{dual:eq2}. For each nonzero integer tensor in the small box,
+\(\bar B\ne0\) since \(r<T\). The number and degrees of the components
+of \(Z_{\bar B}\) are bounded by B\'ezout on the standard affine
+charts. A component of dimension \(j\) contributes \(O(p^j)\)
+rational flags, even if defined over an extension. Indeed one may
+slice by the \(p\) possible values of a nonconstant coordinate and
+use induction on dimension with the degree bound.
+
+\paragraph{Isolated flags.}
+If \(\Delta_V(B)\ne0\), it has only \(O(1)\) prime factors in the
+interval by its size. If \(\Delta_V(B)=0\) and \(B\notin C_0\),
+its unique singular flag reduces to a singular flag at every prime.
+This flag is never balanced for large \(T\). Otherwise primitivity
+gives \(h\ge p^{1.96}\), contradicting Lemma~\ref{dual:height}
+since \(5(1/3+\sigma)<1.96\). An additional flag requires reduction
+into \(C_0\), possible at only \(O(1)\) primes by a defining
+polynomial nonzero at \(B\). These two cases cost \(O(r^{16})\).
+For \(B\in C_0(\Q)\) the first part of Lemma~\ref{dual:reductions}
+costs \(O_\eps(T r^{13+\eps})\).
+
+\paragraph{Curves and surfaces.}
+For a curve in the singular locus apply \eqref{dual:eq3} to \(C_1\)
+and allow \(O(T)\) flags per pair. For a surface the corresponding
+cost is \(O(T^2)\), but only \(C_2\) is needed. Indeed if a surface
+has one coordinate fixed and contains a rational flag, the fixed
+coordinate is rational over \(\F_p\). Contracting in this direction
+must give the zero trilinear form, since a nonzero trilinear divisor
+is reduced and its singular locus has dimension at most one. Choose
+a pair \((a,b)\) of coefficients along this slot which is nonzero
+modulo \(p\). Then \((-b,a)\) lifts the fixed line and has length
+at most \(\sqrt2 r<p^{0.49}\), excluding balance.
+
+\paragraph{The total.}
+The zero tensor costs \(O(T^5)\). Combining the bounds gives
+\begin{align*}
+ \sum_{T\le p<2T}\ \sum_{x\ \mathrm{balanced}}N(A_x,r)
+ &\ll_\eps r^{16}+T r^{13+\eps}+T^5\\
+ &\quad+T(T r^{10+\eps}+r^{12})\\
+ &\quad+T^2(T r^{7+\eps}+r^9).
+\end{align*}
+For \(\eps=\sigma\) we have \(T r^\eps/r^3<1\), since
+\(T=r^3T^{-3\sigma}\). Thus all terms are \(O(r^{16})\), proving
+\eqref{dual:eq2} and hence the proposition.
+
+\begin{remark}\label{dual:budget}
+For \(H^\beta\le T\le H^{1.499}\), with fixed \(0<\beta\le1.499\),
+the radius \(U=C H^{1/2+4\tau}\) of Proposition~\ref{endpoints:pair},
+with \(C\ge1\), satisfies the hypothesis of \eqref{dual:eq1} with
+\[
+ \delta_0=\frac{1}{2\cdot1.499}-\frac13=\frac1{4497},
+ \qquad \eta=\frac1{17988}.
+\]
+Dividing by \(H^8\) costs \(O(H^{64\tau})\). Starting the dyadic
+intervals at \(H^\beta\), the geometric series gives the normalized
+bound \(O_\beta(H^{64\tau-\beta\eta})\). Choosing
+\(\tau<\beta\eta/128\) leaves at least half the saving.
+For example, for \(0<\beta<1/6\) one may take
+\(z=\beta/1000\) and \(\tau=\beta/10^7\). These choices also satisfy
+all three inequalities of Section~\ref{sec:endpoints},
+\[
+ 64\tau<\min(\beta,1/2),\qquad 60\tau<z/24,\qquad
+ z/4+24\tau<\beta/100 .
+\]
+At \(T=H^{3/2}\) the gap between the exponents of \(R\) and
+\(T^{1/3}\) disappears. We switch to an argument that keeps two of the four
+slots and estimates the cost of recovering the others.
+\end{remark}

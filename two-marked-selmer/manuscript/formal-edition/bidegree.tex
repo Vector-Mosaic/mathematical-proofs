@@ -1,0 +1,369 @@
+\section{Counting balanced bidegree projections}\label{sec:bidegree}
+
+For the next prime range after Section~\ref{sec:dual}, we keep two slots
+of the tensor and take the determinant in the other two. This replaces
+sixteen entries by nine coefficients. We count the resulting forms
+together with their two retained lines. Section~\ref{sec:packing}
+bounds the cost of recovering the label and the strict class.
+
+\subsection{The projected congruences}
+
+Fix a prime \(p\). A projected flag is a pair of lines in
+\(\PP^1(\F_p)\). As in Proposition~\ref{endpoints:pair}, the flag
+is balanced if every nonzero integral vector reducing into either
+line has Euclidean length at least \(p^{0.49}\). The line at infinity
+has a lift of length one. Thus we can write every balanced flag as
+\(([1:x],[1:y])\), using arbitrary integral lifts of \(x,y\).
+
+Write a form of bidegree \((2,2)\) in this chart as
+\(f(s,t)=\sum_{i,j=0}^2 f_{ij}s^it^j\), with \(f_{ij}\in\Z\).
+Let \(\Lambda_{xy}\) be the lattice defined by
+\[
+ f(x,y)\equiv0\pmod{p^2},\qquad
+ f_s(x,y)\equiv f_t(x,y)\equiv0\pmod p .
+\]
+The derivatives ensure that changing lifts preserves the first
+congruence. Translation to the origin is unimodular and imposes
+\(p^2\mid f_{00}\), \(p\mid f_{10},f_{01}\) in the translated
+coordinates. Thus the index is \(p^4\). For a line at infinity
+one simply exchanges the two corresponding homogeneous coordinates
+to define the lattice.
+
+For the tensor of Proposition~\ref{endpoints:pair}, use bases
+adapted to the flag in the complementary slots. At \(x,y\) the
+matrix in those slots has the pattern
+\[
+ \begin{pmatrix}p^2 *&p*\\p*&*\end{pmatrix}.
+\]
+Each first derivative of its top left entry is divisible by \(p\).
+The determinant therefore satisfies all three congruences. Changing
+back to the original complementary bases multiplies it by a unit
+at \(p\). In the original bases, a tensor of size \(R_0\) gives
+coefficients of absolute value at most \(8R_0^2\), since each
+coefficient in either product of the determinant has at most four
+summands. This bound is independent of the lifts.
+
+\begin{proposition}\label{bidegree:poisson}
+For \(U\ge0\) and arbitrary centres \(a_{xy}\in\R^9\),
+\begin{equation}\label{bidegree:bound}
+ \sum_{x,y\ {\rm balanced}}
+ \#\{f\in\Lambda_{xy}:\|f-a_{xy}\|_\infty\le U\}
+ \ll U^9/p^2+p^{5/2}.
+\end{equation}
+The constant is absolute. The estimate holds even with the weaker
+length threshold \(p^{3/8}\), and includes all singular forms.
+\end{proposition}
+
+The first term is the volume prediction from \(O(p^2)\) flags
+and index \(p^4\).
+The terms agree at \(U=\sqrt p\). Some restriction on the flags
+is essential. At \(x=y=0\) the congruences at this radius about
+the origin force just three coefficients to vanish, leaving
+\(\asymp p^3\) forms for this one flag.
+
+\subsection{From coefficient boxes to short matrices}
+
+We use the weaker threshold throughout this section. It suffices to
+bound the sum at \(U=\sqrt p\) by \(O(p^{5/2})\), since any box
+of radius \(U\) is covered by \(O((1+U/\sqrt p)^9)\) translates
+of a box of radius \(\sqrt p\).
+
+Put \(m=p^2\) and let \(\mathcal H_{xy}\) be the annihilator of
+\(\Lambda_{xy}\) modulo \(m\) under the coefficient dot product.
+It has order \(p^4\). In the translated coordinates above, its
+generators are evaluation and \(p\) times each first derivative.
+Let \(\mathcal D_{xy}\subset\Z^9\) be its inverse image and take
+\(R=\lfloor p^{3/2}/500\rfloor\).
+Our goal is
+\begin{equation}\label{bidegree:short}
+ \sum_{x,y\ {\rm balanced}}N_{xy}\ll p^2,\qquad
+ N_{xy}=\#\{z\in\mathcal D_{xy}:\|z\|_\infty\le R\}.
+\end{equation}
+
+Indeed, let \(\mathcal A\) be the forms for one flag in a box of
+radius \(\sqrt p\) about \(a\). Set
+\[
+ T=\{0,\ldots,R\}^{9},\qquad
+ \Phi(w)=\sum_{f\in\mathcal A}\exp(2\pi\mathrm i\, w\cdot f/m).
+\]
+At \(w=h+t\) with \(h\in\mathcal H_{xy}\), \(t\in T\), the
+\(h\)-phase is trivial. Removing the common phase from \(t\cdot a\)
+leaves each summand with real part at least \(1/2\), since
+\(|t\cdot(f-a)|\le9m/500\). The forms remain distinct modulo
+\(m\), as \(2\sqrt p<m\). Character orthogonality gives
+\[
+ \tfrac14(\#\mathcal A)^2\#(\mathcal H_{xy}+T)
+ \le\sum_{w\in(\Z/m\Z)^9}|\Phi(w)|^2=m^9\#\mathcal A.
+\]
+Fix one representation \(h_0+t_0\) of each sum. Every other
+representation is determined by \(t-t_0\), counted by \(N_{xy}\).
+Thus \(\#(\mathcal H_{xy}+T)\ge p^4\#T/N_{xy}\). As
+\(\#T\gg p^{27/2}\), we get \(\#\mathcal A\ll\sqrt p\,N_{xy}\),
+which proves the reduction.
+
+To count the short vectors, we will group them by the rank
+and rational image of the symmetric matrix
+\[
+ A_{(i,j),(k,l)}=z_{i+k,j+l},\qquad i,j,k,l\in\{0,1\}.
+\]
+Number the indices \(00,01,10,11\) by \(0,1,2,3\) in this section.
+The entries satisfy \(A_{03}=A_{12}\) and \(\|A\|_\infty=\|z\|_\infty\).
+With \(L=(1,y,x,xy)^t\), evaluation corresponds to \(LL^t\).
+Differentiating this identity gives, for every \(z\in\mathcal D_{xy}\),
+\begin{equation}\label{bidegree:dual}
+ A\equiv aLL^t+p(LM^t+ML^t)\pmod{p^2}
+\end{equation}
+for some \(a\in\Z\) and integral linear combination \(M\) of the
+two derivatives of \(L\).
+
+Two consequences control both the size of the image and its
+incidences with the flags.
+
+\paragraph{Minors.}
+Every \(d\)-rowed minor is divisible by \(p^{2d-2}\). Expand
+in the columns using \eqref{bidegree:dual}. In any nonzero term
+at most two columns come from the span of \(L,M\), the others
+from the remainder divisible by \(p^2\). If two come from the
+displayed terms, their exterior product supplies another \(p^2\),
+since
+\[
+ \det\begin{pmatrix}
+  aL_i+pM_i & aL_j+pM_j\\ pL_i & pL_j
+ \end{pmatrix}=p^2(M_iL_j-M_jL_i).
+\]
+
+If \(A\) has rank \(d>0\), take a primitive integral generator \(w\)
+of the rational line \(\bigwedge^d\operatorname{im} A\).
+The matrix of \(d\)-rowed minors is symmetric with this column space,
+hence equals \(\lambda ww^t\). The products \(w_i w_j\) have gcd one,
+so \(\lambda\) is a nonzero integer divisible by \(p^{2d-2}\).
+Applying the determinant bound to a largest entry gives
+\begin{equation}\label{bidegree:minors}
+ p^{2d-2}\|w\|_\infty^2\le d!\,\|A\|_\infty^d .
+\end{equation}
+
+\paragraph{Incidence.}
+If \(0<\|A\|_\infty<p^2\), every integral linear equation on
+\(\operatorname{im} A\) holds for \(L\) modulo \(p\). Indeed, suppose
+\(n^tA=0\) and \(u=n^t L\) is a unit modulo \(p\). Multiplying
+\eqref{bidegree:dual} on the left and right by \(uI-Ln^t\) and
+its transpose kills the right side and leaves \(u^2 A\) on the
+left, a contradiction.
+
+The zero matrix contributes at most \(p^2\) pairs. Rank four is
+impossible by \eqref{bidegree:minors} since \(24R^4<p^6\).
+At rank one, \(A=\lambda vv^t\) with \(v\) primitive. The relation
+\(A_{03}=A_{12}\) gives \(v_0v_3=v_1v_2\), so \(v=u\otimes u'\)
+with primitive integral factors. To see integrality, write each
+column of the two-by-two array of \(v\) as a multiple of a
+primitive generator of the column line. The multiples are integers
+by B\'ezout. Incidence gives \(v_iL_j=v_jL_i\bmod p\), so the
+factors lift the two flag lines. Consequently
+\[
+ \|A\|_\infty\ge\|v\|_\infty^2
+ \ge\tfrac14\|u\|_2^2\|u'\|_2^2\ge p^{3/2}/4 .
+\]
+This excludes rank one even at radius \(2R\), as needed for
+differences below.
+
+\subsection{Counting planes by their normals}
+
+We need two counts for the rational planes \(\Pi\subset\Q^4\)
+that can occur as rank-two images. Write their primitive Pl\"ucker
+coordinates as a skew array \(w\), unique up to sign, and set
+\(b=\max|w_{ij}|\). Thus \(w\) is proportional to
+\((u_i v_j-u_j v_i)\) for any basis \(u,v\) of \(\Pi\).
+
+\begin{lemma}\label{bidegree:planes}
+For \(B\ge1\) there are \(O(B^4)\) planes with \(b\le B\).
+Among those contained in \(n^\perp\), for a primitive integral
+normal \(n\) of sup norm \(e\), there are \(O(B+B^3/e^2)\).
+\end{lemma}
+
+\begin{proof}
+We prove the second assertion first. Order the coordinates and
+choose the sign so \(n_3=e\). The equations \(wn=0\) show that
+\[
+ t=(w_{12},w_{20},w_{01})
+\]
+determines the whole array and satisfies
+\(n_i t_j\equiv n_j t_i\bmod e\) for \(0\le i,j<3\).
+By B\'ezout, \(t\) modulo \(e\) belongs to the cyclic subgroup
+generated by \((n_0,n_1,n_2)\). For \(4B\ge e\) we therefore have
+at most \(O(e(1+B/e)^3)=O(B^3/e^2)\) possibilities.
+
+For \(4B<e\) let \(S\) be the set of possible triples and
+\(k=\lfloor e/(4B)\rfloor\). Reduction modulo \(e\) is injective
+on the \(k\)-fold sumset \(kS\), which still maps into the same
+subgroup. Thus
+\[
+ 1+k(\#S-1)\le\#(kS)\le e
+\]
+when \(S\) is nonempty. For the lower bound order \(S\)
+lexicographically and between each consecutive pair \(u,v\)
+take the sums \((k-j)u+jv\) for \(0\le j\le k\). They increase
+strictly, sharing only successive endpoints. This gives
+\(\#S\ll B\).
+
+For the first assertion we find a short normal for every plane.
+Reorder and orient so \(w_{01}=b\). The Pl\"ucker relation gives
+\[
+ D=\begin{pmatrix}w_{02}&w_{03}\\ w_{12}&w_{13}\end{pmatrix},
+ \qquad \det D=bw_{23}.
+\]
+Modulo \(b\) the image \(G\) of \(D\) has size at most \(b\),
+including for composite \(b\). Indeed, the determinant of any
+two vectors in \(G\) vanishes modulo \(b\), so \(G\subset G^\perp\)
+for the determinant pairing. Character orthogonality gives
+\(\#G\,\#G^\perp=b^2\), by summing
+\(\exp(2\pi\mathrm i\det(u,v)/b)\) over \(u\in G\) and
+\(v\in(\Z/b\Z)^2\) in either order.
+
+Two inputs in \(\{0,\ldots,\lfloor\sqrt b\rfloor\}^2\)
+have the same image. Take their nonzero difference as \(n_2,n_3\).
+The first two equations of \(wn=0\) now give integral \(n_0,n_1\)
+of absolute value at most \(2\sqrt b\). The other equations follow
+since the first two rows span \(\Pi\). Divide out the common factor.
+There are \(O(e^3)\) primitive normals of sup norm exactly \(e\),
+so the second assertion gives the first by
+\[
+ \sum_{1\le e\le 2\sqrt B} e^3(B+B^3/e^2)\ll B^4 .
+ \qedhere
+\]
+\end{proof}
+
+\subsection{Rank two and its contribution inside a hyperplane}
+
+Consider rank-two matrices of radius \(S\le R\), and fix an image
+plane \(\Pi\) of height \(b\). By \eqref{bidegree:minors},
+\(pb\le\sqrt2 S\), so \(4b^2<p\). We first bound the number of flags
+per plane and then the number of matrices per flag.
+
+\paragraph{Flags on a plane.}
+A flag gives a point \(L=(1,y,x,xy)^t\) on the quadric
+\(q(v)=v_0v_3-v_1v_2=0\). It lies on the reduction of
+\(\PP(\Pi)\) by incidence. Indeed
+\(w_{ij}v_k-w_{ik}v_j+w_{jk}v_i=0\) on \(\Pi\), and \(w\)
+remains nonzero modulo \(p\). We show that a line carrying a
+balanced flag cannot be contained in this quadric. It then meets
+the quadric in at most two points.
+
+Suppose the reduction of the line is contained in the quadric.
+Two columns of \(w\) span \(\Pi\) and stay independent modulo
+\(p\). Take, for instance, those at an entry of size \(b\).
+On their linear combinations \(q\) becomes a binary quadratic
+with coefficients bounded by \(4b^2<p\). Since all three
+coefficients vanish modulo \(p\), they vanish over \(\Z\) too.
+
+A line on this quadric consists of rank-one matrices with one
+factor fixed. Indeed the sum of two rank-one matrices with both
+pairs of factors independent has rank two. Thus, up to interchanging
+the factors, \(\Pi=u\otimes\Q^2\) with \(u\) primitive integral.
+The basis \(u\otimes e_1,u\otimes e_2\) has minors
+\(0,\pm u_1^2,\pm u_1u_2,\pm u_2^2\), of gcd one, so
+\(b=\|u\|_\infty^2\). Hence one flag coordinate lifts to \(u\)
+with \(\|u\|_2^2\le 2b<\sqrt p\), contradicting the threshold
+\(p^{3/8}\). This proves both the bound on flags and the
+nonvanishing of \(q\) on \(\Pi\) whenever such a flag occurs.
+
+\paragraph{Matrices at one flag.}
+Choose \(i,j\) with \(|w_{ij}|=b\). Projection onto these two
+coordinates identifies \(\Pi\) with \(\Q^2\). Consequently the
+symmetric matrices supported on \(\Pi\) are parametrized by the
+three entries of their symmetric principal block on \(i,j\).
+Indeed if the columns of \(P\) are the basis of \(\Pi\) projecting
+to the standard basis, the matrix with block \(D\) is \(PDP^t\).
+The equation \(A_{03}=A_{12}\) imposes one nonzero linear relation
+on the block, as seen by testing \(vv^t\) with \(v\in\Pi\).
+
+Any nonzero difference at this flag lies in \(\mathcal D_{xy}\),
+has radius at most \(2R\), and has image in \(\Pi\). Rank one
+was excluded, so its image is exactly \(\Pi\). The determinant of
+its principal block therefore has absolute value at least \(p^2b^2\)
+by the factorization of the second minors. Drop the coordinate of
+largest absolute coefficient in the linear relation. If each of
+the other two entries changes by less than \(pb/4\), the dropped
+entry changes by less than \(pb/2\), contradicting this determinant
+bound. Subdividing the two retained intervals gives
+\begin{equation}\label{bidegree:plane}
+ O\big((S/(pb))^2\big)\quad\text{matrices per plane and flag}.
+\end{equation}
+
+Set \(T=S/p\). On dyadic ranges \(B\le b<2B\) we need only
+\(1\le B\le2T\). By Lemma~\ref{bidegree:planes} the total number
+of rank-two pairs of radius at most \(S\) satisfies
+\[
+ N_2(S)\ll\sum_B B^4(T/B)^2\ll T^4\ll p^2.
+\]
+For images contained in a fixed \(n^\perp\), with
+\(e=\|n\|_\infty\) and \(n\) primitive, the restricted count satisfies
+\begin{equation}\label{bidegree:inside}
+ N_{2,n}(S)\ll\sum_B(B+B^3/e^2)(T/B)^2\ll T^2+T^3/e^2 .
+\end{equation}
+
+\subsection{Rank three by subtraction}
+
+Fix a hyperplane image \(n^\perp\), with \(n\) primitive and
+\(e=\|n\|_\infty\). The signed triple minors of a basis of this
+hyperplane give a normal, so its primitive Pl\"ucker coordinates
+are the entries of \(n\) up to signs and order. Put
+\[
+ D_e=(p^4 e^2)^{1/3}.
+\]
+By \eqref{bidegree:minors}, any matrix with this image has radius
+at least \(D_e/6^{1/3}\). We will subdivide into cells so that,
+at each flag in a cell, subtraction reduces the rank.
+
+By swapping coordinates in the two binary factors, arrange that
+\(|n_3|=e\). These permutations preserve the equation \(A_{03}=A_{12}\).
+The five entries
+\[
+ A_{00},\ A_{01},\ A_{02},\ A_{11},\ A_{22}
+\]
+control all the others. Indeed \(n^tA=0\) determines \(A_{30}\)
+from the first column, hence \(A_{12}=A_{03}\). This completes the
+top left three-by-three block. The same equations determine the
+rest of the last row and, by symmetry, the last column.
+Each of these three steps increases the maximum entrywise error
+by at most a factor of three.
+
+Partition the five coordinates into intervals of length \(D_e/54\).
+There are \(O((R/D_e)^5)\) cells when this image occurs.
+Inside one cell differences have radius at most \(D_e/2<R\).
+The number of possible flags is at most \(2p\), since incidence
+gives the nontrivial equation
+\[
+ n_0+n_2x+(n_1+n_3x)y=0\pmod p .
+\]
+For each \(x\) it gives at most one \(y\), except when both
+coefficients vanish, which occurs for at most one \(x\).
+
+Keep one matrix at each flag present in the cell and subtract it
+from the others at that flag. The differences still satisfy
+\eqref{bidegree:dual}. They have rank two, since rank one is
+excluded and their radius is too small for rank three in this
+hyperplane. Knowing the flag and the difference recovers the
+original matrix in the cell. Apply \eqref{bidegree:inside} at
+\(S=D_e/2\). Including the kept matrices, the number of pairs in
+one cell is
+\[
+ \ll p+(D_e/p)^2+(D_e/p)^3/e^2\ll p,
+\]
+since \(D_e\ll R\ll p^{3/2}\) and \(D_e^3=p^4e^2\).
+
+Finally \(e\le\sqrt6\,R^{3/2}/p^2\). Summing over the
+\(O(e^3)\) possible normals at each integer height \(e\), the
+rank-three count satisfies
+\[
+ N_3(R)\ll \sum_{1\le e\le\sqrt6\,R^{3/2}/p^2}
+     e^3p\left(\frac{R}{p^{4/3}e^{2/3}}\right)^5
+ \ll R^6/p^7\ll p^2 ,
+\]
+where the remaining power sum is \(\sum_{e\le E}e^{-1/3}\ll E^{2/3}\).
+Together the ranks give \eqref{bidegree:short} and hence
+Proposition~\ref{bidegree:poisson}.\hfill\(\square\)
+
+In particular \eqref{bidegree:bound} holds with length threshold
+\(c_1p^{0.49}\) for any fixed \(c_1>0\), with a constant depending
+on \(c_1\). This threshold exceeds \(p^{3/8}\) for large \(p\),
+and a trivial box count suffices at the finitely many other primes.

@@ -1,0 +1,106 @@
+\section{Counting in groups of four}\label{sec:family}
+
+Write \(r_2=r,\ r_3=s,\ r_4=h\), and \(P_i=(r_i,0)\). The chord law
+gives \(P_2+P_3+P_4=O\). Completing the square gives
+\[
+ g(x)=(x-r)(x-s)(x-h)+(ax+b)^2/4,\qquad \Delta=16\Disc g.
+\]
+In general the \(r_i\) are \emph{not} the roots of \(g\). The roots
+of \(g\) give the abscissas of the nonzero points of order two.
+
+A \emph{cylinder} is a union of residue classes of the labels modulo
+a fixed integer \(m\ge1\). A single class contains
+\begin{equation}\label{family:volume}
+ 12H^8/m^4+O_m(H^7)
+\end{equation}
+labels of \(\HH\). Indeed the region for \((r,s)/H^2\) is the
+square \([-1,1]^2\) with two triangles of area \(1/2\) cut off.
+Its area is three. Tiling the dilated region by squares of side \(m\)
+gives \(3H^4/m^2+O_m(H^2)\) points of the prescribed residues.
+The \(a,b\) intervals supply the other factors. At most four
+values of \(b\) per triple \(a,r,s\) are singular since \(\Delta\)
+has leading term \(-27b^4\). The twelve in \eqref{family:volume}
+is a volume, independent of the Selmer calculation.
+
+\subsection{Two tests at fixed primes}
+
+For \(p>100\) impose good reduction of \eqref{curve} and consider
+the following tests over \(\F_p\).
+\begin{itemize}
+\item \(A_p\). The cubic \(g\) splits and the images of \(P_2,P_3\)
+generate \(E_A(\F_p)/2E_A(\F_p)\).
+\item \(B_p\). The cubic \(g\) is irreducible and \(r\ne s\bmod p\).
+\end{itemize}
+Call a cylinder \emph{good} if it imposes \(A_q\) and \(B_\ell\)
+at two fixed primes. We may subdivide it into single classes with
+\(q\ell\mid m\).
+
+\begin{lemma}\label{family:strict}
+On a good cylinder \(E_A[2](\Q)=0\). The three marks have distinct
+abscissas. Write \(k(A)\) for the size of the kernel of localization
+at \(q\) on the Selmer group. Then
+\begin{equation}\label{four}
+ n(A)=k(A)-1,\qquad S(A)=4+4n(A).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A rational root of \(g\) would be integral at \(\ell\), contradicting
+\(B_\ell\). At \(q\), reduction is onto with uniquely \(2\)-divisible
+kernel by good reduction and the formal group law. Thus
+\(E_A(\Q_q)/2E_A(\Q_q)\) has the size of the doubling kernel
+over \(\F_q\), namely four. The marked classes give all three
+nonzero elements since their sum vanishes. They are distinct already
+over \(\Q\), and their ordinates agree. Translation by their subgroup
+meets the localization kernel once in each coset.
+\end{proof}
+
+We call the classes in that kernel \emph{strict}. The zero class is
+strict by definition. The \(n(A)\) nonzero strict classes will be
+the objects we count.
+
+\begin{lemma}\label{family:density}
+For each prime \(p>100\), each of \(A_p,B_p\) holds on at least a
+\(1/32\) fraction of \(\F_p^4\).
+\end{lemma}
+\begin{proof}
+Count the \(p^2\) cubics \(X^3+uX+v\) by the number \(j\) of
+distinct roots in \(\F_p\), writing \(N_j\) for the counts.
+Ordering three distinct roots of sum zero gives
+\(N_3\ge(p^2-3p)/6\). Counting a cubic with one chosen root gives
+\(\sum jN_j=p^2\), so \(N_0=N_2+2N_3\). Both strata \(j=3,0\)
+are separable.
+
+Take two ordered affine points with different abscissas on
+\(Y^2=X^3+uX+v\). Write their line as \(Y=cX+d\).
+The substitution
+\[
+ X=x+a^2/12,\qquad Y=y+(ax+b)/2,\qquad
+ a=2c,\quad b=2d+a^3/12
+\]
+sends \(y=0\) to the line. The three intersection abscissas in \(X\)
+sum to \(c^2\), so their \(x\)-coordinates sum to zero. This
+constructs a label, and completing the square recovers the short
+curve and the ordered points. The construction is injective.
+
+Each curve has \(N\ge p+1-2\sqrt p\ge4p/5\) points by Hasse's
+bound. In the split case exactly \(6/16\) of the \(N^2\) ordered
+pairs generate the quotient by doubling. All are affine with
+distinct abscissas, since equal or opposite points have the same
+image. In the irreducible case at least \(N^2-4N\) pairs are
+affine with distinct abscissas. Multiplying by \(N_3,N_0\)
+respectively proves both bounds.
+\end{proof}
+
+\begin{proposition}\label{family:exhaust}
+Any nonempty cylinder contains a finite disjoint union of good
+residue classes of relative density at least \(1-\eta\), for
+any \(\eta>0\).
+\end{proposition}
+\begin{proof}
+Take two disjoint lists of \(j\) primes above \(100\) away from
+the modulus. Require a success of the first test in the first list
+and of the second test in the second. By \eqref{family:volume}
+and the Chinese remainder theorem, the limiting fraction missed is
+at most \(2(31/32)^j\). Choose \(j\) large and split by the combined
+residues, fixing a pair of witnessing primes on each successful part.
+\end{proof}

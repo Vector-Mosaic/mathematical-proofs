@@ -1,0 +1,97 @@
+\section{A lower bound is enough}\label{sec:logic}
+
+Fix a good residue class \(\D\) of modulus \(m\). Write
+\(\nf=\#(\D\cap\HH)\), and divide sums on \(\D\cap\HH\) by \(\nf\)
+when writing \(\av{\cdot}_{\D}\). For \(Y\ge0\) put
+\[
+ \badt_Y=\{A:\ p^2\mid\Delta(A)\ \text{for some prime }p>Y\}.
+\]
+We need control of the Selmer mass supported on this set when
+\(Y\) grows with the box.
+
+\begin{theorem}[Weighted square-divisor estimate]\label{assembly:weighted}
+For every fixed \(\beta>0\), some \(c=c(\beta)>0\) satisfies
+\begin{equation}\label{main:tail}
+ \av{S\,\ind_{\badt_{H^\beta}}}_{\D}
+       \ll_{\D,\beta} H^{-c}.
+\end{equation}
+\end{theorem}
+
+Here and below implied constants may depend on fixed choices.
+Section~\ref{sec:arithmetic} and the
+\georef{sec:alternative}{supplement} give separate proofs.
+For the mean, decay to zero at \(\beta=1/7\) suffices.
+
+\subsection{The finite count}
+Bhargava and Ho represent Selmer classes by rational orbits of
+\(2\times2\times2\times2\) arrays, called hypercubes. We count integral
+arrays with two weights. A real weight \(w\) of compact support
+shares at most one unit among the points of each integral orbit.
+A second weight tests local conditions and divides by local
+multiplicities at primes up to \(P\). We denote the resulting sum,
+divided by \(\nf\), by \(R_P^w(H)\). The exact definition is in
+Section~\ref{sec:finite}.
+
+\begin{proposition}[One-sided comparison]\label{assembly:limit}
+For every \(0<\epsilon<1\) we can choose \(w\) such that
+\begin{align}
+ \lim_{P\to\infty}\lim_{H\to\infty}R_P^w(H)&\ge2(1-\epsilon),
+ \label{lower:one}\\
+ R_P^w(H)&\le
+ \av{n\,\ind_{\badt_P^c}}_{\D}
+ +O_{\D,w}(P^{-1})+o_{H\to\infty}(1)
+ +O\!\left(\av{S\,\ind_{\badt_{H^{1/7}}}}_{\D}\right).
+ \label{lower:two}
+\end{align}
+The inequality holds for all sufficiently large fixed \(P\).
+The term tending to zero may depend on \(P\).
+\end{proposition}
+
+To see the point of the direction in \eqref{lower:two}, suppose that
+one rational class has two integral orbits because of a single prime
+\(p\). With \(P\ge p\), each receives at most half a unit. If \(P<p\),
+the pair could receive two units. The proof first removes tensors with
+exceptional reduction. On the remaining tensors the missed factors
+above \(H^{1/7}\) have bounded product, since \(|\Delta|\ll H^{12}\).
+We can therefore charge even the excess to genuine Selmer classes.
+Only here do we need \eqref{main:tail}. The compact support may also
+cause an undercount. That costs us nothing in the inequality.
+
+\subsection{Passing from the lower bound to equality}
+
+\begin{proof}[Proof of Theorem~\ref{main} from the two estimates]
+Fix \(w\) and \(P\), let \(H\) tend to infinity, then let \(P\)
+tend to infinity. By \eqref{main:tail}--\eqref{lower:two},
+\[
+ \liminf_{P\to\infty}\liminf_{H\to\infty}
+        \av{n\,\ind_{\badt_P^c}}_{\D}\ \ge\ 2(1-\epsilon).
+\]
+Only now let \(\epsilon\) decrease to zero. As \(n\ge0\), equation
+\eqref{four} gives \(\liminf_H\av{S}_{\D}\ge12\).
+
+For a cylinder \(\mathcal C\) of density \(\delta\), normalize its
+contribution by the size of the \emph{whole} family,
+\[
+ M_{\mathcal C}(H)
+   =\frac{1}{\#\HH}\sum_{A\in\mathcal C\cap\HH} S(A).
+\]
+Proposition~\ref{family:exhaust} supplies disjoint good classes of total
+density at least \((1-\eta)\delta\). Keep only those summands and
+let \(\eta\) decrease to zero. Doing the same on the complement gives
+\[
+ \liminf_H M_{\mathcal C}\ge12\delta,\qquad
+ \liminf_H M_{\mathcal C^c}\ge12(1-\delta).
+\]
+The two contributions sum to the full mean. Its upper limit is at
+most twelve by \cite[Theorem~1.1(g)]{BH}, so both lower bounds are
+equalities and both limits exist. For a nonempty cylinder divide
+by its limiting frequency \(\delta>0\).
+\end{proof}
+
+In particular \(\av{n}_{\D}\to2\). Subtracting the lower bound
+for \(n\,\ind_{\badt_P^c}\) from this limit also gives
+\begin{equation}\label{pre:tail}
+ \lim_{P\to\infty}\limsup_{H\to\infty}
+              \av{n\,\ind_{\badt_P}}_{\D}=0 .
+\end{equation}
+This will let us impose infinitely many local conditions.

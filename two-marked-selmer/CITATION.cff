@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite the version you examined and credit Justin Sublette with ChatGPT Astra 6.3 (Apeiros framework)."
+title: "The average size of the 2-Selmer group of elliptic curves with two marked points — Lean 4 formalization"
+type: software
+authors:
+  - family-names: Sublette
+    given-names: Justin
+version: "1"
+date-released: "2026-12-22"
+repository-code: "https://github.com/Vector-Mosaic/mathematical-proofs"
+repository-artifact: "https://github.com/Vector-Mosaic/mathematical-proofs/releases/tag/two-marked-selmer-v1"
+url: "https://vmosaic.com/research/two-marked-selmer"
+license-url: "https://github.com/Vector-Mosaic/mathematical-proofs/blob/main/LICENSE"
+abstract: "An unconditional Lean 4.36.0 and Nanoda 0.4.17 kernel-verified proof (733 modules, 126,849 declarations, standard axioms only) establishing that the average size of the 2-Selmer group in the Bhargava–Ho two-marked family of elliptic curves over Q tends to exactly 12, including over every nonempty fixed union of residue classes and squarefree discriminants."
+keywords:
+  - elliptic curves
+  - 2-Selmer group
+  - arithmetic statistics
+  - Bhargava-Ho
+  - number theory
+  - Lean
+preferred-citation:
+  type: unpublished
+  status: preprint
+  authors:
+    - family-names: Sublette
+      given-names: Justin
+  title: "The average size of the 2-Selmer group of elliptic curves with two marked points"
+  notes: "With ChatGPT Astra 6.3 (Apeiros framework). Proposed proof and unconditional Lean 4 formalization, version 1."
+  year: 2026
+  month: 12
+  version: "1"
+  date-released: "2026-12-22"
+  url: "https://github.com/Vector-Mosaic/mathematical-proofs/releases/tag/two-marked-selmer-v1"
+  license-url: "https://github.com/Vector-Mosaic/mathematical-proofs/blob/main/LICENSE"

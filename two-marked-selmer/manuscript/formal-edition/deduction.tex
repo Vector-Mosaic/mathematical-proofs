@@ -1,0 +1,66 @@
+\clearpage
+\section{Deducing the mean from three estimates}\label{sec:deduction}
+
+Fix a good cylinder \(\mathcal D\). A class in the kernel of
+localization at \(q\) will be called \emph{strict}. Our immediate
+goal is to count the nonzero strict classes. Set
+\[
+ A(H)=\av{k-1}_{\mathcal D},\qquad
+ T_{\mathcal D}(H)=
+ \av{S\,{\bf1}_{\{\exists p>H^{1/7}:\ p^2\mid\Delta\}}}_{\mathcal D}.
+\]
+We give the deduction first to make clear how much uniformity is
+needed. Section~\ref{sec:assembly} establishes the following facts.
+
+\begin{enumerate}
+\item \textbf{A finite count.}
+For each sufficiently large \(P\), count integral orbits with local
+tests and inverse multiplicities through \(P\). Denote the result,
+divided by the number of labels in \(\mathcal D\), by \(R_P(H)\).
+Lemma~\ref{assembly:finite} gives
+\[
+ \lim_{H\to\infty}R_P(H)=v_P,\qquad \lim_{P\to\infty}v_P=2.
+\]
+\item \textbf{An error bound.}
+The finite count errs on the high side.
+Proposition~\ref{assembly:limit} gives
+\[
+ 0\le R_P(H)-A(H)
+ \le C_{\mathcal D}/P+o_{H\to\infty}(1)+C\,T_{\mathcal D}(H).
+\]
+The term tending to zero can depend on \(P\).
+\item \textbf{A weighted sieve.}
+Proposition~\ref{assembly:weighted} gives \(T_{\mathcal D}(H)\to0\)
+with a power saving.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First fix \(P\). The estimates give
+\[
+ v_P-C_{\mathcal D}/P \ \le\ \liminf_{H\to\infty} A(H)
+ \ \le\ \limsup_{H\to\infty} A(H)\ \le\ v_P.
+\]
+Letting \(P\to\infty\) gives \(A(H)\to2\). Hence, on this cylinder,
+\[
+ \av{S}_{\mathcal D}=4+4A(H)\longrightarrow 4+4\cdot2=12 .
+\]
+The same holds on a finite disjoint union of such cylinders by addition.
+Now fix a cylinder \(\mathcal C\) of density \(\delta\).
+Measure its contribution \(M_{\mathcal C}(H)\) by dividing its Selmer
+sum by the size of the \emph{full} family. For every \(\eta>0\),
+Proposition~\ref{family:exhaust} supplies a finite union of good cylinders
+inside \(\mathcal C\) of density at least \(\delta(1-\eta)\). Positivity
+and then \(\eta\to0\) give
+\[
+ \liminf M_{\mathcal C}\ge12\delta,\qquad
+ \liminf M_{\mathcal C^c}\ge12(1-\delta),
+\]
+where the second inequality is the same argument on the complement.
+The two contributions add to the full mean, whose upper limit is at
+most twelve by \cite[Theorem~1.1(g)]{BH}. We give a proof in
+Section~\ref{sec:upper} as well.
+Hence \(M_{\mathcal C}\to12\delta\). For nonempty \(\mathcal C\)
+we have \(\delta>0\), and division by its limiting frequency gives
+the claimed mean.
+\end{proof}
+

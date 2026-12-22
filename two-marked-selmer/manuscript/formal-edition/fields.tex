@@ -1,0 +1,216 @@
+\section{The cubic field and the large-index tail}\label{sec:fields}
+
+Write \(F=\Q[x]/(g)\) for the cubic field of an irreducible
+completed cubic, \(O=\mathcal O_F\), \(D=|\Disc F|\) and
+\(h_2=\#\Cl(O)[2]\). Irreducibility holds on every good cylinder.
+At a node, \(p^2\mid\Delta\) forces \(p\) to divide the index of
+a cubic order. This lowers the bound on \(D\). First we use it to
+bound the weight of each label counted in Section~\ref{sec:distinguished}.
+Once \(p>H^{7/2}\), it is more efficient to sum over the fields
+themselves. We then have to recover the short equation from the
+field and the marks from the equation.
+
+\subsection{From a node to a small discriminant}
+
+Put \(f(Z)=Z^3+A_4Z+A_6\) as in \eqref{packing:short} and let
+\(\theta\in O\) be a root. Rescaling \(Z\) by \(H^2\) bounds all
+conjugates of \(\theta\) by \(O(H^2)\). Since differences of roots
+scale by \(36\) and \(\Delta=16\Disc g\),
+\begin{equation}\label{fields:disc}
+ D[O:\Z[\theta]]^2=|\Disc f|=6^{12}|\Delta|/16\ll H^{12}.
+\end{equation}
+
+\begin{lemma}\label{fields:index}
+If \(p>3\), \(p^2\mid\Delta\), and \(g\bmod p\) has a double
+and a simple root, then \(p^2D\le |\Disc f|\).
+\end{lemma}
+\begin{proof}
+The coordinate change is invertible modulo \(p\). Translate the
+double root of \(f\) to zero by an integer shift. With \(z\) the
+translated generator its equation is
+\[
+ z^3+u z^2+p d z+p^2 e=0,\qquad p\nmid u.
+\]
+Indeed the constant term \(v\) initially lies in \(p\Z\), and the
+discriminant modulo \(p^2\) is \(-4u^3v\), proving \(p^2\mid v\).
+Set \(w=(z^2+uz+pd)/p\). Then \(zw=-pe\) and
+\(w^2-dw=-e(z+u)\), so
+\[
+ w^3-dw^2+uew-pe^2=0.
+\]
+Thus \(1,z,w\) lie in \(O\). Their lattice contains \(\Z[\theta]\)
+with index \(p\), by the triangular change of basis from \(1,z,z^2\).
+Now apply \eqref{fields:disc}.
+\end{proof}
+
+The simple root matters. For \(x^3-p\) at \(p>3\), the discriminant
+has valuation two but a root generates the maximal order locally.
+
+\subsection{Counting possible generators}
+
+Write \(M(z)=\max_\sigma|\sigma z|\), with \(\sigma\) running over
+the three embeddings into \(\C\). In a fixed integral basis let
+\([u,v]\) be the signed determinant of \(1,u,v\). It is integral on
+\(O\times O\), and expansion of the embedding determinant gives
+\begin{equation}\label{fields:det}
+ |[u,v]|\sqrt D \le 6M(u)M(v).
+\end{equation}
+
+\begin{lemma}\label{fields:trace}
+The number of \(z\in O\) with \(\tr z=0\) and \(M(z)\le X\) is
+\[
+ \ll 1+XD^{-1/6}+X^2D^{-1/2}.
+\]
+\end{lemma}
+\begin{proof}
+If there are at least two such elements, take a shortest nonzero
+difference \(w\) and set \(L=M(w)\le 2X\). A nonzero trace-zero
+element cannot be rational, so it generates the cubic field. Since
+\([w,w^2]\ne0\), \eqref{fields:det} gives \(\sqrt D\le 6L^3\).
+
+The integer \([w,z]\) has \(O(1+LX/\sqrt D)\) possible values.
+Equal values force a difference in \(\Q+\Q w\), hence in
+\(\Q w\) by the trace condition. Along this line distinct
+points are at least \(L\) apart and the diameter is at most \(2X\).
+Multiplying by \(O(1+X/L)\) proves the claim.
+\end{proof}
+
+\subsection{Weight and multiplicity}
+
+\begin{lemma}\label{fields:bound}
+For \(d=\rank E(\Q)\) and every \(\eps>0\),
+\[
+ d\le\log_2 h_2+O(1+\omega(|\Delta|)),\qquad
+ S\ll_\eps H^\eps h_2,\qquad h_2\ll D^{0.2785}.
+\]
+A fixed short equation \(U^2=f(Z)\) arises from at most
+\(O_\eps(H^\eps h_2^{0.81})\) ordered labels in the box.
+\end{lemma}
+\begin{proof}
+The pointwise bound \(h_2\ll D^{0.2785}\) is the cubic case of
+\cite[Theorem~1.1 and \S5.1]{BST}, rounding the exponent up.
+Appendix~\ref{sec:classgroups} gives a direct derivation.
+We explain how to use the field discriminant here, since the
+discriminant of the equation can be much larger.
+
+\par\smallskip\noindent\emph{Descent.}
+The three roots identify \(E[2]\) with the kernel of the product
+on the three permuted copies of \(\mu_2\). The diagonal splits
+the product since three is odd. Thus Shapiro's lemma and Kummer theory
+inject \(H^1(\Q,E[2])\) into \(F^\times/F^{\times2}\).
+Selmer classes are unramified away from \(2\Delta_{\rm sh}\) at
+finite primes by good reduction. Their images have even valuations
+away from primes of \(F\) above these primes. To count the images, record
+the remaining valuation parities, at most \(3\omega(|2\Delta_{\rm sh}|)\)
+bits. With all valuations even, a principal ideal is a square, whose
+square root gives a class killed by two. The kernel consists of units
+modulo squares and has size at most eight by the unit theorem.
+
+This proves the rank and weight bounds since
+\(2^d\le\#\Sel_2(E)\), \(\Delta_{\rm sh}=6^{12}\Delta\),
+and a positive integer with \(m\) distinct prime factors is at least
+\((m+1)!\). In particular \(m=o(\log H)\) for discriminants
+\(O(H^{12})\). The argument applies to any short equation of this
+size with irreducible cubic and root field \(F\).
+
+\par\smallskip\noindent\emph{Integral points.}
+Let \(N_f\) count points in
+\(|Z|\le (C H)^2,\ |U|\le (C H)^3\) for fixed \(C\) large enough
+to include the marks and satisfy \(|A_j|\le(CH)^j\).
+Lemma~\ref{packing:repulsion} gives, for any \(\delta>0\),
+\[
+ N_f\ll_\delta H^\delta \exp((c+\delta)d),
+ \qquad c=\mathcal B(1/2).
+\]
+Here \(c<0.27823870\) and \(c/\log 2<0.4015\).
+For example, use \(v=1/\sqrt3-1/2<0.07735028\), monotonicity in
+\(v\), and the expansion
+\[
+ \log x=2\sum_{j=0}^9\frac{w^{2j+1}}{2j+1}+E,\qquad
+ |E|\le\frac{2|w|^{21}}{21(1-w^2)},\qquad w=\frac{x-1}{x+1},
+\]
+evaluating \(\log v\) at the endpoint as \(\log(16v)-4\log 2\).
+Choose \(\delta\) with \((c+\delta)/\log2<0.4015\) and
+\(2\delta<\eps/2\). Absorbing the prime-factor cost gives
+\(N_f\ll_\eps H^{\eps/2} h_2^{0.4015}\).
+
+The ordered marks determine the chord \eqref{packing:chord}.
+If they coincide, take the tangent. Substituting the line in the
+cubic gives a repeated intersection there, and this nonvertical
+line is then the unique tangent by nonsingularity. Its slope and
+intercept recover \(a,b\), and the abscissas recover \(r,s\).
+The multiplicity is therefore at most
+\(N_f^2\ll_\eps H^\eps h_2^{0.803}\), slightly stronger than required.
+
+\end{proof}
+
+\begin{lemma}\label{fields:moment}
+Summing over isomorphism classes of cubic fields of both signatures,
+for \(Y\ge1\) we have
+\[
+ \sum_{D\le Y}h_2\ll Y\log^5(2Y).
+\]
+\end{lemma}
+\begin{proof}
+There are \(O(Y)\) fields by Davenport--Heilbronn
+\cite[Theorem~1]{DHS}. For each signature the average of \(h_2\)
+is bounded by Bhargava--Varma \cite[Theorem~1(a),(b)]{BV}.
+This even gives \(O(Y)\). Appendix~\ref{sec:classgroups} proves
+the displayed bound directly.
+\end{proof}
+
+\subsection{Two ranges for the weighted count}
+
+For \(T=H^t\), \(2.16\le t\le3.5\), each label counted by
+Proposition~\ref{distinguished:bound} has \(D\ll H^{12}/T^2\) by
+Lemma~\ref{fields:index}. Multiplying \eqref{distinguished:eq1}
+by the weight bound of Lemma~\ref{fields:bound} gives
+\[
+ H^{-8}\sum_{\mathcal A(T)} S
+ \ll_\eps H^{-t+\max(0,2t-5)+0.2785(12-2t)+\eps}.
+\]
+The exponent before \(\eps\) is convex with endpoint values
+\(-0.02112\) and \(-0.1075\). The saving is uniform and absorbs
+the logarithmic number of dyadic blocks.
+
+\begin{proposition}\label{fields:mass}
+For \(Y\ge1\) and \(\alpha=0.81\cdot0.2785=0.225585\),
+\[
+ \sum_{D\le Y}S\ll_\eps H^\eps
+ \left(Y^{1+\alpha}+H^2Y^{5/6+\alpha}+H^4Y^{1/2+\alpha}\right)
+\]
+where the sum runs over ordered labels with irreducible \(g\).
+\end{proposition}
+\begin{proof}
+By \eqref{fields:disc} we may decrease \(Y\) to \(O(H^{12})\).
+On \(X/2<D\le X\), every short equation gives a trace-zero
+generator \(\theta\) with \(M(\theta)\ll H^2\).
+Its minimal polynomial recovers the equation, so
+Lemma~\ref{fields:trace} gives
+\(O(1+H^2 X^{-1/6}+H^4 X^{-1/2})\) equations per field,
+including when \(\Z[\theta]\) is a proper suborder.
+Each equation contributes at most
+\(O_\eps(H^{\eps/2}h_2^{1+0.81})\) by Lemma~\ref{fields:bound}.
+Use \(h_2^{0.81}\ll X^\alpha\) pointwise and apply
+Lemma~\ref{fields:moment} to the remaining \(h_2\), absorbing
+the logarithms into \(H^{\eps/2}\). The total on this block is
+\[
+ \ll_\eps H^\eps X^{1+\alpha}
+       (1+H^2 X^{-1/6}+H^4 X^{-1/2}).
+\]
+All three powers of \(X\) are positive, so dyadic summation proves
+the proposition.
+\end{proof}
+
+\begin{proposition}\label{fields:cutoff}
+The sum of \(S\) over labels with irreducible \(g\) for which some
+\(p>H^{7/2}\) satisfies \(p^2\mid\Delta\) and \(g\bmod p\) has a double
+and a simple root is \(O_\eps(H^{7.627925+\eps})\).
+\end{proposition}
+\begin{proof}
+Lemma~\ref{fields:index} places all these labels in \(D\ll H^5\),
+regardless of how many such primes occur. In
+Proposition~\ref{fields:mass} with \(Y\asymp H^5\) the last term
+dominates, giving the exponent \(4+5(1/2+\alpha)=7.627925\)
+before \(\eps\).
+\end{proof}

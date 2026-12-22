@@ -1,0 +1,196 @@
+\clearpage
+\section[The distinguished tensor]{The distinguished tensor at large primes}\label{sec:distinguished}
+
+\begin{proposition}\label{distinguished:bound}
+Fix a good cylinder. For \(T=H^t\), \(2.16\le t\le3.5\), let
+\(\mathcal A(T)\) consist of its labels in \(\mathcal F(H)\) admitting
+a prime \(T\le p<2T\) with \(p^2\mid\Delta\) and a double and a simple
+root of \(g\bmod p\). Uniformly,
+\begin{equation}\label{distinguished:eq1}
+ \#\mathcal A(T)\ll \frac{H^8}{T}\max\{1,T^2/H^5\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Choose one such prime for each ordered label. We encode the label by
+an integral tensor with two slices. The first admits a sparse
+parametrization, and the second is close to a scalar multiple of the
+first. We reduce only the three slots common to the slices.
+
+\paragraph{The two slices.}
+Swap the basis vectors in the first slot of \(B_0\) in
+\papereqref{orbits:arrays}. Index coefficients by the slots occupied by
+\(e_2\), writing \(\{i,j,k\}=\{2,3,4\}\). The resulting tensor \(C\)
+vanishes except for
+\[
+ C_1=C_{jk}=1,\qquad C_{234}=a,\qquad C_{1jk}=-r_i,\qquad C_{1234}=b.
+\]
+Every \(\SL_2(\R)^4\)-translate of \(C\) recovers the label, since
+its invariant \papereqref{orbits:invariants} is \((-a,-b,r,s)\).
+
+Take \(H\) large, so \(p>2H^2\) and \(p>3\). Lift the double root
+to \(0\le u<p\). In \(g(u+X)=X^3+cX^2+dX+e\), \(c\) is a unit
+and \(p\mid d,e\) in \(\Z_{(p)}\). The discriminant is
+\(-4c^3e\bmod p^2\), whence \(p^2\mid e\). The \(r_i\) remain
+distinct modulo \(p\) by Lemma~\paperref{family:strict} and the height
+bounds. If \(u\equiv r_i\), then \(z=(au+b)/2\equiv0\) and
+\(g'(u)\equiv(r_i-r_j)(r_i-r_k)\ne0\bmod p\), a contradiction.
+Thus \(\prod_{i>1}(r_i-u)\equiv z^2\bmod p^2\) is a unit.
+
+Put \(v_1=u\), choose integers \(v_i\equiv z/(r_i-u)\bmod p^2\)
+for \(i>1\), and write
+\[
+ U(v)=\begin{pmatrix}1&0\\v&1\end{pmatrix},\qquad
+ D(d)=\operatorname{diag}(d,d^{-1}).
+\]
+For \(C'=(\bigotimes_i U(v_i))C\), expansion gives
+\[
+ \begin{aligned}
+ C'_{1jk}&=u-r_i+v_jv_k\equiv0 &&\pmod{p^2},\\
+ C'_{234}&=a+\sum_{i>1}v_i\equiv g'(u)/z\equiv0 &&\pmod p,\\
+ C'_{1234}&=2z+\sum_{i>1}(u-r_i)v_i+v_2v_3v_4\equiv0 &&\pmod{p^2}.
+ \end{aligned}
+\]
+Put \(\sigma_0=\sqrt p\). Applying \(D(\sigma_0)\) in every slot to \(C'\)
+multiplies entry \(I\) by \(p^{2-|I|}\), giving an integral tensor
+\(B\) whose first slice is
+\begin{equation}\label{distinguished:eq2}
+ \sum_{i=2}^4 e_1^{(i)}\otimes e_2^{(j)}\otimes e_2^{(k)}
+   + (C'_{234}/p)\, e_2\otimes e_2\otimes e_2 .
+\end{equation}
+Superscripts indicate placement in the original slot order.
+
+\paragraph{Reduction.}
+Write \(R=\sqrt H,\ h_0=\sqrt T/H,\ L=Rh_0\).
+Applying \(D(d_i)\) to \(C\) with \(d_1=H,\ d_i=R\) for \(i>1\)
+gives a tensor \(C_0\) of norm at most \(R\) by the height bounds.
+Thus
+\begin{equation}\label{distinguished:eq3}
+ B=(\bigotimes_i g_i)C_0,\qquad
+ g_i=D(\sigma_0)U(v_i)D(d_i)^{-1},\qquad
+ g_1=U(u/p)D(\sigma_0/H).
+\end{equation}
+For \(i>1\), row reduction as in Lemma~\ref{endpoints:body}
+gives \(\gamma_i\in\SL_2(\Z)\) and dyadic \(s_i\ge1\) with
+\(M_i=D(s_i)\gamma_i g_i\) and its inverse bounded.
+Act on \(B\) by these three \(\gamma_i\), giving an integral tensor
+\(V\) with slices \(S,W\) in the first slot.
+
+We may take \(s_i\le R\). Indeed \(F_i(C)=F_i(B_0)\) for \(i>1\)
+since swapping the first slot preserves the cube discriminant.
+These quartics have no rational projective zero by
+Lemma~\paperref{orbits:translation} and Lemma~\paperref{family:strict}.
+Each \(D(\sigma_0)U(v_i)\) is proportional to a rational matrix, so
+\(F_i(V)(e_1)\) is a nonzero integer. By quartic covariance it
+equals \(F_i(C_0)(g_i^t\gamma_i^t e_1)\), of size
+\(O(R^4/s_i^4)\). Hence \(s_i\ll R\), and truncating to the
+largest dyadic scale at most \(R\) costs only a bounded factor.
+
+Set \(y_i=\gamma_i e_2\), and use hats for the action of the
+corresponding \(D(s_i)\) on columns and slices. Then
+\begin{equation}\label{distinguished:eq4}
+ \|\widehat y_i\|\asymp L,\qquad \|\widehat S\|\ll L,\qquad
+ \|\widehat W-(u/p)\widehat S\|\ll R/h_0 .
+\end{equation}
+Indeed \(M_i^{-1}\widehat y_i=g_i^{-1}e_2=(\sigma_0/R)e_2\), and
+the slice bounds follow directly from \(g_1\) in
+\eqref{distinguished:eq3}. Fix one reduction per label. Replacing
+each \(\gamma_i\) by \(U(n_i)\gamma_i\), \(0\le n_i<s_i^2\)
+integral, preserves the bounds since it replaces \(M_i\) by
+\(U(n_i/s_i^2)M_i\). The primitive \(y_i\) has nonzero first
+coordinate, since otherwise \(\|\widehat y_i\|\le1\) whereas
+\(L\to\infty\). Thus each label gives at least \(\prod_{i>1}s_i^2\)
+distinct records \((y_2,y_3,y_4,S,W)\) at the same scales.
+
+\paragraph{Spacing in the first slice.}
+Keep the scales fixed and let \(\ell\) index a smallest \(s_i\).
+By \eqref{distinguished:eq2} we can write
+\[
+ S=\sum_{i=2}^4 w_i^{(i)}\otimes y_j^{(j)}\otimes y_k^{(k)},
+ \qquad w_i\in\Z^2,\quad \det(w_i,y_i)=1 .
+\]
+For \(i\ne\ell\) take a fixed completion \(w_i\) of each \(y_i\).
+Indeed, any change from \(\gamma_i e_1\) adds an integral multiple
+of \(y_i\), so both changes and the last term of
+\eqref{distinguished:eq2} can be absorbed into \(w_\ell\).
+
+In each slot select a largest coordinate of \(\widehat y_i\) in
+absolute value, breaking ties consistently. Denote the corresponding
+\emph{unscaled} coordinates of \(w_i,y_i\) by \(m_i,d'_i\).
+The selected entry of \(\widehat S\) is the product of the three
+selected weighted coordinates times \(\sum_{i>1}m_i/d'_i\).
+By \eqref{distinguished:eq4},
+\[
+ \left|\sum_{i>1}m_i/d'_i\right|\ll L^{-2}.
+\]
+Fix the two \(y_i\) for \(i\ne\ell\), with \(O(L^2)\) choices each
+since \(s_i\le R\le L\). Their fractions are fixed. In the remaining
+slot, \(|d'_\ell|\asymp D\), where \(D=L/s_\ell\) or \(Ls_\ell\)
+according to the selected coordinate. Distinct reduced fractions
+with these denominators are \(\gg D^{-2}\) apart. Thus the interval
+allows \(O(1+D^2/L^2)\) signed pairs \((m_\ell,d'_\ell)\), by
+unimodularity. The other coordinate of \(y_\ell\) has size
+\(O(L^2/D)\) and lies in one residue class modulo \(|d'_\ell|\)
+by the determinant equation, which then fixes \(w_\ell\).
+This gives \(O(1+L^2/D^2)\) completions per pair. Multiplying,
+either choice of coordinate gives
+\begin{equation}\label{distinguished:eq5}
+ \#\{(y_2,y_3,y_4,S)\}\ll L^4s_\ell^2 .
+\end{equation}
+
+\clearpage
+\paragraph{The second slice and summation.}
+In \eqref{distinguished:eq4} replace \(u/p\in[0,1)\) by a mesh point
+within \(h_0^{-2}\), with \(O(h_0^2)\) choices. This changes the
+last bound only by a constant factor since \(L/h_0^2=R/h_0\).
+We will use the same pairing of reciprocals as in Section~\ref{sec:bidegree}.
+Order \(s_2,s_3,s_4\) as \(x\ge y\ge z\), and set
+\(K=\sqrt R\), \(\lambda=R/h_0\ge1/K\).
+The eight widths for \(W\), up to constant factors, come in
+pairs \(\lambda w,\lambda/w\) with \(w\) in the decreasing list
+\[
+ xyz,\quad xy/z,\quad xz/y,\quad \max\{x/(yz),yz/x\}.
+\]
+All four entries are at least one. Each pair costs at most a constant times
+\[
+ \max(1,\lambda w)\max(1,\lambda/w)
+ \le\lambda^2\max(1,K/\lambda)\max(1,w/K).
+\]
+Indeed if \(\lambda w<1\) the left side is one and
+\(\lambda K\ge1\). Otherwise divide by \(\lambda^2\) and use
+\(\max(1,w/\lambda)\le\max(1,K/\lambda)\max(1,w/K)\).
+
+By \eqref{distinguished:eq5} and the multiplicity of the records,
+the count at these scales is therefore
+\[
+ \ll \underbrace{L^4 h_0^2\lambda^8}_{H^8/T}
+    \;\cdot\; \underbrace{\max(1,K/\lambda)^4}_{\max(1,T^2/H^5)}
+    \;\cdot\;\frac{\prod_w\max(1,w/K)}{x^2y^2}.
+\]
+Take the factors \(w/K\) larger than one. They form an initial
+segment of the list. Hence the last fraction is the largest of
+\[
+ \frac1{x^2y^2},\quad \frac{z}{Kxy},\quad
+ \frac1{K^2},\quad \frac{xz}{K^3y},\quad
+ \max\left\{\frac{x^2}{R^2 y^2},\frac{z^2}{R^2}\right\}.
+\]
+For example, with \(K=4\) and \((x,y,z)=(8,4,2)\) the four entries are
+\(64,16,4,1\). Only the first two exceed \(K\). The fraction is
+\(16\cdot4/(8\cdot4)^2=1/16\).
+
+It remains to sum these expressions over dyadic \(1\le z\le y\le x\le R\).
+The middle three are at most \(1/K\) each, since \(z\le y\)
+and \(x\le K^2\). There are \(O((1+\log R)^3)\) choices of scales.
+For the first expression use
+\(\sum_x x^{-2}(1+\log x)^2\ll1\), counting \(y,z\) for each \(x\).
+
+For the last expression there are two terms. The one involving
+\(z/R\) gives the same series as before, with \(R/z\) in place of \(x\).
+For the other, sum independently over \(x\) and over \(y\ge z\).
+This gives
+\[
+ \sum_x (x/R)^2 \ \sum_y y^{-2}(1+\log y)\ll1 .
+\]
+Thus summing the scales costs only a constant, proving
+\eqref{distinguished:eq1}.
+\end{proof}

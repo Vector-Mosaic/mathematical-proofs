@@ -1,0 +1,249 @@
+[
+  {
+    "section": "Theorem 1.1",
+    "title": "State the exact average",
+    "description": "Choose an integral label and form its Weierstrass equation. The box imposes the five size bounds and discards singular curves. The assertion includes finiteness on every nonsingular label, the full mean and its restriction to residue classes.",
+    "declarations": [
+      "MarkedMean.curve",
+      "MarkedMean.box",
+      "MarkedMean.mean",
+      "MarkedMean.Conclusion",
+      "MarkedMean.solution"
+    ],
+    "pdf": "two-marked",
+    "page": 1
+  },
+  {
+    "section": "The Selmer group",
+    "title": "Check the local conditions",
+    "description": "At each place a local coboundary can come from any geometric point. In the global quotient only two-torsion points are allowed. The proof also gives the mean directly for the subgroup of Galois cohomology cut out by the local Kummer images.",
+    "declarations": [
+      "MarkedMean.cocycle",
+      "MarkedMean.locallyTrivial",
+      "MarkedMean.admissible",
+      "MarkedMean.classes",
+      "MarkedMean.compare",
+      "TwoMarked.Selmer.canonicalSelmer",
+      "TwoMarked.Selmer.canonicalEquiv",
+      "TwoMarked.kummer_average"
+    ],
+    "pdf": "two-marked",
+    "page": 56
+  },
+  {
+    "section": "§2",
+    "title": "Find two useful primes",
+    "description": "Look for one prime where the marks span the local quotient by doubling and another where the cubic has no root. As the two lists of primes grow, the fraction of labels passing both tests tends to one in every fixed residue family.",
+    "declarations": [
+      "TwoMarked.Frequency.tendsto_residue",
+      "TwoMarked.Witness.splitDensity",
+      "TwoMarked.Witness.irredDensity",
+      "TwoMarked.Selmer.Descent.split_order",
+      "TwoMarked.Coverage.coverage_inside"
+    ],
+    "pdf": "two-marked",
+    "page": 4
+  },
+  {
+    "section": "§3",
+    "title": "Turn a mean of two into twelve",
+    "description": "Taking the height limit before removing the prime cutoff gives a mean of two nonzero classes vanishing at the first prime, hence 4 + 4 × 2 Selmer elements. Positivity on each residue family and its complement combines with the global upper bound to remove the two local tests.",
+    "declarations": [
+      "TwoMarked.removeMasks",
+      "TwoMarked.strict_to_mean",
+      "TwoMarked.UpperBound.upper",
+      "TwoMarked.Exhaust.remove_witnesses",
+      "TwoMarked.synthesis"
+    ],
+    "pdf": "two-marked",
+    "page": 7
+  },
+  {
+    "section": "§4",
+    "title": "Count each rational orbit once",
+    "description": "Strict classes vanish locally at the chosen prime, which the first quartic detects by having a root there. The nonzero ones correspond to irreducible soluble rational orbits passing this test, and local multiplicities count the integral orbits above each.",
+    "declarations": [
+      "TwoMarked.Orbit.geometric_classification",
+      "TwoMarked.Selmer.Descent.soluble_iff",
+      "TwoMarked.Selmer.Descent.strict_iff_root",
+      "TwoMarked.Selmer.Descent.strictOrbits",
+      "TwoMarked.Glue.window_glue"
+    ],
+    "pdf": "two-marked",
+    "page": 8
+  },
+  {
+    "section": "§5",
+    "title": "Compute the local volumes",
+    "description": "Dilation by four supplies integral representatives even at 2. The Jacobian and local multiplicities give a limiting volume of eight, reduced to two by imposing the zero class at the split prime.",
+    "declarations": [
+      "TwoMarked.LocalLift.integral_representative",
+      "TwoMarked.Jacobian.chart_jacobian",
+      "TwoMarked.Glue.Packet.charts",
+      "TwoMarked.Covolume.full_product",
+      "TwoMarked.Covolume.strict_product",
+      "TwoMarked.Comparison.volume_limit"
+    ],
+    "pdf": "two-marked",
+    "page": 12
+  },
+  {
+    "section": "§6",
+    "title": "Compare two bounded representatives",
+    "description": "Fractional weights count each free integral orbit once inside a box it meets. Away from the discarded classes, a prime square gives a second bounded representative, and bounds at both ends force four lines with no short integral lifts.",
+    "declarations": [
+      "TwoMarked.RealCount.one_orbit",
+      "TwoMarked.RealUnfold.mass_limit",
+      "TwoMarked.NodalLift.nodal_ncard",
+      "TwoMarked.Mask.second",
+      "TwoMarked.Orbit.bounded_pair",
+      "TwoMarked.Orbit.endpoint_of_transform"
+    ],
+    "pdf": "two-marked",
+    "page": 16
+  },
+  {
+    "section": "§7",
+    "title": "Extract a saving from the extra congruence",
+    "description": "Packing compares the lattice with a value condition modulo p² to the singular flag lattice modulo p in a smaller box. Summing over flags and prime intervals covers primes through H^1.499.",
+    "declarations": [
+      "TwoMarked.Incidence.sum_strata",
+      "TwoMarked.Transference.packing",
+      "TwoMarked.Flags.dyadic_flags",
+      "TwoMarked.Flags.through1499"
+    ],
+    "pdf": "two-marked",
+    "page": 25
+  },
+  {
+    "section": "Supplement to §7",
+    "title": "Count exceptional flags directly",
+    "description": "Lean uses the companion’s direct counts of exceptional tensors at σ = 1/35976. Two distinct geometric flags force a decomposable kernel vector or a shifted Gram matrix of rank at most two, while a unique flag has a short primitive representative when the bordered determinant is nonzero.",
+    "declarations": [
+      "TwoMarked.Incidence.Geometric.multiple",
+      "TwoMarked.Incidence.decomposable_count",
+      "TwoMarked.Incidence.Gram.rank_two_count",
+      "TwoMarked.Incidence.small_primitive",
+      "TwoMarked.Incidence.Chart.shifted_cover",
+      "TwoMarked.Incidence.flag_supports"
+    ],
+    "pdf": "flags",
+    "page": 1
+  },
+  {
+    "section": "§8",
+    "title": "Keep nine coefficients and two lines",
+    "description": "Taking a determinant in two slots preserves the value and derivative congruences in the other two. A finite Fourier estimate turns the count of these bidegree (2, 2) forms into a count of short dual vectors, split by matrix rank.",
+    "declarations": [
+      "TwoMarked.Projection.front_jet",
+      "TwoMarked.Bidegree.rank_two_global",
+      "TwoMarked.Bidegree.rank_three_global",
+      "TwoMarked.Bidegree.dual_estimate",
+      "TwoMarked.Bidegree.projection_bound"
+    ],
+    "pdf": "two-marked",
+    "page": 30
+  },
+  {
+    "section": "§9",
+    "title": "Recover the forgotten mark",
+    "description": "The projected form fixes the short equation and one mark, leaving a partner in a spherical cap to recover the rational orbit. Before allowing for the enlarged box and error terms, the exponent drops by 0.0028399 in Lean and 0.0029898 in the paper.",
+    "declarations": [
+      "TwoMarked.Projection.recover_mark",
+      "TwoMarked.Projection.recover_rational",
+      "TwoMarked.Packing.witness_select",
+      "TwoMarked.Packing.cap_code",
+      "TwoMarked.Repulsion.integral_cap_bound",
+      "TwoMarked.Projection.total_estimate"
+    ],
+    "pdf": "two-marked",
+    "page": 35
+  },
+  {
+    "section": "§10",
+    "title": "Count labels by spacing fractions",
+    "description": "For nodal primes from H^2.16 to H^3.5 whose squares divide the discriminant, each label produces many reduced representatives of a distinguished tensor. Spacing between fractions bounds one slice, leaving a saving of 0.011 in the exponent in Lean after restoring the Selmer weight.",
+    "declarations": [
+      "TwoMarked.Distinguished.Chart.many_codes",
+      "TwoMarked.Distinguished.Col.ratio_gap",
+      "TwoMarked.Distinguished.slice_count",
+      "TwoMarked.Distinguished.Window.count",
+      "TwoMarked.Power.marked"
+    ],
+    "pdf": "two-marked",
+    "page": 39
+  },
+  {
+    "section": "§11",
+    "title": "Pass to cubic fields",
+    "description": "Above H^3.5 the nodal square factor forces the cubic field discriminant D down to O(H^5). Summing class group 2-torsion with weight 1/√|D| gives Lean a saving of 0.07 in the exponent, compared with 0.372075 before the paper’s error term.",
+    "declarations": [
+      "TwoMarked.Division.index_at_node",
+      "TwoMarked.FieldSelmer.label_bound",
+      "TwoMarked.ClassBound.pointwise_bound",
+      "TwoMarked.FieldTail.weighted_moment",
+      "TwoMarked.FieldTail.mass_bound",
+      "TwoMarked.Power.cubic"
+    ],
+    "pdf": "two-marked",
+    "page": 44
+  },
+  {
+    "section": "§12",
+    "title": "Remove the finite sieve",
+    "description": "Auxiliary primes give a lower bound at each fixed cutoff, and the four prime ranges control the excess over the true count. Lean uses 16 + S to count labels and Selmer elements together, then removes the extra 16 in the tail formulas.",
+    "declarations": [
+      "TwoMarked.Comparison.witness_block",
+      "TwoMarked.Comparison.Tensor.mask_counts",
+      "TwoMarked.Comparison.finiteComparison",
+      "TwoMarked.Power.witness_of_flags",
+      "TwoMarked.selmer_tail",
+      "TwoMarked.Corollary.large_mean"
+    ],
+    "pdf": "two-marked",
+    "page": 47
+  },
+  {
+    "section": "Appendix A",
+    "title": "Bound a spherical code",
+    "description": "Differentiation gives positive semidefinite matrices of polynomial values on the sphere. The resulting bound on the number of vectors is evaluated at cosine 1/3, the value needed after lifting the cap in §9.",
+    "declarations": [
+      "TwoMarked.Packing.zonal_psd",
+      "TwoMarked.Packing.finite_code",
+      "TwoMarked.Packing.code_uniform",
+      "TwoMarked.CodeRate.rate_third"
+    ],
+    "pdf": "two-marked",
+    "page": 52
+  },
+  {
+    "section": "Appendix B",
+    "title": "Bound two-torsion in cubic class groups",
+    "description": "For an individual field a norm equation reduces the problem to counting integral points. Across fields two symmetric matrices record the ideal class and changing bases supplies the multiplicity needed for thin boxes.",
+    "declarations": [
+      "TwoMarked.ClassBound.on_curve",
+      "TwoMarked.ClassBound.pointwise",
+      "TwoMarked.FieldTail.mat_size",
+      "TwoMarked.FieldTail.pair_round",
+      "TwoMarked.FieldTail.weighted_moment"
+    ],
+    "pdf": "two-marked",
+    "page": 54
+  },
+  {
+    "section": "Further results",
+    "title": "Pass to infinitely many congruences",
+    "description": "Once the contribution from large prime squares vanishes, finite local tests approximate an infinite list. Setting the threshold to zero gives positive density and the same mean for squarefree discriminants, including the tests at 2 and 3.",
+    "declarations": [
+      "TwoMarked.selmer_power",
+      "TwoMarked.jointly_small",
+      "TwoMarked.selmer_tail",
+      "TwoMarked.large_family_mean",
+      "TwoMarked.squarefree_example",
+      "TwoMarked.squarefree_average",
+      "TwoMarked.primitive_average"
+    ],
+    "pdf": "two-marked",
+    "page": 50
+  }
+]

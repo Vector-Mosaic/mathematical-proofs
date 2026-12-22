@@ -1,0 +1,71 @@
+\clearpage
+\section[The formal statement]{What the Lean proof establishes}\label{sec:lean}
+
+The file \texttt{Statement.lean} imports only Mathlib. It defines
+\texttt{MarkedMean.Conclusion}, and \texttt{Solution.lean} proves
+it as \texttt{MarkedMean.solution}. The statement asks for finiteness
+at every nonsingular label and the two limits of Theorem~\ref{main}.
+The finiteness clause matters because \texttt{Nat.card} returns zero
+on an infinite type.
+
+\key{Which family?}
+The Weierstrass coefficients are
+\((a,0,b,rs+rh+sh,-rsh)\). The finite set \texttt{box} uses exactly
+the inequalities of Section~\ref{sec:mean}, including the bound on
+\(|r+s|\), and removes zero discriminants. In the restricted mean,
+the same filter applies to the sum and to the denominator.
+
+\key{Which group?}
+The statement uses continuous cocycles with values in \(E[2]\).
+It tests for a coboundary in the full geometric point group at every
+completion, including the real place, for every embedding. Global
+equivalence uses coboundaries of two-torsion points. The equivalence
+\texttt{canonicalEquiv} in \texttt{SelmerCanonical.lean} identifies
+this quotient with the subgroup of \(H^1(\Q,E[2])\) cut out by local
+Kummer images. The theorem \texttt{TwoMarked.kummer\_average} gives
+the mean directly for that subgroup.
+
+\key{Which proof?}
+The formalization uses neither the new class-group bound
+\eqref{class:fast} nor a conjectural uniformity estimate. It proves
+the upper bound as well. The checked proof and this article share
+the family, conclusion and geometric strategy. They differ in the
+finite count, the treatment of singular flags, the projection bound
+and the estimates for integral points. Separate Lean files check the quadratic lift and product bound in
+Section~C, the translated ball and angle bounds in Section~D and the
+paired widths in Section~E. The surrounding estimates are written proofs. The archive
+preserves the original Lean sources and their proof guide.
+
+\key{Verification}
+The checked project uses Lean~4.36.0 with pinned Mathlib and Tau Ceti.
+The accompanying records report two identical proof exports from
+separate builds. Lean and the independent kernel implementation
+Nanoda accepted the export of eleven named theorems and their
+dependencies. Its only axioms are \texttt{propext}, \texttt{Quot.sound}
+and \texttt{Classical.choice}. The source, statements, replay
+instructions and logs are included.
+
+\medskip
+\noindent The following entry points are in the namespace \texttt{TwoMarked}.
+They identify conclusions, even when the proofs take different routes.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Declaration & Mathematical content\\
+\midrule
+\texttt{manuscript\_box} & The five inequalities and \(\Delta\ne0\)\\
+\texttt{exact\_average} & The mean with an integral height cutoff\\
+\texttt{selmer\_power} & Theorem~\ref{assembly:weighted} on witnessed residue sets\\
+\texttt{selmer\_tail} & The product in Corollary~\ref{assembly:fulltail}\\
+\texttt{large\_family\_mean} & Density and mean in Corollary~\ref{assembly:large}\\
+\texttt{squarefree\_average} & Squarefree discriminants, including \(2,3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\thinbar
+\noindent\small\textbf{Contributions.}
+Justin Sublette directed the research and built the Apeiros framework.
+ChatGPT Astra 6.3 agents developed the proof and prepared the exposition,
+formalization and computational checks.\normalsize

@@ -1,0 +1,71 @@
+\clearpage
+\section[The change of variables]{Putting the equations in standard form}\label{s:weights}
+
+Use \(D_4\) coordinates as in \cite[Table~1 and \S3.7]{Laga}
+and \cite[Table~2]{OllerQ}. Write
+\begin{equation}\label{s:label}
+ c=\Phi(A)=(c_2,c_4,c'_4,c_6)
+        =(-2a,\ a^2-6r,\ 2(s-h),\ 2ar-4b).
+\end{equation}
+The corresponding plane cubic is
+\begin{equation}\label{s:D4}
+ C_c:\qquad u(tu+c'_4)=t^3+c_2t^2+c_4t+c_6 .
+\end{equation}
+
+\subsection{The change of variables}
+Take the slope of the line through the first mark, with a minus sign.
+On \eqref{s:curve} put
+\[
+ t=-\frac{y}{x-r},\qquad z=2x+r-t^2+at,\qquad d=s-h.
+\]
+Cancel the known intersection. The remaining equation is
+\(x^2+(r-t^2+at)x+rt^2+bt+sh=0\), or equivalently
+\[
+ z^2=Q_c(t):=t^4+c_2t^3+c_4t^2+c_6t+d^2 .
+\]
+Writing \(z=tu+d\) gives \eqref{s:D4}. The formulas recover \(x,y\)
+rationally from \(t,u\). Thus the smooth projective models are
+isomorphic, and the Jacobian \(J_c\) is \(E_A\).
+
+The factor \(256\) can be seen from the quartic invariants. For
+\(t^4+Bt^3+Ct^2+Dt+E\) take
+\(I=12E-3BD+C^2\), \(J=72CE+9BCD-27D^2-27B^2E-2C^3\).
+For \(Q_c\) these are \(c_4(E_A),2c_6(E_A)\), the Weierstrass
+invariants with the second doubled. Hence
+\[
+ 27\Disc Q_c=4I^3-J^2=4\cdot1728\,\Delta(A),\qquad
+ \Disc Q_c=256\Delta(A).
+\]
+The curve \(C_c\) is smooth at the three points at infinity. Away from
+\(t=0\), a singularity is a multiple root of \(Q_c\). At \(t=0\)
+either condition is equivalent over the algebraic closure to
+\(d=c_6=0\). Consequently the \(D_4\) discriminant is a nonzero
+rational multiple of \(\Delta(A)\) in these coordinates.
+Indeed \(\Delta\) is squarefree as a polynomial. Its leading
+coefficient in \(b\) is \(-27\), and at
+\((a,r,s)=(0,-1,0)\) it becomes \(64-27b^4\) with simple roots.
+The \(D_4\) discriminant is reduced \cite[Lemma~4.2]{Laga}.
+We can therefore use either polynomial away from fixed primes.
+
+\subsection{The region and the lattice}
+Write \(l\cdot c=(l^2c_2,l^4c_4,l^4c'_4,l^6c_6)\). By homogeneity the real
+region is \(X\cdot\OO\), with \(\OO\) the image of the height-one region
+under \(\Phi\). We keep the hexagonal restriction on \(r,s\).
+
+Solving in order for \(a,r,s,b\) shows that \(\Phi\) is a polynomial
+automorphism over \(\Q\) of Jacobian \(-192\). Thus \(\OO\) is bounded
+with positive volume and null boundary. The inverse has fixed
+denominators, so integrality and label congruences impose finitely
+many congruence conditions on \(c\).
+Split this image into residue classes. For one such class write
+\(U_p\subset B(\Z_p)=\Z_p^4\) for its conditions, full for almost all
+\(p\). With unit boxes of volume one, the number of labels is
+\begin{equation}\label{s:normal}
+ N_X\sim X^{16}\vol(\OO)\prod_p\vol(U_p).
+\end{equation}
+This follows by Riemann sums. The discriminant locus is null and costs \(o(X^{16})\).
+
+\key{An example}
+For \(A=(1,4,-1,0)\) the line \(y=0\) cuts \(y^2+(x+4)y=x^3-x\)
+at abscissas \(-1,0,1\). We get \(c=(-2,7,-2,-18)\) and
+\(Q_c(t)=t^4-2t^3+7t^2-18t+1\), of discriminant \(256(-6691)\).
